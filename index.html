@@ -393,7 +393,7 @@ function buildHome(){
     const gaps=L.screens.filter(s=>s.gap).length;
     b.innerHTML='<span class="deck-name">'+L.u+' — '+L.un+
       '<small>'+L.screens.length+' screens'+(gaps?' · '+gaps+' marked gaps':'')+'</small></span><span class="deck-n">'+L.screens.length+'</span>';
-    b.onclick=()=>startLearn(i);
+    b.onclick=()=>startLearn(L);
     llist.appendChild(b);
   });
   lh.appendChild(llist);
@@ -441,9 +441,24 @@ function buildHome(){
   });
   ch.appendChild(clist);
 
+  /* Notes — her notebook, checked */
+  const nh=document.createElement('div');
+  nh.className='unit'; nh.innerHTML='<span>4 · Notes — her notebook, checked</span><small>from the 12 photos</small>';
+  ch.appendChild(nh);
+  const nlist=document.createElement('div'); nlist.className='decklist';
+  NOTES.forEach(N=>{
+    const b=document.createElement('button');
+    b.className='deck';
+    const gaps=N.screens.filter(s=>s.gap).length;
+    b.innerHTML='<span class="deck-name">📓 '+N.un+'<small>'+N.screens.length+' pages · '+gaps+' fixes flagged</small></span><span class="deck-n">'+N.screens.length+'</span>';
+    b.onclick=()=>startLearn(N);
+    nlist.appendChild(b);
+  });
+  ch.appendChild(nlist);
+
   /* Games */
   const gh=document.createElement('div');
-  gh.className='unit'; gh.innerHTML='<span>4 · Games — save Conocono</span><small>best scores saved on this phone</small>';
+  gh.className='unit'; gh.innerHTML='<span>5 · Games — save Conocono</span><small>best scores saved on this phone</small>';
   ch.appendChild(gh);
   const glist=document.createElement('div'); glist.className='decklist';
   [...new Set(DECKS.map(d=>d.u))].forEach(u=>{
@@ -603,8 +618,8 @@ function attachSwipe(el){
 ===================================================================== */
 let LS={d:null, di:0, i:0};
 
-function startLearn(di){
-  LS.d=LESSONS[di]; LS.di=di; LS.i=0;
+function startLearn(L){
+  LS.d=L; LS.i=0;
   show('learn');
   renderLesson();
 }
@@ -644,17 +659,18 @@ function lessonDone(){
   $('lfill').style.width='100%';
   document.querySelector('#learn .acts').style.display='none';
   const u=LS.d.u;
+  const hasDeck=DECKS.some(d=>d.u===u);
   $('lessonHost').innerHTML=
     '<div class="done">'+
       '<h2>'+u+' read through ✓</h2>'+
-      '<p>Reading is the easy half. Now <b>drill it</b> — the cards for this unit, shuffled, until the Again pile is empty.</p>'+
+      '<p>'+(hasDeck?'Reading is the easy half. Now <b>drill it</b> — the cards for this unit, shuffled, until every one is mastered.':'Notebook checked. The flagged fixes are the ones to write back into the paper copy.')+'</p>'+
       '<div class="btnrow">'+
-        '<button class="btn pri" id="drillu">Drill '+u+' now</button>'+
-        '<button class="btn" id="lagain">Restart lessons</button>'+
-        '<button class="btn" id="lhome">Home</button>'+
+        (hasDeck?'<button class="btn pri" id="drillu">Drill '+u+' now</button>':'')+
+        '<button class="btn" id="lagain">Restart</button>'+
+        '<button class="btn'+(hasDeck?'':' pri')+'" id="lhome">Home</button>'+
       '</div>'+
     '</div>';
-  $('drillu').onclick=()=>drillUnit(u);
+  const du=$('drillu'); if(du) du.onclick=()=>drillUnit(u);
   $('lagain').onclick=()=>{LS.i=0;renderLesson();};
   $('lhome').onclick=goHome;
 }
@@ -1302,6 +1318,73 @@ p:["The notes do not cover this at all — it is core AAA and the heart of the C
 "The firm’s programme: an <b>MLRO</b> of appropriate seniority and experience · <b>internal reporting lines</b> with a standard suspicion report (suspect’s name, amounts, grounds and evidence, whereabouts of the cash) · <b>customer due diligence</b> · <b>record retention</b> · staff <b>training</b>. Report suspicions to the MLRO <b>as soon as possible</b>; the MLRO evaluates, documents, and decides whether to report externally."],
 say:"Reporting suspicions of money laundering is a <b>legal duty which overrides confidentiality</b> — and informing the client would itself be an offence: <b>tipping off</b>.",
 trap:"Never advise “resign and explain the suspicions to the client/TCWG” — real candidates did, and that <b>is tipping off</b>."}
+]}
+];
+
+/* =====================================================================
+   NOTES — Maria's handwritten notebook (12 photos), page by page,
+   checked against the study texts. gap:1 = something to write back in.
+===================================================================== */
+const NOTES=[
+{u:"Her notebook", un:"Maria's notebook — checked & corrected", screens:[
+
+{k:"Notebook", h:"Page: Regulation of the profession + IFAC",
+p:["Your notes have this right: scandals → global changes — <b>IAASB's ISAs</b> adopted worldwide, <b>IESBA's Code of Ethics</b>, <b>Sarbanes-Oxley 2002 → PCAOB</b> (standards for listed entities + inspections of audit firms), <b>PIOB 2005</b> overseeing IFAC's standard-setting.",
+"IFAC page is solid too: formed <b>1977</b>, New York, 180+ member bodies including ACCA; mission = <b>public interest + high-quality standards</b>; structure = <b>Council</b> (one rep per member body, meets yearly, elects the board) → <b>Board</b> (policy) → <b>Nominating Committee</b>."],
+say:"Worth adding in the margin: IFAC's three criticisms — <b>funded by the profession</b> (self-regulation), <b>national interests</b> slow adoption, and the big firms <b>eclipse</b> the member bodies."},
+
+{k:"Notebook", h:"Page: Corporate governance + the six principles",
+p:["Your definition is word-perfect: <b>the system of rules, practices and processes by which a company is directed and controlled</b> — and the OECD framing of relationships between management, board, shareholders and stakeholders.",
+"Scandal causes listed correctly: manipulate the share price · disguise poor results · extract funds · raise finance fraudulently.",
+"Six OECD principles and the five UK Code sections both match the study text. Nothing to fix on this page."]},
+
+{k:"Notebook", h:"Page: Code 1 & 2 — leadership + division of responsibilities",
+p:["Code 1 highlights all check out: culture assessed by the board · <b>confidential anonymous whistleblowing</b> · workforce engagement via a <b>workforce director, advisory panel, or designated NED</b> · the <b>20% vote-against → explain</b> provision · minute unresolved director concerns.",
+"Code 2: chair leads the board, <b>independent on appointment</b>, information flow; <b>CEO ≠ chair</b> and a CEO cannot become chair of the same company; senior independent director as sounding board; FTSE 100 limit of <b>one NED role</b> for full-time executives."],
+trap:"Your page says <b>“at least 50% independent NEDs.”</b> The provision is: at least half the board <b>excluding the chair</b>. Write those three words in — markers look for them.", gap:1},
+
+{k:"Notebook", h:"Page: Code 3 — composition, succession, evaluation",
+p:["All four of your numbered points are right: nomination committee with a <b>majority of independent NEDs</b> and the <b>chair stepping out when their successor is chosen</b>; <b>open advertising / search consultancy</b>; <b>annual re-election of all directors</b>; chair capped at <b>9 years with limited extension for succession planning</b>; FTSE 350 <b>external board evaluation at least every 3 years</b>."],
+say:"One precision to pencil in: the chair's 9 years run from <b>first appointment to the board</b> — a NED promoted to chair carries their old years with them."},
+
+{k:"Notebook", h:"Page: Code 4 & 5 — audit committee mandate + remuneration",
+p:["Your three Code-4 layers are a good compression: <b>mandate</b> (independent NEDs, minimum 3 or 2 for smaller companies, board chair excluded, one member with <b>recent and relevant financial experience</b>) → <b>going concern</b> (state the basis + material uncertainties, at least <b>12 months</b>) → <b>emerging risks</b> (robust assessment + <b>annual review</b> of risk management and internal control).",
+"Code 5 pages match too: pay aligned to <b>purpose, values, long-term strategy</b>; <b>no director sets their own pay</b>; committee of <b>3+ independent NEDs</b>, board chair a member only if independent on appointment and <b>never its chair</b>; notice periods <b>one year or less</b>; NED pay excludes performance shares; pensions aligned with the workforce."],
+trap:"Your Step 3 says “clawbacks” for everything. Split it: <b>malus</b> cuts a bonus <b>before it vests</b>; <b>clawback</b> recovers what was <b>already paid</b>. Contracts need both — that distinction is a mark.", gap:1},
+
+{k:"Notebook", h:"Page: your audit committee “balance sheet”",
+p:["Keep this table — it is a genuinely good mnemonic. <b>Assets:</b> public and shareholder confidence · audit-process efficiency · quality of financial reporting · regulatory compliance · fewer management–auditor conflicts · stronger governance overall.",
+"<b>Liabilities:</b> NEDs may lack deep, current sector skills · committees get <b>overburdened</b> with complex compliance · responsibilities keep expanding with no single prime purpose · <b>cost</b> of highly qualified independent NEDs."],
+say:"In the exam, pick the two assets and two liabilities that fit <b>the scenario company</b> and say why — the table is your menu, not your answer."},
+
+{k:"Notebook", h:"Page: ethical framework + the five principles",
+p:["Principles-based vs rules-based: your two columns are exactly the study text — spirit + judgement + flexible + cross-border vs clearly defined but needs updating, invites narrow interpretation, can never cover everything.",
+"Five principles all present and correctly defined: <b>integrity · objectivity · professional competence and due care · confidentiality · professional behaviour</b>.",
+"Pressure-to-breach page is complete: who applies it, the four example pressures, and the safeguard ladder ending in <b>ACCA advice → legal advice</b>."]},
+
+{k:"Notebook", h:"Page: threats, significance, safeguards",
+p:["The five threats are defined correctly, the <b>management-responsibility activities</b> list is complete (authorising transactions, deciding which recommendations to implement, responsibility for FS and controls…), and your four <b>significance factors</b> — value, seniority, impact on the firm, materiality — are the examiner's own.",
+"Your per-threat safeguard lists for <b>self-interest</b> (transparency, independent oversight, separation of duties), <b>self-review</b> (independent reviews, segregation, rotational assignments) and <b>familiarity</b> (rotation, independent review, clear boundaries, training) are fine."],
+trap:"Two fixes. Your notebook cites the FRC <b>“Revised Ethical Standard 2019”</b> — the current one is the <b>Revised Ethical Standard 2024</b>. And your heading <b>“Safeguards → Intimidation Threat” has nothing under it</b> — the next page fills it.", gap:1},
+
+{k:"Notebook", gap:1, h:"The blank heading: intimidation safeguards",
+p:["Write these under that empty heading: <b>consult those charged with governance / the audit committee</b> · <b>remove the pressured individual</b> from the engagement · <b>independent second-partner or engagement quality review</b> of the affected judgements · <b>document the pressure and the firm's response</b> · take <b>legal advice</b> · ultimately <b>resign</b> if the threat cannot be reduced."],
+say:"“The matter should be reported to <b>those charged with governance</b>, the affected judgements <b>independently reviewed</b>, and the events <b>documented</b>; if the threat remains significant the firm should not continue.”"},
+
+{k:"Notebook", h:"Page: laws & regulations (ISA 250)",
+p:["What you have is right: the objective (reasonable assurance the FS are free from material misstatement), why non-compliance matters (<b>unrecorded liabilities, undisclosed contingent liabilities, going concern</b>), and the management-vs-auditor responsibility split with management's tools (procedures, controls, ethical culture, trained staff, legal advisers)."],
+trap:"The notebook never reaches ISA 250's <b>two categories</b> — the heart of every answer: laws with a <b>direct effect</b> on FS amounts → obtain <b>sufficient appropriate evidence of compliance</b>; other laws fundamental to the business → <b>limited procedures only</b> (enquire of management + inspect regulator correspondence). And underline: the auditor is <b>not responsible for preventing</b> non-compliance.", gap:1},
+
+{k:"Notebook", h:"Page: fraud (ISA 240) + the empty negligence branch",
+p:["Your fraud page is right as far as it goes: <b>intent</b> separates fraud from error, the misstatement definition, the two categories (<b>fraudulent financial reporting / misappropriation of assets</b>), and management's full prevention list.",
+"But it stops at management. Add the auditor's side: <b>reasonable — not absolute — assurance</b> · professional scepticism · <b>engagement-team fraud discussion</b> · enquiries of management, internal audit and TCWG · <b>revenue recognition = presumed fraud risk</b> · <b>management override = significant risk on every audit</b> (journals, estimates, unusual transactions) · written representations.",
+"Your liability tree draws three branches — laws & regulations, fraud & error, <b>professional liability & negligence</b> — but the negligence branch was never written: <b>duty of care + breach + loss</b>, <b>Caparo</b> (shareholders as a body), <b>Bannerman</b> (knew + no disclaimer), and the protections — engagement letter, disclaimer, <b>PII, LLP, liability caps</b>."],
+trap:"Also missing from the notebook entirely: <b>money laundering</b> — stages, offences (including tipping off), the MLRO. It is the core of the Clean Co case; the Unit 2 lessons and the ★ deck cover it.", gap:1},
+
+{k:"Notebook", h:"Verdict on the notebook",
+p:["Overall: your Unit 1 governance pages and Unit 2 ethics framework are <b>accurate and well structured</b> — the balance-sheet table and the Code 1–5 numbering are good personal systems. Keep using them.",
+"Five things to physically write back in: <b>1.</b> “excluding the chair” on the NED provision. <b>2.</b> malus vs clawback. <b>3.</b> the intimidation safeguards under the blank heading. <b>4.</b> ISA 250's two categories + the auditor side of ISA 240. <b>5.</b> a money laundering page. The Ethical Standard reference is now <b>2024</b>, not 2019."],
+say:"Fixing the paper notebook matters: she revises from it in the exam hall queue — it must not contradict what the site taught her."}
 ]}
 ];
 </script>
