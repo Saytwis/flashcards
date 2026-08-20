@@ -132,7 +132,7 @@
 
   /* ---------- actions ---------- */
   .acts{
-    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;
+    display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;margin-top:14px;
     position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(to top, var(--bg) 75%, transparent);
   }
@@ -147,6 +147,12 @@
   .again:hover{background:var(--red-soft)}
   .got{border:1.5px solid #bcd8c8;color:var(--green)}
   .got:hover{background:var(--green-soft)}
+  .undo{
+    width:52px;padding:0;border:1.5px solid var(--line);color:var(--mute);
+    font-size:19px;line-height:1;
+  }
+  .undo:hover{background:#fbfbf9;color:var(--ink)}
+  .undo:disabled{opacity:.35;pointer-events:none}
 
   .keys{margin-top:6px;text-align:center;font-size:11.5px;color:var(--mute)}
   .keys kbd{
@@ -211,10 +217,11 @@
     <div id="cardHost"></div>
 
     <div class="acts" id="acts">
+      <button class="act undo" id="bUndo" aria-label="Back to previous card" title="Back one card">↩</button>
       <button class="act again" id="bAgain">Again</button>
       <button class="act got" id="bGot">Got it</button>
     </div>
-    <div class="keys"><kbd>Space</kbd> flip · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>Esc</kbd> decks</div>
+    <div class="keys"><kbd>Space</kbd> flip · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>Z</kbd> back · <kbd>Esc</kbd> decks</div>
     <div class="swipehint">Tap to flip · swipe → got it · swipe ← again</div>
   </section>
 
@@ -398,7 +405,7 @@ const DECKS = [
 
 /* ---------- state ---------- */
 const $ = id => document.getElementById(id);
-let queue=[], again=[], got=0, total=0, cur=null, flipped=false, deckName="";
+let queue=[], again=[], got=0, total=0, cur=null, flipped=false, deckName="", hist=[];
 
 function buildHome(){
   const host=$('decklist'); host.innerHTML='';
@@ -429,7 +436,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
 
 function start(cards,name,doShuffle){
   queue=doShuffle?shuffle(cards):cards;
-  again=[]; got=0; total=queue.length; deckName=name;
+  again=[]; hist=[]; got=0; total=queue.length; deckName=name;
   $('home').style.display='none';
   $('study').classList.add('on');
   window.scrollTo({top:0});
@@ -473,11 +480,26 @@ function flip(){
 
 function mark(ok){
   if(!flipped){flip();return;}
+  hist.push({card:cur, ok});
   if(ok) got++; else again.push(cur);
   next();
 }
 
+function undo(){
+  if(hist.length===0 || !document.getElementById('card')) return;
+  const last=hist.pop();
+  if(last.ok) got--;
+  else { const i=again.lastIndexOf(last.card); if(i>-1) again.splice(i,1); }
+  if(cur) queue.unshift(cur);
+  cur=last.card; flipped=true;
+  render();
+  $('ans').classList.add('on');
+  $('cue').style.display='none';
+  update();
+}
+
 function update(){
+  const u=$('bUndo'); if(u) u.disabled = hist.length===0;
   $('cLeft').textContent=queue.length+' left';
   $('cAgain').textContent=again.length+' again';
   $('cGot').textContent=got+' done';
@@ -500,7 +522,7 @@ function roundEnd(){
         <button class="btn" id="quit">Back to decks</button>
       </div>
     </div>`;
-  $('redo').onclick=()=>{queue=shuffle(again.slice());again=[];next();};
+  $('redo').onclick=()=>{queue=shuffle(again.slice());again=[];hist=[];next();};
   $('quit').onclick=home;
 }
 
@@ -537,6 +559,7 @@ function attachSwipe(el){
 }
 
 $('back').onclick=home;
+$('bUndo').onclick=undo;
 $('bAgain').onclick=()=>mark(false);
 $('bGot').onclick=()=>mark(true);
 $('allbtn').onclick=()=>{
@@ -549,6 +572,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault(); flipped?mark(true):flip();}
   else if(e.key==='1'||e.key==='ArrowLeft'){e.preventDefault(); mark(false);}
   else if(e.key==='2'||e.key==='ArrowRight'){e.preventDefault(); mark(true);}
+  else if(e.key==='z'||e.key==='Z'||e.key==='Backspace'){e.preventDefault(); undo();}
   else if(e.key==='Escape'){home();}
 });
 
