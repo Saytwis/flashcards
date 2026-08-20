@@ -263,7 +263,7 @@
 
   <section id="home">
     <h1>AAA <span class="hl">Crash Room</span></h1>
-    <p class="lede"><b>The session:</b> Learn U1 → Drill U1 → Learn U2 → Drill U2 → Case Lab. Night before: <b>Study everything</b> shuffled, plus one timed case. In Drill, <b>say the answer out loud</b> before you flip — cards you mark <span class="again-w">Again</span> come back until they stick.</p>
+    <p class="lede"><b>The session:</b> Learn U1 → Drill U1 → Learn U2 → Drill U2 → Case Lab. Night before: <b>Study everything</b> shuffled, plus one timed case. In Drill, <b>say the answer out loud</b> before you flip — a card you mark <span class="again-w">Again</span> returns a few cards later and must be answered <b>right twice, spaced apart</b>, before it retires.</p>
     <div id="learnlist"></div>
     <div id="decklist"></div>
     <button class="allbtn" id="allbtn">Study everything</button>
@@ -401,24 +401,29 @@ function buildHome(){
 }
 
 /* =====================================================================
-   DRILL ENGINE (unchanged from the GST app)
+   DRILL ENGINE — continuous mastery (Quizlet-Learn style)
+   Right first time -> retired. Miss -> back in ~3 cards, then needs TWO
+   corrects (second one ~8 cards later) to retire. No round stops.
 ===================================================================== */
-let queue=[],again=[],hist=[],got=0,total=0,deckName='',cur=null,flipped=false;
+let queue=[],hist=[],got=0,total=0,deckName='',cur=null,flipped=false;
+let NEED=new Map(),MISS=new Map(),RET=new Set();
+const GAP_MISS=3, GAP_RELEARN=8;
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
 
+function insertAt(q,c,pos){ q.splice(Math.min(pos,q.length),0,c); }
+
 function start(cards,name,doShuffle){
   queue=doShuffle?shuffle(cards):cards;
-  again=[]; hist=[]; got=0; total=queue.length; deckName=name;
+  hist=[]; got=0; total=queue.length; deckName=name;
+  NEED=new Map(); MISS=new Map(); RET=new Set();
+  queue.forEach(c=>{NEED.set(c,1); MISS.set(c,0);});
   show('study');
   next();
 }
 
 function next(){
-  if(queue.length===0){
-    if(again.length>0){roundEnd();return;}
-    finish();return;
-  }
+  if(queue.length===0){ finish(); return; }
   cur=queue.shift(); flipped=false;
   render(); update();
 }
@@ -451,16 +456,27 @@ function flip(){
 
 function mark(ok){
   if(!flipped){flip();return;}
-  hist.push({card:cur, ok});
-  if(ok) got++; else again.push(cur);
+  const snap={card:cur, ok, prevNeed:NEED.get(cur), prevMiss:MISS.get(cur), retired:false};
+  if(!ok){
+    NEED.set(cur, 2);
+    MISS.set(cur, MISS.get(cur)+1);
+    insertAt(queue, cur, GAP_MISS);
+  } else {
+    const need=NEED.get(cur)-1;
+    if(need>0){ NEED.set(cur, need); insertAt(queue, cur, GAP_RELEARN); }
+    else { RET.add(cur); got++; snap.retired=true; }
+  }
+  hist.push(snap);
   next();
 }
 
 function undo(){
   if(hist.length===0 || !document.getElementById('card')) return;
   const last=hist.pop();
-  if(last.ok) got--;
-  else { const i=again.lastIndexOf(last.card); if(i>-1) again.splice(i,1); }
+  if(last.retired){ RET.delete(last.card); got--; }
+  else { const i=queue.indexOf(last.card); if(i>-1) queue.splice(i,1); }
+  NEED.set(last.card, last.prevNeed);
+  MISS.set(last.card, last.prevMiss);
   if(cur) queue.unshift(cur);
   cur=last.card; flipped=true;
   render();
@@ -471,42 +487,36 @@ function undo(){
 
 function update(){
   const u=$('bUndo'); if(u) u.disabled = hist.length===0;
-  $('cLeft').textContent=queue.length+' left';
-  $('cAgain').textContent=again.length+' again';
+  let relearn=0;
+  MISS.forEach((m,c)=>{ if(m>0 && !RET.has(c)) relearn++; });
+  $('cLeft').textContent=(total-got)+' left';
+  $('cAgain').textContent=relearn+' relearning';
   $('cGot').textContent=got+' done';
   $('fill').style.width=total?(got/total*100)+'%':'0%';
-}
-
-function roundEnd(){
-  const n=again.length;
-  $('acts').style.display='none';
-  $('dkeys').style.display='none';
-  $('dswipe').style.display='none';
-  $('cardHost').innerHTML=
-    '<div class="done">'+
-      '<h2>Round done — '+n+' to go again</h2>'+
-      '<p>You retired <b>'+got+'</b>. These '+n+' came back because you marked them <b style="color:var(--red)">Again</b>. Run them until the pile is empty — that’s the whole point.</p>'+
-      '<div class="missed-h">Still to nail</div>'+
-      '<div class="missed"><ul>'+again.map(c=>'<li>'+c.q+'</li>').join('')+'</ul></div>'+
-      '<div class="btnrow">'+
-        '<button class="btn pri" id="redo">Run these '+n+' again</button>'+
-        '<button class="btn" id="quit">Home</button>'+
-      '</div>'+
-    '</div>';
-  $('redo').onclick=()=>{queue=shuffle(again.slice());again=[];hist=[];next();};
-  $('quit').onclick=goHome;
 }
 
 function finish(){
   $('acts').style.display='none';
   $('dkeys').style.display='none';
   $('dswipe').style.display='none';
+  const hard=[...MISS.entries()].filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+  const reps=hist.length;
+  let hardHtml='', btnHard='';
+  if(hard.length){
+    hardHtml='<div class="missed-h">Hardest cards — missed at least once</div>'+
+      '<div class="missed"><ul>'+hard.map(e=>'<li>'+e[0].q+' <span style="color:var(--red);font-weight:600">×'+e[1]+'</span></li>').join('')+'</ul></div>';
+    btnHard='<button class="btn pri" id="rehard">Run the hardest '+hard.length+' again</button>';
+  }
   $('cardHost').innerHTML=
     '<div class="done">'+
-      '<h2>Pile cleared</h2>'+
-      '<p>Every card in <b>'+deckName+'</b> retired. Come back once more before you sleep — a second pass an hour later is worth more than doubling the first one.</p>'+
-      '<div class="btnrow"><button class="btn pri" id="quit">Home</button></div>'+
+      '<h2>All '+total+' mastered</h2>'+
+      '<p><b>'+deckName+'</b> cleared in <b>'+reps+'</b> flips'+(hard.length?' — misses had to be answered right twice, spaced apart, before they retired.':' — nothing missed. Clean sweep.')+' A second pass an hour from now is worth more than doubling this one.</p>'+
+      hardHtml+
+      '<div class="btnrow">'+btnHard+
+        '<button class="btn'+(hard.length?'':' pri')+'" id="quit">Home</button>'+
+      '</div>'+
     '</div>';
+  if(hard.length) $('rehard').onclick=()=>start(hard.map(e=>e[0]),'Hardest — '+deckName,true);
   $('quit').onclick=goHome;
 }
 
