@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f6f4">
-<title>GST Recall — Units 1, 2 &amp; 5</title>
+<title>AAA Crash Room — Learn · Drill · Case Lab</title>
 <style>
   :root{
     --bg:#f6f6f4;
@@ -39,7 +39,7 @@
     font-size:28px;font-weight:400;letter-spacing:-.01em;margin:0 0 6px;
   }
   h1 .hl{background:linear-gradient(transparent 58%, var(--mark) 42%);padding:0 3px}
-  .lede{color:var(--mute);font-size:14px;margin:0 0 30px;max-width:52ch}
+  .lede{color:var(--mute);font-size:14px;margin:0 0 26px;max-width:56ch}
   .lede b{color:var(--ink);font-weight:600}
   .lede .again-w{color:var(--red);font-weight:600}
 
@@ -58,10 +58,11 @@
   .deck:hover{background:#fbfbf9}
   .deck:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .deck-name{font-size:15px;font-weight:500}
+  .deck-name small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
   .deck-n{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 
   .allbtn{
-    display:block;width:100%;margin-top:28px;padding:16px;
+    display:block;width:100%;margin-top:16px;padding:16px;
     background:var(--ink);color:#fff;border:0;border-radius:10px;
     font:inherit;font-size:15px;font-weight:600;cursor:pointer;
   }
@@ -69,10 +70,11 @@
   .allbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
   .foot{margin-top:34px;font-size:11.5px;color:var(--mute);line-height:1.6}
+  .foot b{color:var(--ink);font-weight:600}
 
-  /* ---------- study ---------- */
-  .study{display:none}
-  .study.on{display:block}
+  /* ---------- shared study chrome ---------- */
+  .mode{display:none}
+  .mode.on{display:block}
   .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
   .back{
     background:none;border:0;color:var(--mute);font:inherit;font-size:13.5px;font-weight:500;
@@ -87,7 +89,7 @@
   .track{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:20px}
   .fill{height:100%;background:var(--green);width:0;transition:width .3s ease}
 
-  /* ---------- card ---------- */
+  /* ---------- card (drill) ---------- */
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:22px 22px 18px;cursor:pointer;
@@ -119,7 +121,7 @@
   .ans.on{display:block;animation:in .16s ease}
   .ans p{margin:0 0 9px;font-size:15px;line-height:1.55}
   .ans p:last-child{margin-bottom:0}
-  .ans b{
+  .ans b, .lbody b{
     font-weight:650;
     background:linear-gradient(transparent 58%, var(--mark) 42%);
     padding:0 2px;
@@ -130,12 +132,66 @@
   }
   .hint b{background:none;padding:0;color:var(--amber);font-weight:650}
 
+  /* ---------- learn screens ---------- */
+  .lscreen{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 22px 20px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(28,28,26,.05), 0 10px 28px -18px rgba(28,28,26,.18);
+    animation:in .18s ease;
+  }
+  .lh{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.3;margin:0 0 12px}
+  .lbody p{margin:0 0 10px;font-size:15px;line-height:1.6}
+  .lbody p:last-child{margin-bottom:0}
+  .say{
+    margin-top:15px;padding:10px 13px;border-left:3px solid var(--green);
+    background:var(--green-soft);border-radius:0 10px 10px 0;
+    font-size:13.5px;line-height:1.55;color:#174d36;
+  }
+  .say .tag{display:block;font-size:10px;letter-spacing:.13em;font-weight:700;color:var(--green);margin-bottom:4px;text-transform:uppercase}
+  .say b{background:none;padding:0;color:#0f3d2a;font-weight:650}
+  .trap{
+    margin-top:12px;padding:2px 0 2px 12px;border-left:3px solid var(--amber-line);
+    font-size:13px;line-height:1.55;color:#6d6553;
+  }
+  .trap .tag{display:block;font-size:10px;letter-spacing:.13em;font-weight:700;color:var(--amber);margin-bottom:3px;text-transform:uppercase}
+  .trap b{background:none;padding:0;color:var(--amber);font-weight:650}
+
+  /* ---------- case lab ---------- */
+  .stagechip{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mute);
+    text-transform:uppercase;margin:0 0 10px;display:block;
+  }
+  .reqs{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px}
+  .reqs p{margin:5px 0;font-size:14px;line-height:1.5}
+  .reqs p b{font-weight:650;background:none;padding:0}
+  .recon{
+    margin-top:12px;padding:9px 11px;border:1px dashed var(--amber-line);border-radius:8px;
+    font-size:12px;line-height:1.5;color:#6d6553;
+  }
+  .mh{font-family:Georgia,serif;font-size:17px;margin:20px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+  .mh:first-of-type{margin-top:14px}
+  .chk{list-style:none;margin:8px 0 0;padding:0}
+  .chk li{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;cursor:pointer}
+  .chk li:last-child{border-bottom:0}
+  .chk .box{flex:0 0 20px;height:20px;margin-top:1px;border:1.5px solid #bcbcb4;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:var(--card)}
+  .chk li.on .box{background:var(--green);border-color:var(--green)}
+  .chk li.on{color:var(--mute)}
+  .timerchip{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;font-weight:600;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);padding:3px 9px;border-radius:6px;
+    font-variant-numeric:tabular-nums;
+  }
+
   /* ---------- actions ---------- */
   .acts{
     display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;margin-top:14px;
     position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(to top, var(--bg) 75%, transparent);
   }
+  .acts.two{grid-template-columns:1fr 1fr}
+  .acts.one{grid-template-columns:1fr}
   .act{
     padding:15px 12px;border-radius:10px;cursor:pointer;font:inherit;
     font-size:15px;font-weight:600;min-height:52px;
@@ -147,6 +203,11 @@
   .again:hover{background:var(--red-soft)}
   .got{border:1.5px solid #bcd8c8;color:var(--green)}
   .got:hover{background:var(--green-soft)}
+  .nav{border:1.5px solid var(--line);color:var(--ink)}
+  .nav:hover{background:#fbfbf9}
+  .nav:disabled{opacity:.35;pointer-events:none}
+  .nav.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+  .nav.pri:hover{background:#000}
   .undo{
     width:52px;padding:0;border:1.5px solid var(--line);color:var(--mute);
     font-size:19px;line-height:1;
@@ -188,6 +249,7 @@
     h1{font-size:24px}
     .q{font-size:19px}
     .card{padding:18px 16px 15px}
+    .lscreen{padding:18px 16px 16px}
     .keys{display:none}
     .swipehint{display:block}
   }
@@ -200,16 +262,18 @@
 <div class="wrap">
 
   <section id="home">
-    <h1>GST <span class="hl">Recall</span></h1>
-    <p class="lede"><b>Say the answer out loud</b> before you flip — reading is not studying. Cards you mark <span class="again-w">Again</span> come back at the end of the round and keep coming back until they stick.</p>
+    <h1>AAA <span class="hl">Crash Room</span></h1>
+    <p class="lede"><b>The session:</b> Learn U1 → Drill U1 → Learn U2 → Drill U2 → Case Lab. Night before: <b>Study everything</b> shuffled, plus one timed case. In Drill, <b>say the answer out loud</b> before you flip — cards you mark <span class="again-w">Again</span> come back until they stick.</p>
+    <div id="learnlist"></div>
     <div id="decklist"></div>
     <button class="allbtn" id="allbtn">Study everything</button>
-    <p class="foot">Built from the Unit 1, 2 and 5 cram sheets. Section numbers are CGST Act, 2017 unless marked IGST. Rates follow the study material (to 31.10.2024) — the Sept 2025 slab change is flagged where it matters.</p>
+    <div id="caselist"></div>
+    <p class="foot" id="foot"></p>
   </section>
 
-  <section id="study" class="study">
+  <section id="study" class="mode">
     <div class="bar">
-      <button class="back" id="back">← Decks</button>
+      <button class="back" id="back">← Home</button>
       <div class="tally"><span id="cLeft">0 left</span> · <span class="t-a" id="cAgain">0 again</span> · <span class="t-g" id="cGot">0 done</span></div>
     </div>
     <div class="track"><div class="fill" id="fill"></div></div>
@@ -221,194 +285,80 @@
       <button class="act again" id="bAgain">Again</button>
       <button class="act got" id="bGot">Got it</button>
     </div>
-    <div class="keys"><kbd>Space</kbd> flip · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>Z</kbd> back · <kbd>Esc</kbd> decks</div>
-    <div class="swipehint">Tap to flip · swipe → got it · swipe ← again</div>
+    <div class="keys" id="dkeys"><kbd>Space</kbd> flip · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>Z</kbd> back · <kbd>Esc</kbd> home</div>
+    <div class="swipehint" id="dswipe">Tap to flip · swipe → got it · swipe ← again</div>
+  </section>
+
+  <section id="learn" class="mode">
+    <div class="bar">
+      <button class="back" id="lback">← Home</button>
+      <div class="tally" id="ltally">1 / 22</div>
+    </div>
+    <div class="track"><div class="fill" id="lfill"></div></div>
+
+    <div id="lessonHost"></div>
+
+    <div class="acts two">
+      <button class="act nav" id="lprev">← Back</button>
+      <button class="act nav pri" id="lnext">Next →</button>
+    </div>
+    <div class="keys"><kbd>→</kbd>/<kbd>Space</kbd> next · <kbd>←</kbd> back · <kbd>Esc</kbd> home</div>
+    <div class="swipehint">Tap the card for the next screen</div>
+  </section>
+
+  <section id="caselab" class="mode">
+    <div class="bar">
+      <button class="back" id="cback">← Home</button>
+      <span class="timerchip" id="ctimer" style="display:none">00:00</span>
+    </div>
+    <div id="caseHost"></div>
   </section>
 
 </div>
 
 <script>
-/* 13 decks · 130 cards */
-const DECKS = [
-{u:"Unit 1",un:"Fundamentals of GST",n:"Key dates & origins",cards:[
- {t:"1954",q:"Which country was first in the world to implement VAT/GST, and when?",a:["<b>France</b>, in <b>1954</b>."],hint:"Over 160 countries now have VAT/GST. Most use a single unified GST — only federal countries like <b>Brazil and Canada</b> use a dual model, which is what India copied."},
- {t:"2000",q:"What happened in the year 2000?",a:["The then Prime Minister introduced the concept of GST and <b>set up a committee</b> to design a GST model for India."]},
- {t:"2003–04",q:"What did the task force on Fiscal Responsibility & Budget Management recommend?",a:["Formed in <b>2003</b>, it recommended in <b>2004</b> a <b>fully integrated GST on a national basis</b>."]},
- {t:"2006",q:"What was announced in the 2006–07 Union Budget, and by whom?",a:["<b>P. Chidambaram</b> announced GST would be introduced from <b>1 April 2010</b>."],hint:"That deadline was missed — GST then drifted for years."},
- {t:"19 Dec 2014",q:"What was tabled in the Lok Sabha on 19 December 2014?",a:["The <b>Constitution (122nd Amendment) BILL, 2014</b>."],hint:"THE TRAP: the Bill is the <b>122nd</b>. The Act is the <b>101st</b>. Examiners swap them deliberately."},
- {t:"8 Sept 2016",q:"What happened on 8 September 2016?",a:["The President gave assent, and the Bill became the <b>Constitution (101st Amendment) Act, 2016</b>."],hint:"It has <b>20 sections</b>. Article 279A was notified 12.09.2016; the rest on 16.09.2016."},
- {t:"15 Sept 2016",q:"What happened on 15 September 2016?",a:["The President <b>constituted the GST Council</b>."],hint:"Article 279A provisions came into force three days earlier, on 12 September 2016."},
- {t:"12 April 2017",q:"What happened on 12 April 2017?",a:["The President gave assent to the <b>CGST, IGST, UTGST and Compensation Cess</b> Bills — they became Acts."]},
- {t:"30 June 2017",q:"What was the position on 30 June 2017?",a:["All States and UTs had passed their SGST/UTGST Acts — <b>except Jammu & Kashmir</b>."]},
- {t:"1 July 2017",q:"What happened on 1 July 2017 — and what about J&K?",a:["<b>GST was launched</b> across India.","GST was extended to <b>Jammu & Kashmir on 8 July 2017</b>."]},
-]},
+"use strict";
+const $=id=>document.getElementById(id);
 
-{u:"Unit 1",un:"Fundamentals of GST",n:"Core concepts",cards:[
- {t:"Definition",q:"Define GST in one sentence.",a:["A <b>destination-based</b> tax on <b>supply</b>, where only the <b>value you added</b> is taxed, and the <b>final consumer</b> bears the whole burden."],hint:"Three words to land: destination-based, supply, value addition."},
- {t:"Direct vs indirect",q:"What is the single difference between a direct and an indirect tax?",a:["A direct tax <b>cannot be shifted</b>. An indirect tax <b>can</b> be — it's passed down the chain to the consumer."],hint:"Indirect taxes are <b>consumption taxes</b> and are <b>regressive</b> — they ignore ability to pay."},
- {t:"Cascading",q:"Show the cascading problem with the textbook numbers.",a:["Goods ₹1,000 → excise @12.5% = ₹125","<b>VAT charged on ₹1,125, not ₹1,000</b>","VAT @14.3% = ₹160.88 → invoice <b>₹1,285.88</b>"],hint:"You paid VAT <b>on the excise duty</b>. That is cascading — tax on tax."},
- {t:"5 problems",q:"Name the five defects of the pre-GST regime.",a:["<b>1.</b> Double taxation — goods vs services was blurry (software paid both)","<b>2.</b> Cascading — VAT charged on a value including excise","<b>3.</b> No cross set-off — CENVAT Central, VAT State","<b>4.</b> VAT and service tax never integrated — States couldn't tax services","<b>5.</b> CST was non-VATable AND origin-based"]},
- {t:"CST",q:"Why was CST broken in two separate ways?",a:["It was <b>non-VATable</b> — no credit, so it stuck as a cost.","It was <b>origin-based</b> — revenue went to the State the goods came <b>from</b>, not where consumed."],hint:"That breaks the basic principle that a consumption tax should accrue where consumption happens."},
- {t:"Destination",q:"What does 'destination-based' actually mean? Give the illustration.",a:["Tax accrues where the goods are <b>consumed</b>, not produced.","A produces in Delhi and sells to B in Haryana → the tax goes to <b>Haryana</b>, not Delhi."],hint:"In the textbook's Illustration 2, the exporting State ends with <b>NIL</b> revenue. That's destination-based taxation in numbers."},
- {t:"Value addition",q:"How does GST ensure only value addition is taxed?",a:["Tax is collected at every stage, and <b>credit of tax paid at the previous stage</b> is available as set-off.","So each person pays tax only on the value <b>he</b> added, and the consumer bears the total."]},
- {t:"Taxable event",q:"What is the taxable event under GST, and what did it replace?",a:["<b>Supply</b>.","It replaced the old concepts of <b>manufacture</b>, <b>sale of goods</b>, and <b>rendering of services</b>."]},
- {t:"Dual GST",q:"Why did India adopt a dual GST model?",a:["Because of India's <b>federal structure</b> — both Centre and States have constitutional taxing powers and both need revenue.","Dual GST keeps faith with the constitutional requirement of <b>fiscal federalism</b>."],hint:"Centre and States levy <b>simultaneously</b> on the same supply chain, production to distribution."},
-]},
+/* =====================================================================
+   MODE SWITCHING
+===================================================================== */
+function show(sec){
+  $('home').style.display = (sec==='home') ? '' : 'none';
+  ['study','learn','caselab'].forEach(id=>$(id).classList.toggle('on', id===sec));
+  window.scrollTo({top:0});
+}
+function goHome(){
+  stopTimer();
+  show('home');
+}
 
-{u:"Unit 1",un:"Fundamentals of GST",n:"Constitutional articles",cards:[
- {t:"Art. 265",q:"Article 265",a:["<b>No tax shall be levied or collected except by authority of law.</b>"],hint:"Stops arbitrary taxation. The taxing body must have legislative competence."},
- {t:"Art. 245",q:"Article 245",a:["Parliament makes laws for <b>India</b>; a State legislature for <b>its State</b>.","A Parliamentary law is <b>not invalid</b> merely because it has extra-territorial operation."]},
- {t:"Art. 246",q:"Article 246 and the Seventh Schedule",a:["Article 246 gives Union and States their taxing authority.","The <b>Seventh Schedule</b> has three lists: <b>List I Union</b> (tax entries <b>82–91</b>), <b>List II State</b> (tax entries <b>45–63</b>), <b>List III Concurrent</b>."],hint:"Income tax = <b>Entry 82</b>. Customs duty = <b>Entry 83</b>."},
- {t:"Art. 246A ★",q:"Article 246A — the most important one",a:["<b>NEW.</b> Both <b>Parliament and every State</b> can make GST laws.","<b>Parliament has exclusive power</b> for inter-State supply.","For the 5 petroleum products it applies only from a date the <b>GST Council</b> recommends."],hint:"This is the article that <b>made GST possible</b>. Before it, Centre and States could never tax the same transaction. It overrides Articles 246 and 254."},
- {t:"Art. 248",q:"Article 248 — what changed?",a:["Residuary power of Parliament is now made <b>subject to Article 246A</b>."]},
- {t:"Arts. 249 & 250",q:"Articles 249 and 250 — what changed?",a:["Parliament's power to legislate on <b>State List</b> matters — in the <b>national interest</b> (249) or during an <b>Emergency</b> (250) — was <b>extended to GST</b>."]},
- {t:"Art. 268",q:"Article 268 — what changed?",a:["The words <b>'and such duties of excise on medicinal and toilet preparations'</b> were <b>omitted</b> — those duties went into GST.","Stamp duties remain."]},
- {t:"Art. 268A",q:"What happened to Article 268A?",a:["It was <b>DELETED entirely</b>."],hint:"It was the service tax article, inserted by the <b>88th Amendment, 2003</b> — and it was <b>never even notified</b>. GST made it pointless."},
- {t:"Art. 269A ★",q:"Article 269A",a:["<b>NEW.</b> IGST on inter-State supply is <b>levied and collected by the Centre</b>, then apportioned between Union and States on the Council's recommendation.","<b>Imports are deemed to be inter-State supply.</b>","Where IGST is used to pay SGST (or vice versa), that amount <b>does not form part of the Consolidated Fund</b>.","<b>Parliament</b> formulates place-of-supply principles."],hint:"The Consolidated Fund carve-out is the plumbing that lets money move between Centre and States."},
- {t:"Art. 270",q:"Article 270 — what changed?",a:["Provides for <b>distribution of GST</b> between Centre and States, by <b>order of the President</b> after considering the <b>Finance Commission's</b> recommendations."]},
- {t:"Art. 271",q:"Article 271 — what changed?",a:["Parliament can add a surcharge on taxes and keep it entirely — <b>but GST is now excluded</b> from that power."],hint:"Protects the States' share."},
- {t:"Art. 366(12A)",q:"Article 366(12A) — define GST",a:["Any tax on <b>supply of goods, or services, or both</b>, <b>except taxes on the supply of alcoholic liquor for human consumption</b>."],hint:"This is <b>why alcohol is permanently out</b> — it's excluded by the constitutional definition itself. Bringing it in would need a constitutional amendment."},
- {t:"Art. 366 others",q:"What else did Article 366 define or amend?",a:["<b>366(26A) Services</b> = <b>anything other than goods</b>.","<b>366(12) Goods</b> = includes all materials, commodities and articles <em>(already existed)</em>.","<b>'State'</b> — for Articles <b>246A, 268, 269, 269A and 279A</b> — <b>includes a UT with Legislature</b>."],hint:"That last one is why <b>Delhi, Puducherry and J&K</b> charge SGST rather than UTGST."},
- {t:"Art. 286",q:"Article 286 — what changed?",a:["<b>'Sale or purchase'</b> became <b>'supply'</b>. <b>'Goods'</b> became <b>'goods or services or both'</b>.","So States <b>cannot tax inter-State supply</b> — only the Centre can, under 269A.","The concept of <b>'declared goods of special importance'</b> was <b>omitted</b>."]},
- {t:"Art. 368",q:"Article 368 — what changed and why does it matter?",a:["<b>Article 279A was brought within its purview.</b>","So amending the GST Council now needs <b>two-thirds of each House of Parliament</b> PLUS <b>ratification by at least half the States</b>."],hint:"The Council is deliberately locked. Contrast: changing a <b>rate</b> takes only a Council recommendation and a notification."},
-]},
-
-{u:"Unit 1",un:"Fundamentals of GST",n:"GST Council (Art. 279A)",cards:[
- {t:"Who chairs",q:"Who is the Chairperson of the GST Council, and who are the members?",a:["<b>Chairperson: the Union Finance Minister.</b>","Member: the Union Minister of State for Revenue or Finance.","Members: the Minister for Finance/Taxation (or any other nominated Minister) of <b>each State</b>."]},
- {t:"Vice-Chair",q:"How is the Vice-Chairperson chosen?",a:["The <b>State members choose one from amongst themselves</b>, for such period as they decide."]},
- {t:"The numbers ★",q:"Quorum, majority, and vote weightage?",a:["<b>Quorum:</b> one-half of total members","<b>Decision:</b> not less than <b>three-fourths</b> of weighted votes of members present and voting","<b>Centre:</b> one-third of total votes cast","<b>All States together:</b> two-thirds"],hint:"Do the maths: the Centre alone can't pass anything, and the States can't steamroll the Centre. Deliberate — nobody acts alone."},
- {t:"Functions",q:"List what the GST Council recommends on.",a:["Taxes/cesses to be <b>subsumed</b>","Goods and services to be <b>taxed or exempted</b>","<b>Model GST laws</b>, principles of levy, IGST apportionment, <b>place of supply</b> principles","<b>Threshold limit</b> of turnover","<b>Rates, including floor rates with bands</b>","Special rates during a <b>natural calamity or disaster</b>","Special provisions for the <b>11 Special Category States</b>","Any other GST matter"]},
- {t:"Petroleum",q:"What special power does the Council have over petroleum?",a:["It <b>recommends the date</b> on which GST will be levied on petroleum crude, high speed diesel, motor spirit (petrol), natural gas and ATF."],hint:"Nine years on, it has never notified one."},
- {t:"11 States",q:"Name the 11 Special Category States.",a:["Arunachal Pradesh, Assam, Jammu & Kashmir, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, <b>Himachal Pradesh, Uttarakhand</b>."],hint:"People forget the last two."},
- {t:"Not invalid",q:"When are the Council's proceedings NOT invalid?",a:["Merely because of: any <b>vacancy</b> · any <b>defect in its constitution</b> · any <b>defect in a member's appointment</b> · any <b>procedural irregularity not affecting the merits</b>."]},
- {t:"Disputes",q:"What disputes must the Council set up a mechanism to resolve?",a:["(a) <b>Centre v. one or more States</b>","(b) <b>Centre + State(s) v. other State(s)</b>","(c) <b>Between two or more States</b>","— arising out of its recommendations or their implementation."],hint:"Also: it must be guided by the need for a <b>harmonised structure</b> and a <b>harmonised national market</b>."},
-]},
-
-{u:"Unit 1",un:"Fundamentals of GST",n:"In / out / subsumed",cards:[
- {t:"NOT subsumed ★",q:"Which taxes were NOT subsumed into GST?",a:["<b>Basic Customs Duty</b>","<b>Entertainment tax levied by LOCAL bodies</b> (only the State-level one went)","State excise on <b>alcohol</b>","Stamp duty, property tax, electricity duty, toll"],hint:"This is the #1 MCQ in the unit. <b>Customs duty</b> is the most common wrong answer — only CVD and Special CVD went in."},
- {t:"Central subsumed",q:"Which Central taxes were subsumed?",a:["Central Excise Duty + Additional Excise Duties","Service Tax","Excise under the <b>Medicinal & Toilet Preparations Act, 1955</b>","<b>CVD & Special CVD</b>","<b>Central Sales Tax</b>","Central surcharges & cesses relating to supply"]},
- {t:"State subsumed",q:"Which State taxes were subsumed?",a:["VAT / Sales Tax","Entry Tax (all forms) & Purchase Tax","Luxury Tax","Entertainment Tax — <b>except local bodies</b>","Tax on lottery, betting and gambling","Taxes on advertisements","State surcharges & cesses"]},
- {t:"4 principles",q:"What four principles decided what got subsumed?",a:["<b>1.</b> Must be an <b>indirect tax</b> on supply of goods or services","<b>2.</b> Must be part of the <b>transaction chain</b> (import/manufacture → consumption)","<b>3.</b> Must allow <b>free flow of credit</b> intra- and inter-State","<b>4.</b> <b>Revenue fairness</b> for both Union and States"]},
- {t:"Alcohol",q:"What is the position of alcoholic liquor for human consumption?",a:["<b>Permanently outside GST</b> — excluded by the definition in <b>Article 366(12A)</b>.","Manufacture still bears <b>State excise duty</b>; sale bears <b>CST/VAT</b>."]},
- {t:"Petroleum",q:"What is the position of the 5 petroleum products?",a:["<b>Temporarily</b> outside GST — <b>the GST Council decides the date</b> they come in.","Until then: <b>central excise</b> on manufacture, <b>CST/VAT</b> on sale."],hint:"The five: petroleum <b>crude</b>, <b>high speed diesel</b>, <b>motor spirit (petrol)</b>, <b>natural gas</b>, <b>ATF</b>."},
- {t:"Alcohol vs petrol ★",q:"State the difference between why alcohol is out and why petrol is out.",a:["<b>Alcohol is out by DEFINITION</b> — Art. 366(12A). Permanent. Only a constitutional amendment can change it.","<b>Petrol is out by DATE</b> — Art. 246A. Temporary. The GST Council just picks a day."],hint:"This exact distinction is a standard 5-marker. Don't mix them up."},
- {t:"Tobacco",q:"How is tobacco taxed?",a:["<b>GST is leviable</b> on tobacco — it's inside GST.","<b>BUT</b> the Union Government retained the power to levy <b>central excise duty</b> on it too.","So tobacco bears <b>GST + central excise</b>."]},
- {t:"Narcotics",q:"How are opium, Indian hemp and other narcotics taxed?",a:["<b>GST is leviable</b> on them.","<b>BUT</b> State Governments retained the power to levy <b>State excise duty</b>.","So they bear <b>GST + State excise</b>."],hint:"Tobacco = <b>Central</b> excise. Narcotics = <b>State</b> excise. Don't swap them."},
- {t:"Real estate",q:"What is the position of real estate?",a:["<b>Kept outside GST</b> — no GST on sale or purchase of <b>immovable property</b>."]},
-]},
-
-{u:"Unit 1",un:"Fundamentals of GST",n:"Framework & portals",cards:[
- {t:"Which tax",q:"Intra-State vs inter-State — which tax, levied by whom?",a:["<b>INTRA-STATE</b> (supplier and place of supply in the same State/UT) → <b>CGST + SGST</b>, or CGST + UTGST. Levied by Centre + that State/UT.","<b>INTER-STATE</b> (two States, two UTs, or a State and a UT) → <b>IGST</b>. Levied by the Centre only."],hint:"<b>IGST = CGST + SGST added together.</b> One tax instead of two."},
- {t:"Legislation",q:"How many GST laws does India have?",a:["<b>ONE CGST Act</b> — the Centre's, same everywhere.","<b>ONE UTGST Act</b> — for UTs with <b>no legislature</b>.","<b>MANY SGST Acts</b> — every State, plus the 3 UTs that <b>do</b> have a legislature."],hint:"<b>The rule:</b> got your own assembly? Write your own law. No assembly? Use the UTGST Act."},
- {t:"Which UTs",q:"Which UTs use the UTGST Act, and which have their own SGST Act?",a:["<b>UTGST Act</b> (no legislature): A&N Islands, Lakshadweep, <b>Ladakh</b>, Dadra & Nagar Haveli and Daman & Diu, Chandigarh.","<b>Own SGST Act</b> (has legislature): <b>Delhi, Puducherry, Jammu & Kashmir</b>."],hint:"The book's two examples: <b>Ladakh = CGST + UTGST. Delhi = CGST + SGST.</b>"},
- {t:"Uniformity",q:"Why are all the SGST Acts near-identical, and why does it matter?",a:["They follow the <b>uniform model law</b> from the GST Council.","Same taxable event, taxable person, classification, valuation, and procedure for levy and collection.","This is what <b>preserves the essence of dual GST</b>."]},
- {t:"HSN / SAC",q:"How are goods and services classified?",a:["<b>HSN</b> (Harmonised System of Nomenclature) for <b>goods</b> — chapters follow the First Schedule to the <b>Customs Tariff Act, 1975</b>.","<b>SAC</b> (Services Accounting Code) for <b>services</b>."],hint:"Classification determines the rate."},
- {t:"Thresholds",q:"State the three registration threshold tiers.",a:["<b>₹10 lakh</b> — Manipur, Mizoram, Nagaland, Tripura","<b>₹20 lakh</b> — Arunachal Pradesh, Meghalaya, Sikkim, Uttarakhand, Puducherry, Telangana","<b>₹20 lakh</b> services / <b>₹40 lakh</b> goods only — <b>all other States</b> (including Karnataka)"],hint:"Some categories must register <b>regardless of turnover</b>."},
- {t:"Credit order",q:"State the order of utilising input tax credit.",a:["<b>IGST credit first</b> — against IGST, then CGST and SGST in <b>any order, any proportion</b>.","<b>Only after IGST is fully used</b> → CGST credit → pay CGST, then IGST.","Then SGST/UTGST credit → pay SGST/UTGST, then IGST."],hint:"<b>Hard rule: CGST credit can NEVER pay SGST, and vice versa.</b> That protects the Centre–State revenue split."},
- {t:"Portals",q:"Name the three portals and who runs each.",a:["<b>www.gst.gov.in</b> — run by <b>GSTN</b>","<b>www.ewaybillgst.gov.in</b> — run by <b>NIC</b>","<b>Invoice Registration Portal (IRP)</b> — run by <b>NIC</b>"],hint:"<b>GSTN runs the main portal. NIC runs the other two.</b> E-invoicing applies above <b>₹5 crore</b> turnover."},
- {t:"Comp cess",q:"What is the Compensation Cess?",a:["Levied under the <b>GST (Compensation to States) Cess Act, 2017</b> on luxury/demerit goods — <b>pan masala, tobacco, aerated waters, motor cars</b>.","On <b>both</b> intra-State and inter-State supplies.","Originally 5 years to 30 June 2022, <b>extended to 31 March 2026</b>."],hint:"Each State gets compensation for <b>5 years</b> from when it brought its SGST Act into force."},
-]},
-
-{u:"Unit 2",un:"GST Acts & Definitions",n:"The three Acts",cards:[
- {t:"Comparison ★",q:"Compare CGST, SGST and IGST across the five rows.",a:["<b>Levied by:</b> Centre · State · Centre","<b>Applies to:</b> intra-State · intra-State · inter-State + imports","<b>Revenue to:</b> Centre · State · Centre, then the <b>destination State</b>","<b>Act:</b> CGST Act 2017 · Karnataka GST Act 2017 · IGST Act 2017","<b>ITC use:</b> CGST→IGST · SGST→IGST · IGST→CGST→SGST"],hint:"Almost certainly a question. It's one table — learn it cold."},
- {t:"CGST",q:"Salient features of the CGST Act.",a:["Levy under <b>s.9</b>; rate <b>capped at 20%</b> in the Act itself","<b>ITC ss.16–21</b>","<b>Composition scheme s.10</b> — lower fixed rate, <b>no ITC</b>","<b>Reverse charge s.9(3)/9(4)</b>","Time, value and place of supply <b>ss.12–15</b>","Penalties and offences <b>ss.122–138</b>"],hint:"It subsumed excise duty, service tax and CVD."},
- {t:"SGST",q:"Salient features of the SGST / Karnataka GST Act.",a:["<b>Mirror legislation</b> — near-identical to CGST, just 'State tax' for 'central tax'","Revenue accrues <b>entirely to the State</b> = <b>fiscal autonomy</b>","<b>Uniform model law</b> from the Council keeps 'one nation one tax' real","<b>SGST credit can never be used against CGST</b>","Subsumed VAT, entry tax, luxury tax, State entertainment tax, purchase tax"],hint:"Karnataka GST Act, 2017 = <b>Karnataka Act No. 27 of 2017</b>. It also governs State GSTAT benches and the State AAR."},
- {t:"IGST",q:"Salient features of the IGST Act.",a:["Levy under <b>s.5</b>; imports treated as inter-State under <b>s.7</b>","<b>Destination-based</b> — revenue goes where consumed","<b>Place of supply rules: Chapter V, ss.10–13</b>","<b>Exports zero-rated under s.16</b>","Credit order <b>IGST → CGST → SGST</b>","Special provisions for <b>OIDAR</b>"]},
- {t:"Zero-rated",q:"What are the two options for an exporter under s.16 IGST?",a:["<b>1.</b> Pay IGST and <b>claim a refund</b>, or","<b>2.</b> Export under a <b>Letter of Undertaking (LUT)</b> <b>without paying tax</b> at all."],hint:"Supplies to <b>SEZ units and developers</b> are also zero-rated."},
- {t:"Why IGST",q:"Why does IGST exist at all?",a:["It's the <b>bridge mechanism</b> of the dual GST model — one tax instead of two for inter-State trade.","The Centre collects it and apportions it to the <b>consuming</b> State, which is how the destination principle works across borders."],hint:"It also removed the old problem of the credit chain breaking on inter-State sales, because CST was non-VATable."},
- {t:"Credit rule",q:"State the one hard rule about CGST and SGST credit.",a:["<b>CGST credit can NEVER be used to pay SGST. SGST credit can NEVER be used to pay CGST.</b>"],hint:"Because CGST money belongs to the Centre and SGST money belongs to the State. Letting them cross would mean one government paying the other's bills. <b>IGST is the exception</b> — it can go anywhere, because IGST <em>is</em> CGST + SGST combined."},
-]},
-
-{u:"Unit 2",un:"GST Acts & Definitions",n:"Definitions — Tier 1 (the 14)",cards:[
- {t:"Define",q:"Aggregate Turnover",a:["<b>Section 2(6), CGST Act, 2017</b>","Everything you sold across all of India under <b>one PAN</b>, before tax.","<b>Taxable supplies</b> (excluding inward supplies on reverse charge) <b>+ exempt supplies + exports + inter-State supplies</b>","Computed on an <b>all-India basis</b>, <b>excluding</b> CGST, SGST, UTGST, IGST and cess"],hint:"Why it matters: decides (i) whether you must <b>register</b> and (ii) whether you can use the <b>composition scheme</b>."},
- {t:"Define",q:"Business",a:["<b>Section 2(17), CGST Act, 2017</b>","Almost <b>any</b> activity. Even if you made <b>no profit</b>. Even if you did it <b>once</b>.","Trade, commerce, manufacture, profession, vocation, adventure, wager or similar activity","Also: clubs charging members for a <b>subscription</b> · <b>admission to premises for consideration</b> · commencement or closure of business · holder of an office · race club · Government as public authority"],hint:"The two phrases that carry the marks: <b>'whether or not for a pecuniary benefit'</b> and <b>'whether or not there is volume, frequency, continuity or regularity'</b>."},
- {t:"Define",q:"Capital Goods",a:["<b>Section 2(19), CGST Act, 2017</b>","Big stuff that goes on the <b>balance sheet</b>, not into expenses.","Value is <b>capitalised in the books of account</b> of the person claiming ITC, <b>and</b> used or intended to be used for business."],hint:"It's an <b>accounting</b> test, not a size or price test. Van you depreciate = yes. Laptop written off in year one = no."},
- {t:"Define",q:"Composite Supply",a:["<b>Section 2(30), CGST Act, 2017</b>","Things that <b>naturally go together</b>, one of which is the main one.","Two or more taxable supplies · <b>naturally bundled</b> · in the <b>ordinary course of business</b> · one is the <b>principal supply</b>."],hint:"<b>Tax = rate of the principal supply</b>, applied to the whole value. Example: charger with a phone."},
- {t:"Define",q:"Mixed Supply",a:["<b>Section 2(74), CGST Act, 2017</b>","Random things bundled together for <b>one price</b>.","Two or more <b>individual</b> supplies, made in conjunction, <b>for a single price</b>, where it is <b>not</b> a composite supply."],hint:"<b>Tax = the highest rate</b> in the bundle. Example: gift hamper of chocolates, sweets, dry fruits."},
- {t:"Define",q:"Principal Supply",a:["<b>Section 2(90), CGST Act, 2017</b>","The <b>predominant element</b> of a composite supply, to which every other supply in the bundle is <b>ancillary</b>."]},
- {t:"Define",q:"Casual Taxable Person",a:["<b>Section 2(20), CGST Act, 2017</b>","Occasional seller with <b>no fixed place of business in THAT State</b>.","Occasionally undertakes supply in the course or furtherance of business — as principal, agent or otherwise."],hint:"A Karnataka jeweller doing a Delhi exhibition. He may well have a shop in Karnataka."},
- {t:"Define",q:"Non-resident Taxable Person",a:["<b>Section 2(77), CGST Act, 2017</b>","Occasional seller with <b>no fixed place of business or residence ANYWHERE IN INDIA</b>."],hint:"A Dubai trader doing that same Delhi exhibition. <b>The difference from casual is 'in that State' vs 'in India'.</b>"},
- {t:"Define",q:"Reverse Charge",a:["<b>Section 2(98), CGST Act, 2017</b>","The <b>buyer pays the tax instead of the seller</b>.","Liability to pay by the <b>recipient</b> instead of the supplier, under <b>s.9(3) or 9(4) CGST</b>, or <b>s.5(3) or 5(4) IGST</b>."],hint:"<b>Don't drop the IGST half</b> — that's the limb covering imported services. It exists because the seller is hard to reach: unregistered, or sitting abroad."},
- {t:"Define",q:"Input Tax",a:["<b>Section 2(62), CGST Act, 2017</b>","The GST charged <b>TO you</b> on things you bought.","CGST/SGST/IGST/UTGST charged on any supply <b>made to</b> a registered person.","<b>Includes</b> IGST on import of goods and reverse-charge tax. <b>Excludes</b> tax paid under the <b>composition levy</b>."]},
- {t:"Define",q:"Input Tax Credit",a:["<b>Section 2(63), CGST Act, 2017</b>","The <b>credit</b> of that input tax — what you set off against what you owe.","You pay GST when you buy; you collect GST when you sell; you subtract the first from the second and pay only the difference."],hint:"Buy for ₹1,000 + ₹180 GST. Sell for ₹1,500 + ₹270 GST. Claim ₹180 credit, <b>pay ₹90</b>. That ₹90 is 18% of the ₹500 you added. This is what kills cascading."},
- {t:"Define",q:"Goods",a:["<b>Section 2(52), CGST Act, 2017</b>","<b>Movable stuff.</b> Not money. Not securities.","Every kind of <b>movable property other than money and securities</b>, <b>but includes</b> actionable claims, growing crops, grass, and things attached to land <b>agreed to be severed before supply</b>."]},
- {t:"Define",q:"Place of Business",a:["<b>Section 2(85), CGST Act, 2017</b>","Anywhere you actually operate — and you can have <b>many</b>. Three limbs joined by <b>OR</b>:","(a) where business is <b>ordinarily carried on</b>, <b>including a warehouse or godown</b>","(b) where you keep your <b>books of account</b>","(c) where you do business <b>through an agent</b>"],hint:"Every place of business must be declared in your registration. An undeclared godown means the goods there can be treated as <b>unaccounted stock</b>."},
- {t:"Define",q:"Works Contract",a:["<b>Section 2(119), CGST Act, 2017</b>","Building or repair work on a <b>building</b>, where <b>goods also change hands</b>.","Contract for building, construction, fabrication, erection, installation, repair, maintenance, renovation etc. of <b>immovable property</b>, involving <b>transfer of property in goods</b>."],hint:"Needs <b>BOTH</b>: immovable property AND transfer of goods. Repairing a car = no. Repairing a building = yes."},
- {t:"Define",q:"Export of Services — the five conditions",a:["<b>Section 2(6), IGST Act, 2017</b>","<b>1.</b> Supplier located <b>in India</b>","<b>2.</b> Recipient located <b>outside India</b>","<b>3.</b> Place of supply <b>outside India</b>","<b>4.</b> Payment in <b>convertible foreign exchange</b> (or INR where RBI permits)","<b>5.</b> Supplier and recipient are <b>not merely establishments of a distinct person</b>"],hint:"All five must be satisfied <b>cumulatively</b>. Condition 5 means a head office can't 'export' to its own branch."},
-]},
-
-{u:"Unit 2",un:"GST Acts & Definitions",n:"Definitions — Tier 2",cards:[
- {t:"Define",q:"Agent",a:["<b>Section 2(5), CGST Act, 2017</b>","Sells or buys <b>on behalf of someone else</b>, as a business.","Includes a <b>factor, broker, commission agent, arhatia, del credere agent, auctioneer</b> or any other mercantile agent, <b>by whatever name called</b>."],hint:"The other person is the <b>Principal</b>, s.2(88). An <b>arhatia</b> is a traditional agricultural-market commission agent. A <b>del credere</b> agent also guarantees the buyer will pay."},
- {t:"Define",q:"Person",a:["<b>Section 2(84), CGST Act, 2017</b>","Individual · HUF · company · firm · LLP · AOP/BOI (in or outside India) · corporation under a Central/State Act or Government company · <b>body corporate incorporated outside India</b> · co-operative society · local authority · Central or State Government · society · trust · every <b>artificial juridical person</b>."]},
- {t:"Define",q:"Supplier",a:["<b>Section 2(105), CGST Act, 2017</b>","The person supplying the goods or services — and <b>includes an agent</b> acting on his behalf."]},
- {t:"Define",q:"Input Service Distributor (ISD)",a:["<b>Section 2(61), CGST Act, 2017</b>","A head office that receives bills for <b>input services</b> and passes the credit to branches with the <b>same PAN</b>.","An <b>office of the supplier</b> receiving tax invoices under s.31 for input services, issuing a prescribed document to distribute CGST/SGST/IGST/UTGST credit."]},
- {t:"Define",q:"Intermediary",a:["<b>Section 2(13), IGST Act, 2017</b>","A middleman who <b>arranges or facilitates</b> a supply between <b>two or more persons</b> — but <b>does NOT supply on his own account</b>."],hint:"<b>Two-part test:</b> at least <b>three parties</b>, and he must not be supplying on his own account. That's what separates an intermediary from a principal-to-principal supply."},
- {t:"Define",q:"Outward Supply",a:["<b>Section 2(83), CGST Act, 2017</b>","Anything you supply out — by <b>sale, transfer, barter, exchange, licence, rental, lease or disposal</b>, or any other mode — made or agreed to be made in the course or furtherance of business."]},
- {t:"Define",q:"Exempt Supply",a:["<b>Section 2(47), CGST Act, 2017</b>","Supply attracting a <b>nil rate</b> of tax, or <b>wholly exempt</b> under <b>s.11 CGST</b> or <b>s.6 IGST</b> — <b>and includes non-taxable supply</b>."],hint:"That last clause matters: exempt supply <b>includes</b> non-taxable supply."},
- {t:"Define",q:"Job Work",a:["<b>Section 2(68), CGST Act, 2017</b>","Any treatment or process undertaken <b>on goods belonging to another registered person</b>."],hint:"If the goods are yours, it's manufacture, not job work."},
- {t:"Define",q:"Manufacture",a:["<b>Section 2(72), CGST Act, 2017</b>","Processing of raw material or inputs resulting in a <b>new product having a distinct name, character and use</b>."]},
- {t:"Define",q:"Registered Person",a:["<b>Section 2(94), CGST Act, 2017</b>","A person registered under <b>section 25</b> — <b>but does NOT include a person holding a Unique Identity Number (UIN)</b>."],hint:"UIN holders are UN bodies, embassies and consulates. They're in the system to <b>claim refunds</b>, not to pay tax — so the Act deliberately keeps them out."},
- {t:"Define",q:"Adjudicating Authority",a:["<b>Section 2(4), CGST Act, 2017</b>","Any authority authorised to pass an order or decision under the Act.","<b>Excludes</b> the CBIC, the Revisional Authority, the AAR, the AAAR, the Appellate Authority, the Appellate Tribunal, and the authority under s.171(2)."],hint:"It's the <b>first-stage</b> decider, not an appeal body."},
- {t:"Define",q:"Services",a:["<b>Section 2(102), CGST Act, 2017</b>","<b>Anything other than goods</b>, money and securities.","<b>BUT includes</b> activities relating to the <b>use or conversion of money</b>, from one form/currency/denomination to another, <b>for which a separate consideration is charged</b>."],hint:"Forex at an airport counter: the currency isn't taxed, but the <b>commission is a service</b>. 'Goods' and 'services' are drafted as a pair so that together they cover everything."},
- {t:"Define",q:"Import of Services",a:["<b>Section 2(11), IGST Act, 2017</b>","Supplier located <b>outside India</b> + recipient located <b>in India</b> + place of supply <b>in India</b>."],hint:"Compare <b>Import of goods s.2(10)</b> = simply <b>bringing goods into India</b> from outside."},
-]},
-
-{u:"Unit 2",un:"GST Acts & Definitions",n:"The 4 distinctions",cards:[
- {t:"Distinguish ★",q:"Composite vs Mixed supply — give at least four points of difference.",a:["<b>Naturally bundled?</b> Composite yes · Mixed no","<b>Single price?</b> Composite — not essential · Mixed — <b>yes, that's the defining feature</b>","<b>Principal supply?</b> Composite yes · Mixed no","<b>Rate charged:</b> Composite = <b>rate of the principal supply</b> · Mixed = <b>highest rate</b> in the bundle","<b>Example:</b> charger with a phone · gift hamper for one price"],hint:"<b>The order to apply:</b> ask 'is it composite?' FIRST. Only if no, check mixed. A supply can be mixed only if it is not composite."},
- {t:"Distinguish",q:"Casual vs Non-resident taxable person",a:["<b>Casual</b> — no fixed place of business <b>in that State</b>. He may have one elsewhere in India.","<b>Non-resident</b> — no fixed place of business or residence <b>anywhere in India</b>."],hint:"Karnataka jeweller at a Delhi exhibition = casual. Dubai trader doing the same = non-resident."},
- {t:"Distinguish",q:"Place of business vs Principal place of business",a:["<b>Place of business s.2(85)</b> = <b>every</b> location you operate from. Factual, plural.","<b>Principal place of business s.2(89)</b> = the <b>one</b> specified in your <b>certificate of registration</b>. Documentary, singular."],hint:"It's not 'the biggest office'. It's whatever you wrote on the form. Notices get served there and it fixes jurisdiction."},
- {t:"Distinguish",q:"Taxable vs Exempt vs Non-taxable supply",a:["<b>Taxable s.2(108)</b> — <b>leviable to tax</b> under the Act","<b>Exempt s.2(47)</b> — nil rate or wholly exempt under s.11 CGST / s.6 IGST, <b>and includes non-taxable supply</b>","<b>Non-taxable s.2(78)</b> — not leviable to tax at all, e.g. <b>alcoholic liquor</b>"],hint:"Why it matters: <b>aggregate turnover counts taxable AND exempt supplies together</b>."},
- {t:"Naturally bundled",q:"How do you tell if supplies are 'naturally bundled'? Give the indicators.",a:["<b>1.</b> The <b>recipient expects</b> them as a package (mobile phone always sold with a battery)","<b>2.</b> <b>Most suppliers</b> in that line of business offer the same bundle (catering on board with air transport)","<b>3.</b> One is the <b>main service</b> and the others are <b>ancillary</b> to enjoying it (hotel stay with free breakfast)","<b>4.</b> <b>Single price</b>, paid regardless of how much you use","<b>5.</b> Advertised as a package · not available separately · <b>integral</b> — remove one and the nature changes"],hint:"There's <b>no straitjacket formula</b>. Each case is examined on its own facts."},
- {t:"Trap",q:"'Composite supply is treated as the supply attracting the highest rate of tax.' Examine the validity.",a:["<b>FALSE.</b>","That is the rule for <b>MIXED</b> supply, under <b>s.8(b)</b>.","A <b>composite</b> supply is treated as a supply of the <b>principal supply</b>, under <b>s.8(a)</b>, and taxed at the principal supply's rate."],hint:"This exact question is in your study material. They've deliberately swapped the two rules."},
-]},
-
-{u:"Unit 2",un:"GST Acts & Definitions",n:"Composite vs mixed — applied",cards:[
- {t:"3 outcomes ★",q:"A case study gives you bundled items. What are the THREE possible answers?",a:["<b>1. COMPOSITE</b> — naturally bundled, one main item → rate of the <b>main item</b>","<b>2. MIXED</b> — not bundled, but <b>one single price</b> → <b>highest rate</b>","<b>3. NEITHER</b> — not bundled, and <b>priced separately</b> → <b>each at its own rate</b>"],hint:"<b>Most students only know two.</b> If a case study has three parts, one is very likely testing the third."},
- {t:"Worked",q:"Rati Computers supplies a laptop (₹52,000) with a bag (₹3,000) for ₹55,000. Laptop 18%, bag 28%. Nature and tax?",a:["Naturally bundled → <b>COMPOSITE supply</b>, principal supply = the <b>laptop</b>.","Under <b>s.8(a)</b>, taxed as a supply of the principal supply.","<b>Whole ₹55,000 taxed at 18% = ₹9,900.</b>"],hint:"The bag's 28% is irrelevant — it gets pulled down to 18%."},
- {t:"Worked",q:"Sringaar Enterprises supplies 10,000 kits at ₹50 each (₹5,00,000). Each kit: shampoo 18%, face wash 28%, kajal 12%. Nature and tax?",a:["Not naturally bundled, but a <b>single price</b> → <b>MIXED supply</b>.","Under <b>s.8(b)</b>, taxed at the <b>highest rate</b> — the face wash at 28%.","<b>Whole ₹5,00,000 taxed at 28% = ₹1,40,000.</b>"]},
- {t:"Worked",q:"Car servicing involving spare parts and labour, where the value of goods and services is shown SEPARATELY. Nature and tax?",a:["Not naturally bundled, and <b>no single price</b> → <b>NEITHER composite nor mixed</b>.","Each is taxed at <b>its own applicable rate</b> — goods at the goods rate, services at the services rate."],hint:"This is the third outcome. A single price is <b>essential</b> to a mixed supply."},
- {t:"How to write",q:"What's the three-move structure for answering a composite/mixed case study?",a:["<b>1. State the rule</b> with the section — s.2(30)/s.2(74) and s.8.","<b>2. Apply it to the facts</b> — say <em>why</em> it is or isn't naturally bundled, and name the principal supply.","<b>3. Conclude with the rate</b> and the number."],hint:"<b>The marks are in the reasoning, not the label.</b> Writing 'composite supply, ₹9,900' gets about 1 mark. Explaining why gets full marks even if the arithmetic slips."},
-]},
-
-{u:"Unit 5",un:"GST and Technology",n:"GSTN",cards:[
- {t:"Why",q:"Why was a common portal (GSTN) needed at all? Two reasons.",a:["<b>1. Integration problem</b> — Centre and States ran <b>separate IT systems</b> on different laws, formats and levels of maturity. <b>36 tax administrations</b> had to come onto one platform.","<b>2. Settlement problem</b> — GST is <b>destination-based</b>, so IGST money constantly moves between Centre and States. Something had to act as a <b>clearing house</b>."]},
- {t:"Structure ★",q:"GSTN — what kind of company, incorporated when, with what capital?",a:["A <b>Section 8 company</b> — meaning <b>not-for-profit</b> — under the Companies Act.","Incorporated <b>28 March 2013</b>.","Authorised capital <b>₹10 crore</b>."]},
- {t:"Ownership ★",q:"GSTN ownership — then and now.",a:["<b>Originally:</b> Centre 24.5% · States + Empowered Committee 24.5% · <b>private financial institutions 51%</b>.","<b>Now: 100% Government-owned</b> — Centre 50%, States and UTs 50%."],hint:"Say <b>both</b>, plus the reason for the change: <b>strategic Government control over sensitive taxpayer data</b>. That reason is usually the extra mark."},
- {t:"Vision",q:"State GSTN's vision.",a:["To become a trusted <b>National Information Utility (NIU)</b> providing a <b>reliable, efficient and robust IT backbone</b> for the smooth functioning of GST, enabling economic agents to leverage the <b>entire nation as One Market</b> with <b>minimum indirect tax compliance cost</b>."]},
- {t:"Mission",q:"State GSTN's mission — any five.",a:["Common and shared <b>IT infrastructure</b> to Centre, States and taxpayers","Common <b>registration, return and payment</b> services","<b>Partner with other agencies</b> for a user-friendly eco-system","<b>Encourage and collaborate with GSPs</b>","<b>Research and best practices</b>; training and consultancy","<b>Back-end services</b> to tax departments","Develop a <b>Taxpayer Profiling Utility (TPU)</b>","Improve <b>compliance and transparency</b>"]},
- {t:"Functions ★",q:"List GSTN's six functions.",a:["<b>1.</b> Facilitating <b>registration</b> — issues the 15-digit PAN-based <b>GSTIN</b>","<b>2.</b> <b>Forwarding returns</b> to Central and State authorities","<b>3.</b> <b>Computation and settlement of IGST</b>","<b>4.</b> <b>Matching tax payments</b> with the banking network","<b>5.</b> <b>MIS reports</b> to Centre and States","<b>6.</b> <b>Analysis of taxpayers' profiles</b>"],hint:"Memory hook: <b>Register · Return · Settle · Match · Report · Profile</b>"},
- {t:"Features",q:"Salient features of GSTN.",a:["Trusted <b>National Information Utility</b>","<b>Handles complex transactions</b> — huge volume plus IGST settlement across Centre and 36 States/UTs","<b>Strategic Government control</b> — the data is sensitive","<b>Expenses shared</b> between Centre and States","<b>One single portal</b>, over <b>internet</b> (taxpayers, CAs) and <b>intranet</b> (tax officials)"]},
- {t:"Eco-system",q:"Describe the GST eco-system.",a:["Everyone links to one portal: <b>taxpayer → tax professional → GST portal (GSTN) → Central tax authorities → State/UT Commercial Tax Departments → banks → accounting authorities</b>."]},
- {t:"GSTIN",q:"What is a GSTIN?",a:["The GST identification number — a <b>15-digit</b>, <b>PAN-based</b>, <b>State-specific</b> number.","One registration per State/UT. Registration is <b>not tax-specific</b> — a single registration covers CGST, SGST/UTGST, IGST and cess."]},
- {t:"Current",q:"Give one current development involving GSTN.",a:["GSTN launched the <b>Invoice Management System (IMS)</b> in <b>October 2024</b>.","It lets the recipient <b>Accept, Reject or keep Pending</b> each invoice <em>before</em> GSTR-2B is generated — so the taxpayer now controls what enters his credit statement."],hint:"Also: NIC launched the <b>E-Way Bill 2.0 portal</b> on <b>1 July 2025</b>, running alongside the original with automatic syncing so work continues if one goes down."},
-]},
-
-{u:"Unit 5",un:"GST and Technology",n:"GSP & ASP",cards:[
- {t:"Concept ★",q:"What is a GST Suvidha Provider, and what's the underlying idea?",a:["GSTN follows a <b>platform approach</b> — every function (registration, uploading invoices, filing returns, payments) is available through <b>APIs</b>.","GSTN selected certain <b>IT / ITeS / financial technology</b> companies, called <b>GSPs</b>, and gave them access to build apps for taxpayers."],hint:"<b>Say this line — it's worth a mark:</b> a GSP is an <b>additional channel</b> and using it is <b>completely optional</b>. Any taxpayer can go straight to gst.gov.in."},
- {t:"What they build",q:"What do GSPs actually develop?",a:["<b>Return filing</b> applications","<b>Reconciliation</b> of the purchase register against auto-populated data — <b>accept / reject / modify</b>","Compliance <b>dashboards</b>","<b>Role-based access</b> so a large company can split invoice uploading and return filing between staff","Apps for <b>tax professionals</b> managing many clients","<b>ERP / accounting package integration</b>"]},
- {t:"Who qualifies",q:"Who can become a GSP? State the pre-qualification criteria.",a:["A company <b>registered in India</b> in the <b>IT / ITeS / BFSI</b> domain.","Must meet GSTN's <b>pre-qualification criteria</b>: minimum <b>paid-up capital</b> · minimum <b>average turnover</b> over the last 3 years · <b>back-end infrastructure located in India</b> · a live demonstration through the <b>GST System sandbox</b>."]},
- {t:"The contract",q:"What happens after a GSP qualifies?",a:["It <b>signs a contract with GSTN</b> covering: definitions, responsibilities and <b>legal liabilities</b> · the <b>technical architectural framework</b> for integration · <b>commercial terms with SLAs</b>.","On signing it receives a <b>unique licence key (Client ID + Client Secret)</b> to authenticate every API call.","It can generate <b>multiple licence keys</b>."],hint:"This is how GSTN keeps API access <b>controlled and traceable</b>."},
- {t:"Architecture ★",q:"Describe the architecture for a GSP to integrate with the GST system.",a:["<b>TAXPAYER</b> (own ERP / accounting software)","↓","<b>ASP</b> — builds the app the taxpayer sees; converts raw sales/purchase data into GST format","↓","<b>GSP</b> — licensed API gateway; authenticates with its licence key over a secure channel","↓","<b>GSTN / GST SYSTEM</b> → www.gst.gov.in"],hint:"This is the literal answer to the syllabus phrase 'architecture to integrate with GST system'. Draw the box."},
- {t:"Two interactions",q:"When a taxpayer onboards a GSP, how many sets of interactions are there?",a:["<b>Two.</b>","<b>1.</b> Between the <b>taxpayer and the GSP</b>","<b>2.</b> Between the <b>GSP and the GST System</b>"]},
- {t:"ASP vs GSP ★",q:"Distinguish between an ASP and a GSP.",a:["The <b>ASP handles the DATA</b>. The <b>GSP handles the CONNECTION</b>.","ASPs face the taxpayer — they take raw purchase and sales data, turn it into returns, and pass it to the GST System <b>through a GSP</b>.","Many companies are <b>both</b>."]},
- {t:"Eco-system",q:"Describe the GSP eco-system, layer by layer.",a:["<b>Data source</b> — taxpayer's ERP: generates invoices and transaction data","<b>Application layer</b> — <b>ASP</b>: converts data into GST format, provides the interface","<b>Gateway layer</b> — <b>GSP</b>: licensed, secure API access into GSTN","<b>Core layer</b> — <b>GSTN</b>: registration, returns, payments, ledgers, IGST settlement","<b>Adjacent</b> — <b>NIC</b>: e-way bill portal and the IRP"]},
- {t:"Current",q:"Give one current development showing GSPs and ASPs at work.",a:["<b>GSTN Advisory No. 661 (21 May 2026)</b> made <b>'Ship-To GSTIN'</b> mandatory in Bill-To/Ship-To e-way bill transactions, and added a voluntary <b>EWB closure</b> facility.","NIC released the API changes in the <b>sandbox</b> first, and <b>ERP vendors, GSPs and ASPs</b> had to test and deploy them before go-live on <b>1 August 2026</b>."],hint:"This is the only recent development that shows the GSP layer doing its architectural job. Perfect closing line for a GSP question."},
-]},
-
-{u:"Unit 5",un:"GST and Technology",n:"The three portals",cards:[
- {t:"The three ★",q:"Name the three portals and who runs each.",a:["<b>www.gst.gov.in</b> — run by <b>GSTN</b> — registration, returns, payments, refunds","<b>www.ewaybillgst.gov.in</b> — run by <b>NIC</b> — e-way bill","<b>Invoice Registration Portal (IRP)</b> — run by <b>NIC</b> — e-invoices"],hint:"<b>Only one thing to remember: GSTN runs the main portal, NIC runs the other two.</b> NIC = National Informatics Centre, Ministry of Electronics & IT."},
- {t:"E-way bill",q:"What is an e-way bill?",a:["An <b>electronic document generated on the portal evidencing the MOVEMENT OF GOODS</b>.","Generated at <b>www.ewaybillgst.gov.in</b>, managed by <b>NIC</b>."]},
- {t:"E-invoice",q:"Who has to issue e-invoices, and where?",a:["All registered businesses with <b>PAN-based aggregate turnover above ₹5 crore</b> in any preceding financial year from 2017-18 onwards.","Uploaded to the <b>Invoice Registration Portal (IRP)</b>, managed by <b>NIC</b>."]},
- {t:"Access",q:"Who can access the GST common portal, and how?",a:["Over the <b>internet</b> — by <b>taxpayers and their CAs / tax advocates</b>.","Over the <b>intranet</b> — by <b>tax officials</b>.","It is <b>one single common portal</b> for all GST-related services."]},
-]},
-];
-
-/* ---------- state ---------- */
-const $ = id => document.getElementById(id);
-let queue=[], again=[], got=0, total=0, cur=null, flipped=false, deckName="", hist=[];
-
+/* =====================================================================
+   HOME
+===================================================================== */
 function buildHome(){
+  /* Learn */
+  const lh=$('learnlist'); lh.innerHTML='';
+  const lu=document.createElement('div');
+  lu.className='unit'; lu.innerHTML='<span>1 · Learn — tap-through lessons</span><small>read → rule → say it</small>';
+  lh.appendChild(lu);
+  const llist=document.createElement('div'); llist.className='decklist';
+  LESSONS.forEach((L,i)=>{
+    const b=document.createElement('button');
+    b.className='deck';
+    const gaps=L.screens.filter(s=>s.gap).length;
+    b.innerHTML='<span class="deck-name">'+L.u+' — '+L.un+
+      '<small>'+L.screens.length+' screens'+(gaps?' · '+gaps+' marked gaps':'')+'</small></span><span class="deck-n">'+L.screens.length+'</span>';
+    b.onclick=()=>startLearn(i);
+    llist.appendChild(b);
+  });
+  lh.appendChild(llist);
+
+  /* Drill */
   const host=$('decklist'); host.innerHTML='';
+  const du=document.createElement('div');
+  du.className='unit'; du.innerHTML='<span>2 · Drill — flashcards</span><small>out loud, then flip</small>';
+  host.appendChild(du);
   let grand=0;
   [...new Set(DECKS.map(d=>d.u))].forEach(u=>{
     const ds=DECKS.filter(d=>d.u===u);
@@ -416,30 +366,51 @@ function buildHome(){
     grand+=count;
     const h=document.createElement('div');
     h.className='unit';
-    h.innerHTML=`<span>${u} — ${ds[0].un}</span><small>${count} cards</small>`;
+    h.innerHTML='<span style="letter-spacing:.06em">'+u+' — '+ds[0].un+'</span><small>'+count+' cards</small>';
+    h.style.margin='18px 0 4px';
     host.appendChild(h);
     const list=document.createElement('div');
     list.className='decklist';
     ds.forEach(d=>{
       const b=document.createElement('button');
       b.className='deck';
-      b.innerHTML=`<span class="deck-name">${d.n}</span><span class="deck-n">${d.cards.length}</span>`;
+      b.innerHTML='<span class="deck-name">'+d.n+'</span><span class="deck-n">'+d.cards.length+'</span>';
       b.onclick=()=>start(d.cards.slice(), d.n, false);
       list.appendChild(b);
     });
     host.appendChild(list);
   });
-  $('allbtn').textContent=`Study everything — all ${grand} cards, shuffled`;
+  $('allbtn').textContent='Study everything — all '+grand+' cards, shuffled';
+
+  /* Case Lab */
+  const ch=$('caselist'); ch.innerHTML='';
+  const cu=document.createElement('div');
+  cu.className='unit'; cu.innerHTML='<span>3 · Case Lab — attempt, then compare</span><small>marks live in the application</small>';
+  ch.appendChild(cu);
+  const clist=document.createElement('div'); clist.className='decklist';
+  CASES.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='deck';
+    b.innerHTML='<span class="deck-name">'+c.name+'<small>'+c.tag+' · '+c.marks+' marks · ~'+c.mins+' mins</small></span><span class="deck-n">'+(i===0?'★':'')+'</span>';
+    b.onclick=()=>startCase(i);
+    clist.appendChild(b);
+  });
+  ch.appendChild(clist);
+
+  $('foot').innerHTML='Built from Maria’s Unit 1 and Unit 2 notes (Kaplan AAA) and the Thomasson &amp; Co model answer. Screens and cards marked <b>GAP</b> cover things the notes miss — money laundering is written in from scratch (it is absent from the notes), and the Clean Co scenario is <b>reconstructed</b> from the model answer, so wording differs from the original exam. The notes reflect the <b>2024 UK Corporate Governance Code</b> (Provision 29 applies from 1 Jan 2026). Check the ACCA examinable documents list before the exam.';
 }
+
+/* =====================================================================
+   DRILL ENGINE (unchanged from the GST app)
+===================================================================== */
+let queue=[],again=[],hist=[],got=0,total=0,deckName='',cur=null,flipped=false;
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 function start(cards,name,doShuffle){
   queue=doShuffle?shuffle(cards):cards;
   again=[]; hist=[]; got=0; total=queue.length; deckName=name;
-  $('home').style.display='none';
-  $('study').classList.add('on');
-  window.scrollTo({top:0});
+  show('study');
   next();
 }
 
@@ -454,18 +425,18 @@ function next(){
 
 function render(){
   $('acts').style.display='grid';
-  document.querySelector('.keys').style.display='';
-  document.querySelector('.swipehint').style.display='';
-  const ans=cur.a.map(l=>`<p>${l}</p>`).join('');
-  const hint=cur.hint?`<div class="hint">${cur.hint}</div>`:'';
+  $('dkeys').style.display='';
+  $('dswipe').style.display='';
+  const ans=cur.a.map(l=>'<p>'+l+'</p>').join('');
+  const hint=cur.hint?'<div class="hint">'+cur.hint+'</div>':'';
   const hot=cur.t.includes('★')?' hot':'';
-  $('cardHost').innerHTML=`
-    <div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard — tap to reveal the answer">
-      <div class="card-head"><span class="sec${hot}">${cur.t}</span><span class="dk">${deckName}</span></div>
-      <p class="q">${cur.q}</p>
-      <div class="ans" id="ans">${ans}${hint}</div>
-      <div class="cue" id="cue">Answer out loud · tap to check</div>
-    </div>`;
+  $('cardHost').innerHTML=
+    '<div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard — tap to reveal the answer">'+
+      '<div class="card-head"><span class="sec'+hot+'">'+cur.t+'</span><span class="dk">'+deckName+'</span></div>'+
+      '<p class="q">'+cur.q+'</p>'+
+      '<div class="ans" id="ans">'+ans+hint+'</div>'+
+      '<div class="cue" id="cue">Answer out loud · tap to check</div>'+
+    '</div>';
   const card=$('card');
   card.onclick=flip;
   attachSwipe(card);
@@ -509,40 +480,34 @@ function update(){
 function roundEnd(){
   const n=again.length;
   $('acts').style.display='none';
-  document.querySelector('.keys').style.display='none';
-  document.querySelector('.swipehint').style.display='none';
-  $('cardHost').innerHTML=`
-    <div class="done">
-      <h2>Round done — ${n} to go again</h2>
-      <p>You retired <b>${got}</b>. These ${n} came back because you marked them <b style="color:var(--red)">Again</b>. Run them until the pile is empty — that's the whole point.</p>
-      <div class="missed-h">Still to nail</div>
-      <div class="missed"><ul>${again.map(c=>`<li>${c.q}</li>`).join('')}</ul></div>
-      <div class="btnrow">
-        <button class="btn pri" id="redo">Run these ${n} again</button>
-        <button class="btn" id="quit">Back to decks</button>
-      </div>
-    </div>`;
+  $('dkeys').style.display='none';
+  $('dswipe').style.display='none';
+  $('cardHost').innerHTML=
+    '<div class="done">'+
+      '<h2>Round done — '+n+' to go again</h2>'+
+      '<p>You retired <b>'+got+'</b>. These '+n+' came back because you marked them <b style="color:var(--red)">Again</b>. Run them until the pile is empty — that’s the whole point.</p>'+
+      '<div class="missed-h">Still to nail</div>'+
+      '<div class="missed"><ul>'+again.map(c=>'<li>'+c.q+'</li>').join('')+'</ul></div>'+
+      '<div class="btnrow">'+
+        '<button class="btn pri" id="redo">Run these '+n+' again</button>'+
+        '<button class="btn" id="quit">Home</button>'+
+      '</div>'+
+    '</div>';
   $('redo').onclick=()=>{queue=shuffle(again.slice());again=[];hist=[];next();};
-  $('quit').onclick=home;
+  $('quit').onclick=goHome;
 }
 
 function finish(){
   $('acts').style.display='none';
-  document.querySelector('.keys').style.display='none';
-  document.querySelector('.swipehint').style.display='none';
-  $('cardHost').innerHTML=`
-    <div class="done">
-      <h2>Pile cleared</h2>
-      <p>Every card in <b>${deckName}</b> retired. Come back once more before you sleep — a second pass an hour later is worth more than doubling the first one.</p>
-      <div class="btnrow"><button class="btn pri" id="quit">Back to decks</button></div>
-    </div>`;
-  $('quit').onclick=home;
-}
-
-function home(){
-  $('study').classList.remove('on');
-  $('home').style.display='';
-  window.scrollTo({top:0});
+  $('dkeys').style.display='none';
+  $('dswipe').style.display='none';
+  $('cardHost').innerHTML=
+    '<div class="done">'+
+      '<h2>Pile cleared</h2>'+
+      '<p>Every card in <b>'+deckName+'</b> retired. Come back once more before you sleep — a second pass an hour later is worth more than doubling the first one.</p>'+
+      '<div class="btnrow"><button class="btn pri" id="quit">Home</button></div>'+
+    '</div>';
+  $('quit').onclick=goHome;
 }
 
 /* swipe (mobile) */
@@ -558,25 +523,876 @@ function attachSwipe(el){
   },{passive:true});
 }
 
-$('back').onclick=home;
+/* =====================================================================
+   LEARN ENGINE
+===================================================================== */
+let LS={d:null, di:0, i:0};
+
+function startLearn(di){
+  LS.d=LESSONS[di]; LS.di=di; LS.i=0;
+  show('learn');
+  renderLesson();
+}
+
+function renderLesson(){
+  const n=LS.d.screens.length;
+  if(LS.i>=n){ lessonDone(); return; }
+  const s=LS.d.screens[LS.i];
+  $('ltally').textContent=(LS.i+1)+' / '+n;
+  $('lfill').style.width=((LS.i+1)/n*100)+'%';
+  const gap=s.gap?'<span class="sec hot">GAP — not in the notes</span>':'<span class="sec">'+s.k+'</span>';
+  const body=s.p.map(t=>'<p>'+t+'</p>').join('');
+  const say=s.say?'<div class="say"><span class="tag">Say this in the exam</span>'+s.say+'</div>':'';
+  const trap=s.trap?'<div class="trap"><span class="tag">The trap</span>'+s.trap+'</div>':'';
+  $('lessonHost').innerHTML=
+    '<div class="lscreen" id="lcard">'+
+      '<div class="card-head">'+gap+'<span class="dk">'+LS.d.u+'</span></div>'+
+      '<h2 class="lh">'+s.h+'</h2>'+
+      '<div class="lbody">'+body+'</div>'+say+trap+
+    '</div>';
+  $('lcard').onclick=()=>lnav(1);
+  $('lprev').disabled = LS.i===0;
+  $('lnext').textContent = (LS.i===n-1) ? 'Finish ✓' : 'Next →';
+  document.querySelector('#learn .acts').style.display='grid';
+}
+
+function lnav(dir){
+  if(!$('learn').classList.contains('on')) return;
+  if(LS.i>=LS.d.screens.length && dir>0) return;
+  LS.i+=dir;
+  if(LS.i<0) LS.i=0;
+  renderLesson();
+}
+
+function lessonDone(){
+  $('ltally').textContent='done';
+  $('lfill').style.width='100%';
+  document.querySelector('#learn .acts').style.display='none';
+  const u=LS.d.u;
+  $('lessonHost').innerHTML=
+    '<div class="done">'+
+      '<h2>'+u+' read through ✓</h2>'+
+      '<p>Reading is the easy half. Now <b>drill it</b> — the cards for this unit, shuffled, until the Again pile is empty.</p>'+
+      '<div class="btnrow">'+
+        '<button class="btn pri" id="drillu">Drill '+u+' now</button>'+
+        '<button class="btn" id="lagain">Restart lessons</button>'+
+        '<button class="btn" id="lhome">Home</button>'+
+      '</div>'+
+    '</div>';
+  $('drillu').onclick=()=>drillUnit(u);
+  $('lagain').onclick=()=>{LS.i=0;renderLesson();};
+  $('lhome').onclick=goHome;
+}
+
+function drillUnit(u){
+  const all=[];
+  DECKS.filter(d=>d.u===u).forEach(d=>d.cards.forEach(c=>all.push(c)));
+  start(all, u+' — everything', true);
+}
+
+/* =====================================================================
+   CASE LAB ENGINE
+===================================================================== */
+let CS={c:null, stage:0, pi:0, t0:null, tick:null, elapsed:''};
+
+function startCase(ci){
+  CS.c=CASES[ci]; CS.stage=0; CS.pi=0;
+  stopTimer();
+  show('caselab');
+  renderCase();
+}
+
+function startTimer(){
+  CS.t0=Date.now();
+  $('ctimer').style.display='';
+  CS.tick=setInterval(()=>{
+    const s=Math.floor((Date.now()-CS.t0)/1000);
+    const mm=String(Math.floor(s/60)).padStart(2,'0');
+    const ss=String(s%60).padStart(2,'0');
+    CS.elapsed=mm+':'+ss;
+    $('ctimer').textContent=CS.elapsed;
+  },1000);
+}
+function stopTimer(){
+  if(CS.tick){clearInterval(CS.tick);CS.tick=null;}
+  $('ctimer').style.display='none';
+}
+
+function caseBtn(label,fn,extra){
+  return '<div class="acts one"><button class="act nav pri" id="cnext">'+label+'</button></div>'+(extra||'');
+}
+
+function renderCase(){
+  const c=CS.c;
+  let html='';
+  if(CS.stage===0){
+    /* scenario */
+    const scen=c.scen.map(t=>'<p>'+t+'</p>').join('');
+    const reqs=c.reqs.map(t=>'<p>'+t+'</p>').join('');
+    html='<div class="lscreen" style="cursor:default">'+
+      '<span class="stagechip">'+c.name+' · '+c.marks+' marks · budget ~'+c.mins+' minutes</span>'+
+      '<h2 class="lh">The scenario</h2>'+
+      '<div class="lbody">'+scen+'</div>'+
+      '<div class="reqs"><b>Required:</b>'+reqs+'</div>'+
+      (c.recon?'<div class="recon"><b>Honesty note:</b> this scenario is <b>reconstructed</b> from the model answer and marking commentary — the facts are the examiner’s, the wording is not.</div>':'')+
+    '</div>'+
+    caseBtn('I’ve read it — start my attempt →');
+  }
+  else if(CS.stage===1){
+    const scen=c.scen.map(t=>'<p>'+t+'</p>').join('');
+    const reqs=c.reqs.map(t=>'<p>'+t+'</p>').join('');
+    html='<div class="lscreen" style="cursor:default">'+
+      '<span class="stagechip">Your attempt — out loud or on paper · timer running</span>'+
+      '<div class="trap" style="margin:0 0 14px"><span class="tag">How to answer</span>For every ethical issue use the four-stage shape: <b>name the threat</b> → <b>why it arises on these facts</b> → <b>significance</b> → <b>a specific safeguard</b>. State the rule, apply it to the facts, conclude.</div>'+
+      '<h2 class="lh">The scenario</h2>'+
+      '<div class="lbody">'+scen+'</div>'+
+      '<div class="reqs"><b>Required:</b>'+reqs+'</div>'+
+    '</div>'+
+    caseBtn('Show the answer skeleton');
+  }
+  else if(CS.stage===2){
+    const skel=c.skel.map(s=>'<h3 class="mh">'+s.h+'</h3><div class="lbody">'+s.pts.map(p=>'<p>— '+p+'</p>').join('')+'</div>').join('');
+    html='<div class="lscreen" style="cursor:default">'+
+      '<span class="stagechip">The skeleton — the shape of a full-mark answer (you stopped at '+(CS.elapsed||'--:--')+')</span>'+
+      skel+
+    '</div>'+
+    caseBtn('Reveal the model answer, paragraph by paragraph');
+  }
+  else if(CS.stage===3){
+    /* progressive model answer */
+    let shown=0, out='';
+    for(const sec of c.model){
+      if(shown>=CS.pi+1) break;
+      out+='<h3 class="mh">'+sec.h+'</h3>';
+      const lim=Math.min(sec.ps.length, CS.pi+1-shown);
+      out+='<div class="lbody">'+sec.ps.slice(0,lim).map(p=>'<p>'+p+'</p>').join('')+'</div>';
+      shown+=lim;
+    }
+    const totalP=c.model.reduce((n,s)=>n+s.ps.length,0);
+    const done=CS.pi+1>=totalP;
+    html='<div class="lscreen" id="modelcard">'+
+      '<span class="stagechip">Model answer · '+Math.min(CS.pi+1,totalP)+' / '+totalP+' paragraphs — highlighted = the mark-earning phrases</span>'+
+      out+
+    '</div>'+
+    caseBtn(done?'The “did you…?” checklist':'Next paragraph →');
+  }
+  else {
+    const items=c.check.map((t,i)=>'<li id="chk'+i+'"><span class="box">✓</span><span>'+t+'</span></li>').join('');
+    html='<div class="lscreen" style="cursor:default">'+
+      '<span class="stagechip">Did you…? — tick what your attempt actually did</span>'+
+      '<ul class="chk">'+items+'</ul>'+
+    '</div>'+
+    caseBtn('Done — back home');
+  }
+  $('caseHost').innerHTML=html;
+
+  /* wire */
+  const btn=$('cnext');
+  if(btn) btn.onclick=()=>{
+    if(CS.stage===0){CS.stage=1;startTimer();renderCase();}
+    else if(CS.stage===1){CS.stage=2;stopTimerKeep();renderCase();}
+    else if(CS.stage===2){CS.stage=3;CS.pi=0;renderCase();}
+    else if(CS.stage===3){
+      const totalP=CS.c.model.reduce((n,s)=>n+s.ps.length,0);
+      if(CS.pi+1>=totalP){CS.stage=4;renderCase();}
+      else {CS.pi++;renderCase();window.scrollTo({top:document.body.scrollHeight});}
+    }
+    else goHome();
+  };
+  if(CS.stage===3){
+    const mc=$('modelcard');
+    if(mc) mc.onclick=e=>{ if(e.target.closest('button')) return; $('cnext').click(); };
+  }
+  if(CS.stage===4){
+    CS.c.check.forEach((_,i)=>{
+      $('chk'+i).onclick=function(){this.classList.toggle('on');};
+    });
+  }
+}
+function stopTimerKeep(){ if(CS.tick){clearInterval(CS.tick);CS.tick=null;} }
+
+/* =====================================================================
+   WIRING + KEYS
+===================================================================== */
+$('back').onclick=goHome;
+$('lback').onclick=goHome;
+$('cback').onclick=goHome;
 $('bUndo').onclick=undo;
 $('bAgain').onclick=()=>mark(false);
 $('bGot').onclick=()=>mark(true);
+$('lprev').onclick=()=>lnav(-1);
+$('lnext').onclick=()=>lnav(1);
 $('allbtn').onclick=()=>{
   const all=[]; DECKS.forEach(d=>d.cards.forEach(c=>all.push(c)));
   start(all,'All units',true);
 };
 
 document.addEventListener('keydown',e=>{
-  if(!$('study').classList.contains('on')) return;
-  if(e.code==='Space'){e.preventDefault(); flipped?mark(true):flip();}
-  else if(e.key==='1'||e.key==='ArrowLeft'){e.preventDefault(); mark(false);}
-  else if(e.key==='2'||e.key==='ArrowRight'){e.preventDefault(); mark(true);}
-  else if(e.key==='z'||e.key==='Z'||e.key==='Backspace'){e.preventDefault(); undo();}
-  else if(e.key==='Escape'){home();}
+  if($('study').classList.contains('on')){
+    if(e.code==='Space'){e.preventDefault(); flipped?mark(true):flip();}
+    else if(e.key==='1'){e.preventDefault(); mark(false);}
+    else if(e.key==='2'){e.preventDefault(); mark(true);}
+    else if(e.key==='z'||e.key==='Z'||e.key==='Backspace'){e.preventDefault(); undo();}
+    else if(e.key==='Escape'){goHome();}
+  } else if($('learn').classList.contains('on')){
+    if(e.code==='Space'||e.key==='ArrowRight'){e.preventDefault(); lnav(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault(); lnav(-1);}
+    else if(e.key==='Escape'){goHome();}
+  } else if($('caselab').classList.contains('on')){
+    if(e.key==='Escape'){goHome();}
+    else if(e.key==='ArrowRight'){const b=$('cnext'); if(b){e.preventDefault();b.click();}}
+  }
 });
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   LEARN CONTENT
+===================================================================== */
+const LESSONS=[
+{u:"Unit 1", un:"Regulation, governance & audit committees", screens:[
 
+{k:"Big picture", h:"Why assurance exists",
+p:["Assurance professionals give an <b>independent opinion</b> on whether a subject matter complies with <b>pre-determined criteria</b>. That opinion lets users <b>place reliance</b> on information when making decisions.",
+"Markets run on trust. Investors buying and selling shares, banks lending, suppliers extending credit — all of them need information they can trust before they commit money."],
+say:"An audit provides an independent opinion which enhances the <b>credibility</b> of financial information, allowing stakeholders to place reliance on it when making decisions."},
+
+{k:"Big picture", h:"Why the profession is regulated",
+p:["High-profile failures (Enron, Wirecard, Carillion) destroy <b>confidence in financial markets</b>, and confidence is what markets run on.",
+"The old model was <b>self-regulation</b> — the profession wrote its own standards. Scandals ended trust in that. Regulation moved to independent oversight: in the US, <b>SOX</b> created the <b>PCAOB</b> to set standards for listed entities and inspect audit firms; the <b>PIOB</b> (2005) oversees IFAC’s standard-setting."],
+say:"A series of high-profile corporate failures eroded trust in the assurance market, so mechanisms for <b>increased independent regulation</b> of the profession were introduced."},
+
+{k:"Bodies", h:"IFAC and its boards",
+p:["<b>IFAC</b> is the global body for the profession — formed <b>1977</b>, based in New York, 180+ member bodies including the ACCA.",
+"Under its umbrella: the <b>IAASB</b> writes the ISAs; the <b>IESBA</b> writes the International Code of Ethics; the <b>Transnational Auditors Committee / Forum of Firms</b> drives quality in cross-border audits."],
+say:"The IAASB develops and promotes ISAs to improve the <b>uniformity of auditing practice</b> worldwide.",
+trap:"IFAC is <b>funded by the profession itself</b> — so critics say it is still self-regulation. National interests and the power of the biggest firms also limit what it can enforce."},
+
+{k:"Bodies", h:"Why global harmonisation struggles",
+p:["Harmonisation only works if countries adopt ISAs. Over <b>100 countries</b> have — but most <b>adapt them to local law and custom</b>, so real differences in audit quality persist between countries."],
+say:"ISAs have been adopted, or used as a basis for national standards, in over 100 countries — but local adaptation means <b>differences in audit quality remain</b>."},
+
+{k:"Cases", h:"Wirecard and Carillion — your go-to examples",
+p:["<b>Wirecard</b> (2020): €1.9bn of cash did not exist. EY was criticised for never obtaining a <b>bank confirmation</b> — a standard procedure that would have exposed the fraud years earlier. The regulator BaFin pursued the journalists instead of the company.",
+"<b>Carillion</b> (2018): the UK’s second-largest builder collapsed under £1.5bn of debt after underpricing contracts. Directors kept large bonuses because there were <b>no clawback conditions</b> beyond gross misconduct; auditors were accused of failing to raise the alarm."],
+say:"Use these by name in current-issues answers: audit failure erodes confidence and drives reform — Kingman, Brydon, ARGA."},
+
+{k:"Governance", h:"What corporate governance is",
+p:["<b>Corporate governance is the system of rules, practices and processes by which a company is directed and controlled.</b> Learn that sentence word-for-word.",
+"Codes respond to scandal: management manipulating the share price, disguising bad results, extracting funds, raising finance fraudulently.",
+"The <b>OECD’s six principles</b> guide national policy-makers; the UK Corporate Governance Code reflects them."],
+say:"Corporate governance is the system by which companies are <b>directed and controlled</b>, ensuring companies are managed for the benefit of the company and its shareholders."},
+
+{k:"Code", h:"The UK Code — status and shape",
+p:["Applies to <b>listed</b> companies (commercial companies and closed-ended investment funds categories). It is not law: Principles always apply, Provisions are <b>“comply or explain”</b>.",
+"Five sections: <b>Board leadership &amp; company purpose · Division of responsibilities · Composition, succession &amp; evaluation · Audit, risk &amp; internal control · Remuneration</b>.",
+"The <b>2024 Code</b> applies to periods beginning on or after <b>1 January 2025</b> — except <b>Provision 29</b> (annual review of the effectiveness of <b>all material controls</b>: financial, operational, reporting and compliance), which applies from <b>1 January 2026</b>."],
+say:"The Code operates on a <b>comply or explain</b> basis: a company may depart from a provision provided it gives a clear explanation in the annual report."},
+
+{k:"Code", h:"Board leadership & purpose — the provisions that get examined",
+p:["The board sets <b>purpose, values and strategy</b>, leads by example and <b>monitors culture</b>, ensuring management corrects behaviour that does not align.",
+"If <b>20% or more</b> of votes are cast against a board recommendation, the company must explain what it will do to understand the reasons.",
+"Workforce engagement uses one of three routes: a <b>director appointed from the workforce</b>, a <b>workforce advisory panel</b>, or a <b>designated NED</b>. The workforce must be able to raise concerns <b>in confidence and anonymously</b> (whistleblowing)."],
+say:"The board should assess and monitor <b>culture</b> and ensure workforce policies and practices are consistent with the company’s <b>values</b>."},
+
+{k:"Code", h:"Chair, CEO and board balance",
+p:["The <b>chair</b> leads the board, is responsible for its overall effectiveness, and must be <b>independent on appointment</b>.",
+"<b>The chair and chief executive must not be the same person</b> — and a CEO should not go on to become chair of the same company.",
+"<b>At least half the board, excluding the chair, must be independent NEDs.</b> One of them is appointed <b>senior independent director</b> — a sounding board for the chair; the NEDs meet at least annually <b>without the chair</b> to appraise the chair’s performance."],
+say:"At least half the board, <b>excluding the chair</b>, should be independent non-executive directors.",
+trap:"Forgetting <b>“excluding the chair”</b> is the classic dropped mark. Say it every single time."},
+
+{k:"Code", h:"When is a NED not independent?",
+p:["A director is unlikely to be independent if they: were an <b>employee</b> of the group in the last <b>5 years</b> · had a <b>material business relationship</b> in the last <b>3 years</b> · receive <b>extra remuneration</b>, options, performance pay or a pension from the company · have <b>close family ties</b> with advisers, directors or senior employees · hold <b>cross-directorships</b> · represent a <b>significant shareholder</b> · have served <b>more than 9 years</b> on the board."],
+say:"Identify the specific criterion breached on the facts, then conclude: “therefore the director would <b>not be regarded as independent</b>.”"},
+
+{k:"Code", h:"Appointments, re-election, evaluation",
+p:["A <b>nomination committee</b> (majority independent NEDs) runs a <b>formal, rigorous and transparent</b> appointment process, using <b>open advertising and/or an external search consultancy</b> for the chair and NEDs. The chair steps out when their own successor is discussed.",
+"<b>All directors face annual re-election.</b> The chair should serve no more than <b>9 years from first appointment to the board</b> (extendable briefly to allow succession planning).",
+"Board evaluation: annually — and for <b>FTSE 350</b> companies, <b>externally facilitated at least every three years</b>."],
+say:"All directors should be subject to <b>annual re-election</b>, and the chair should not remain in post beyond <b>nine years from first appointment to the board</b>.",
+trap:"The 9-year clock starts when the person <b>joined the board</b> — a long-serving NED who becomes chair inherits their old years."},
+
+{k:"Code", h:"Audit, risk & internal control section",
+p:["The board must present a <b>fair, balanced and understandable</b> assessment of position and prospects.",
+"It carries out a <b>robust assessment of emerging and principal risks</b>, states whether the <b>going concern</b> basis is appropriate (looking at least <b>12 months from approval</b>), and explains how it assessed the company’s <b>prospects</b> and over what period.",
+"It monitors the risk management and internal control framework and reviews its effectiveness <b>at least annually</b> — under the 2024 Code covering <b>all material controls</b>."],
+say:"The board should carry out a <b>robust assessment</b> of the company’s emerging and principal risks and review the effectiveness of the risk management and internal control framework <b>at least annually</b>."},
+
+{k:"Code", h:"Remuneration — what carries marks",
+p:["<b>Remuneration committee</b>: at least <b>3 independent NEDs</b>. The board chair cannot chair it (member only if independent on appointment). <b>No director sets their own pay.</b>",
+"NED pay must <b>not include share options or performance-related elements</b>. Executive share awards: vesting and holding of <b>5 years or more</b>. Pensions <b>aligned with the workforce</b>. Notice periods <b>one year or less</b>.",
+"<b>Malus</b> reduces a bonus <b>before it vests</b>; <b>clawback</b> recovers sums <b>already paid</b>. Directors’ contracts must include both — the exact gap that let Carillion’s directors keep their bonuses."],
+say:"Remuneration should be designed to promote the <b>long-term sustainable success</b> of the company, with malus and clawback provisions included."},
+
+{k:"Governance", h:"Why the auditor cares about all this",
+p:["Good governance strengthens the <b>control environment</b> — more focus on financial reporting and internal control lowers control risk and inherent risk, and with them the risk of material misstatement.",
+"In the UK, auditors of listed companies are required to <b>report on whether the company has complied with the Code</b>."],
+say:"Strong corporate governance strengthens the <b>control environment</b>, reducing the risk of material misstatement in the financial statements."},
+
+{k:"Audit cttee", h:"Audit committee — objectives and composition",
+p:["Three objectives: increase <b>public confidence</b> in the credibility and objectivity of financial information · help directors meet their <b>financial reporting responsibilities</b> · strengthen the <b>independent position of the external auditor</b>.",
+"Composition: <b>independent NEDs only</b>, minimum <b>three (two for smaller companies)</b>; the <b>board chair is not a member</b>; at least one member has <b>recent and relevant financial experience</b>; the committee as a whole has <b>competence relevant to the sector</b>."],
+say:"The audit committee should comprise at least <b>three independent NEDs</b>, at least one with <b>recent and relevant financial experience</b>."},
+
+{k:"Audit cttee", h:"What the audit committee does",
+p:["<b>Monitors the integrity of the financial statements</b> and significant judgements · advises the board whether the annual report is <b>fair, balanced and understandable</b> · reviews <b>internal financial controls and risk management systems</b> · monitors and reviews <b>internal audit</b> (and where there is none, considers annually whether one is needed) · recommends the <b>appointment, removal and remuneration of the external auditor</b> · reviews the auditor’s <b>independence and objectivity</b> · sets the <b>policy on non-audit services</b>.",
+"Its core functions are <b>oversight, assessment and review</b> — it makes sure systems exist and work; it does not run them."],
+trap:"In any “responsibilities” question, split the answer: <b>management/board</b> responsibilities in one block, <b>audit committee / auditor</b> in another. Blending them loses the structure marks."},
+
+{k:"Audit cttee", h:"How the committee works",
+p:["Meets <b>at least three times a year</b>, and meets the external and internal auditors <b>without management present at least annually</b>. Only members attend by right; others come by invitation.",
+"It must have <b>resources</b>, timely information from the company secretary, and funds for <b>independent legal or professional advice</b>.",
+"If a disagreement with the board cannot be resolved, the committee has the right to <b>report the issue to shareholders</b>. The AC chair attends the <b>AGM</b> to answer questions, and the annual report describes the committee’s work."],
+say:"The audit committee should meet the external auditor <b>at least annually without management present</b>."},
+
+{k:"Audit cttee", h:"The committee and the external audit",
+p:["<b>FTSE 350 companies tender the audit at least every 10 years; PIEs must rotate audit firm after 20.</b> The committee leads the tender and has primary responsibility for appointment.",
+"It assesses the auditor annually — <b>qualifications, expertise, resources, independence</b> — monitors compliance with Ethical Standards (fee levels, ex-audit staff, partner rotation, non-audit services), approves terms and remuneration, and reviews the written representation letter before signing.",
+"The FRC’s <b>Minimum Standard</b> (FTSE 350): choose the auditor on <b>quality</b> — independence, ability to challenge, technical skills — <b>not price or cultural fit</b>; ensure full access to staff and records; invite challenge."],
+say:"The audit committee has <b>primary responsibility</b> for the appointment of the external auditor and should assess the <b>effectiveness of the external audit process</b>."},
+
+{k:"Audit cttee", h:"Benefits and drawbacks",
+p:["Benefits: more <b>credible financial statements</b> · stronger <b>control environment</b> (internal audit reports to the committee, increasing its independence) · better communication between directors, auditors and management · fewer auditor–management conflicts · easier and cheaper <b>finance</b> · smoother route to listing.",
+"Drawbacks: difficulty <b>recruiting suitable NEDs</b> · fear the committee exists to <b>police executives</b> · NEDs overburdened with detail · NED fees increase <b>cost</b>."],
+say:"Tie each benefit or drawback to the scenario company — generic lists earn little."},
+
+{k:"UK reform", h:"Kingman → ARGA",
+p:["Kingman found the FRC <b>“not fit for purpose”</b> — outdated and needing rebuilding from the ground up.",
+"Key proposals: replace it with <b>ARGA</b> on a <b>statutory footing with statutory funding</b> (the levy on audit firms made the FRC too close to those it regulates) · overhaul recruitment · give auditors a duty to report <b>viability concerns</b> · power to recommend shareholder action (e.g. dismissing senior staff) · more proactive enforcement."],
+say:"Kingman recommended replacing the FRC with <b>ARGA</b>, a statutory regulator with independent funding, to remove the conflict of being funded by the firms it regulates."},
+
+{k:"UK reform", h:"Brydon — quotable proposals",
+p:["Redefine audit around <b>decision-useful information</b> · auditors to state they act in the <b>public interest</b> · make auditing a profession <b>independent of accountancy</b> · add <b>professional suspicion</b> to scepticism · auditor reports on whether the directors’ <b>section 172 statement</b> reflects observed reality · shareholders get a formal say on <b>audit scope</b> · replace “true and fair” with <b>“present fairly, in all material respects”</b> · new director statements — <b>Resilience Statement</b>, Audit &amp; Assurance Policy — with assurance · <b>SOX-style CEO/CFO attestation</b> of internal controls · greater fraud responsibilities · disclose audit profitability and engagement-partner pay."],
+say:"Name two or three proposals precisely — “Brydon recommended introducing <b>professional suspicion</b> and a <b>Resilience Statement</b>” beats a vague call for better audits."},
+
+{k:"UK", h:"The FRC today + audit exemption",
+p:["The FRC (UK Competent Authority): issues <b>ISAs (UK)</b> and the Ethical Standard · owns the <b>UK Corporate Governance Code</b> and Stewardship Code · monitors quality — the <b>AQR</b> inspects large firms annually, smaller firms every three years · runs independent enforcement for public-interest cases.",
+"Small companies are <b>audit exempt</b> if they meet <b>two of three</b>: turnover ≤ <b>£10.2m</b> · gross assets ≤ <b>£5.1m</b> · employees ≤ <b>50</b>."],
+say:"Companies meeting two of the three small-company criteria are <b>exempt from statutory audit</b> under the Companies Act 2006, though they may choose a voluntary audit."}
+]},
+
+/* ===================== UNIT 2 ===================== */
+{u:"Unit 2", un:"Ethics, professional responsibilities & liability", screens:[
+
+{k:"Principles", h:"The five fundamental principles",
+p:["<b>Integrity</b> — straightforward and honest; the strength of character to stand your ground under pressure.",
+"<b>Objectivity</b> — professional judgement free of <b>bias, conflicts of interest or undue influence</b>.",
+"<b>Professional competence and due care</b> — attain and maintain the required knowledge and skill; act <b>diligently</b> in line with standards.",
+"<b>Confidentiality</b> — no disclosure without proper authority, no personal use of client information.",
+"<b>Professional behaviour</b> — comply with laws and regulations; avoid anything that <b>discredits the profession</b>."],
+say:"Name the specific principle threatened <b>on these facts</b> and say why — never write out all five as a list."},
+
+{k:"Framework", h:"Principles, not rules",
+p:["The Code takes a <b>conceptual framework (principles-based)</b> approach: comply with the <b>spirit</b>, apply <b>professional judgement</b>, flexible enough for new situations and different countries. Rules are clearer but invite loophole-hunting and can never cover everything.",
+"Apply the framework with an <b>inquiring mind</b> and test conclusions against the <b>reasonable and informed third party</b>."],
+say:"Would an <b>objective, reasonable and informed third party</b> conclude that the firm’s independence is impaired?"},
+
+{k:"Framework", h:"Professional bias — know four by name",
+p:["<b>Anchoring</b> — stuck to the first number seen. <b>Automation</b> — trusting system output over contradicting evidence. <b>Availability</b> — overweighting what springs to mind. <b>Confirmation</b> — favouring evidence that agrees with existing belief. <b>Groupthink</b> — the team converges and stops challenging. <b>Overconfidence</b> — overrating one’s own judgement. <b>Representation</b> — pattern-matching from past experience. <b>Selective perception</b> — expectations colour what you see.",
+"Mitigations: <b>consult experts</b>, invite <b>challenge</b>, bias-awareness <b>training</b>."],
+say:"Confirmation bias is the tendency to place more weight on information that <b>corroborates an existing belief</b> than on information that contradicts it."},
+
+{k:"Framework", h:"Pressure to breach the principles",
+p:["Never <b>allow</b> pressure from others to cause a breach — and never <b>place</b> pressure on others that would. Classic asks: misrepresent the FS, lie to the auditor, sign off work not done, cut the work short.",
+"The safeguard ladder: discuss with the person applying the pressure → a manager → HR / dispute-resolution / whistleblowing routes → <b>ACCA or independent professional advice</b> → <b>legal advice</b>."],
+say:"Escalate step by step and <b>document each step</b> — resignation is the final rung, not the first response."},
+
+{k:"Threats", h:"The five threats + the four-stage answer shape",
+p:["<b>Self-interest · Self-review · Advocacy · Familiarity · Intimidation.</b>",
+"Every ethics answer follows four stages, roughly a mark each: <b>1 — name the threat. 2 — explain why it arises on THESE facts. 3 — assess its significance. 4 — recommend a specific safeguard.</b>"],
+say:"“This creates a <b>self-review threat</b> because the tax computation feeds the tax charge in the financial statements the firm audits; the amount is <b>material</b>, so the threat is significant; the computation should be prepared by <b>staff outside the audit team</b> and independently reviewed.”",
+trap:"Listing threats with no <b>because</b> scores almost nothing. The mark is in the application, not the label."},
+
+{k:"Threats", h:"Management responsibility — the red line",
+p:["The firm must <b>never assume management responsibility</b>: setting policy or strategy, hiring or dismissing, authorising transactions, deciding which recommendations to implement, taking responsibility for the financial statements or internal controls.",
+"UK: check for <b>informed management</b> — a designated, capable client individual makes all judgements and decisions on transparent information. <b>Without informed management, no safeguard is effective.</b>"],
+say:"The client must make <b>all judgements and decisions</b>; the firm must not assume management responsibility."},
+
+{k:"Threats", h:"How significant is the threat?",
+p:["Judge significance by: the <b>value</b> involved (gifts, fees) · the <b>seniority</b> of the people involved · the <b>impact on the firm</b> (fee dependence) · <b>materiality to the financial statements</b> · and whether the client is a <b>public interest entity</b> — listed, a deposit-taker, an insurer, or designated by regulation."],
+say:"Write the significance sentence every time — it is a whole stage of the four and examiners look for it."},
+
+{k:"Self-interest", h:"Fee dependency (international rules)",
+p:["Not a PIE: total fees above <b>30%</b> of firm income for <b>five consecutive years</b> → an <b>engagement quality review</b> (pre-issuance or post-issuance of the fifth-year opinion).",
+"PIE: fees above <b>15%</b> for <b>two consecutive years</b> → disclose to TCWG and review; if it persists to a <b>fifth year, the firm must resign</b> (narrow public-interest exception with pre-issuance reviews).",
+"General safeguards: broaden the client base, reduce other services, independent review, keep partner pay off client-fee dependence."],
+say:"Fee dependence creates <b>self-interest and intimidation threats</b>: the firm may ignore required adjustments for fear of losing the client."},
+
+{k:"Self-interest", h:"UK fee rules + fee traps",
+p:["UK caps on regular fee income from one entity: <b>listed 10% — cannot act; 5% — tell the Ethics Partner and TCWG</b>. <b>Non-listed 15% / 10%</b>. Listed clients: non-audit fees limited to <b>70% of the three-year average audit fee</b>.",
+"<b>Overdue fees</b> can amount to a loan — obtain payment before the auditor’s report is issued. <b>Contingent fees for audit: prohibited outright.</b> The audit fee must never be influenced by other services provided."],
+trap:"INT and UK numbers differ (30/15 vs 10/5-style caps). In a UK-flavoured question use the UK numbers."},
+
+{k:"Self-interest", h:"Gifts, business relationships, litigation",
+p:["Gifts and hospitality: only when the value is <b>trivial AND inconsequential</b> — and even then not if intended to influence. When in doubt the engagement partner, then the Ethics Partner, decides.",
+"Business relationships with clients (joint ventures, marketing tie-ups): only if the interest is <b>immaterial and insignificant</b> to both sides.",
+"<b>Actual or threatened litigation</b> breaks down trust and management openness: discuss, remove affected individuals, review — and if the threat cannot be reduced, <b>withdraw</b>. UK: normally notify TCWG of the intention to resign."],
+say:"Gifts and hospitality may only be accepted where the value is <b>trivial and inconsequential</b>."},
+
+{k:"Self-interest", h:"Shares and loans",
+p:["<b>No direct or material indirect financial interest</b> in an audit client — for the firm, audit team members, their <b>immediate family</b>, partners in the engagement office, and any partner providing non-audit services to that client.",
+"Interests received by inheritance or gift: <b>dispose immediately</b>. Close family member holds one: remove the individual from the team and review their work.",
+"Loans and guarantees: only from a <b>bank on normal commercial terms</b>; if material, have the work independently reviewed. From a non-bank client: only if immaterial."],
+say:"The engagement partner has the <b>greatest influence over the audit opinion</b>, so the threat is significant: dispose of the shares immediately and perform an engagement quality review of their judgements."},
+
+{k:"Familiarity", h:"Long association and rotation",
+p:["Long association makes the auditor <b>too trusting and insufficiently sceptical</b> — and adds self-interest in keeping the relationship.",
+"INT, PIE key audit partners: maximum <b>7 years on</b>, then cooling-off — <b>5 years for the engagement partner, 3 for the EQR, 2 for other key partners</b>. During cooling-off: no team role, no consulting, no client responsibility.",
+"UK, listed: engagement partner <b>5 years</b> (audit committee may extend by up to 2, to 7); EQR 7 on / 5 off; non-listed partner at <b>10 years</b> — rotate or apply safeguards and tell TCWG. Firm-level (PIE): <b>tender at 10, rotate firm at 20 years</b>."],
+say:"Long association creates a <b>familiarity threat</b>: the partner may become too trusting of management and fail to apply sufficient professional scepticism."},
+
+{k:"Familiarity", h:"People moving both directions",
+p:["Team member may join the client: <b>remove them from the team immediately</b> and review their recent work. A <b>partner joining a PIE client</b> in a key role: the client must have issued <b>12 months</b> of audited FS since they left the team. <b>UK: if the engagement partner (within the previous two years) joins as director or key manager — the firm must resign</b> and cannot return for two years.",
+"Client staff joining the firm: they must not audit <b>any period they worked at the client</b>; earlier service → assess and review.",
+"Recruitment services: the client makes every decision; <b>never</b> search for or select <b>directors or senior management</b> able to influence the financial statements. (UK: recruitment and remuneration services are prohibited.)"],
+say:"The firm should ensure <b>no significant connection remains</b> between the departing individual and the firm."},
+
+{k:"Intimidation", gap:1, h:"Intimidation — with actual safeguards",
+p:["Intimidation is <b>actual or perceived pressure</b> from the client: threats to replace the firm, fee pressure, litigation, a dominant CEO leaning on the team.",
+"The notes name the threat but stop there. The safeguards to write: <b>consult those charged with governance / the audit committee</b> · <b>remove the pressured individual</b> from the engagement · <b>independent second-partner or engagement quality review</b> of the affected judgements · <b>document</b> the pressure and the firm’s response · take <b>legal advice</b> · and if it cannot be reduced to an acceptable level — <b>resign</b>."],
+say:"“The matter should be reported to <b>those charged with governance</b>, the affected judgements subject to an <b>independent partner review</b>, and the events fully <b>documented</b>; if the threat remains, the firm should not continue the engagement.”"},
+
+{k:"NAS", h:"Non-audit services — the framework",
+p:["For a <b>PIE</b>, the golden rule: a non-audit service that <b>might create a self-review threat is prohibited</b> — materiality is irrelevant.",
+"Where a threat cannot be safeguarded, three options: <b>adjust the scope</b> of the service · <b>decline or end</b> the service · or <b>end the audit</b>.",
+"For allowed services the standard safeguard pair: <b>a separate team</b> (professionals who are not audit team members) plus an <b>independent review</b> of the audit or the service."],
+say:"For a public interest entity, a non-audit service which <b>might create a self-review threat cannot be provided</b>, regardless of materiality."},
+
+{k:"NAS", h:"Accounting, bookkeeping, internal audit",
+p:["Accounting and bookkeeping (including payroll and FS preparation): <b>PIE — prohibited</b>. Non-PIE — only if <b>routine and mechanical</b> (client sets policies and codes the entries; the firm posts client-approved figures), with a separate team and review.",
+"Internal audit: PIE — prohibited where it concerns <b>internal controls over financial reporting, financial accounting systems, or material amounts</b>. <b>UK — internal audit services to an audited entity are prohibited entirely.</b>"],
+trap:"UK is stricter than international on internal audit: <b>prohibited for every audited entity</b>, not just PIEs."},
+
+{k:"NAS", h:"Tax services",
+p:["<b>Tax returns</b>: generally acceptable — historical information, reviewed by the tax authority.",
+"<b>Tax calculations used for accounting entries</b>: PIE — <b>prohibited</b>; non-PIE — separate team plus independent review.",
+"<b>Tax planning and advice</b>: prohibited where the advice <b>depends on a particular accounting treatment</b> and the team doubts it; otherwise safeguards + consider pre-clearance from the authority.",
+"<b>Tax disputes</b>: no acting as <b>advocate before a tribunal or court</b> where the amounts are material (PIE: at all)."],
+say:"The tax computation forms the basis of the <b>tax charge in the financial statements</b>, so auditing it means reviewing the firm’s own work — a self-review threat."},
+
+{k:"NAS", h:"IT, valuations, corporate finance, legal, staff loans",
+p:["<b>IT systems</b> that feed financial reporting: self-review plus a management-responsibility risk. PIE — prohibited if a self-review threat might arise; non-PIE — separate team, client makes and owns every decision.",
+"<b>Valuations</b>: prohibited where <b>significantly subjective AND material</b> (PIE: wherever self-review might arise).",
+"<b>Corporate finance</b>: never <b>promote, deal in or underwrite</b> the client’s shares; never advice whose effectiveness hangs on an accounting treatment the team doubts.",
+"<b>Legal services</b>: never act as <b>general counsel</b>; no advocacy where amounts are material.",
+"<b>Loaned staff</b>: short period, no management responsibility, client directs and supervises — <b>UK: under three months</b>; on return, no audit work on anything they touched."],
+say:"For each service: name the threat, state the PIE / non-PIE rule, then the separate-team-plus-review safeguard. That is the full mark pattern."},
+
+{k:"Confidentiality", h:"When you may — or must — disclose",
+p:["Default: nothing leaves the firm without <b>proper and specific authority</b>. The duty continues <b>after the engagement ends</b>.",
+"Disclosure is allowed or required when: <b>required by law</b> (court evidence, reporting offences — money laundering above all) · <b>permitted by law and authorised by the client</b> · or a <b>professional duty or right</b> (ACCA quality review or investigation, defending yourself, complying with standards).",
+"<b>Public interest disclosure</b>: weigh the size of the amounts and likely damage, whether the public is affected, likelihood of repetition, gravity, why the client refuses to act — and take <b>legal advice</b>. Protection applies if disclosure is to a proper authority, in good faith, without malice."],
+say:"There is <b>no legal or professional duty</b> to disclose here, so disclosure would require the client’s <b>specific consent</b> — which should be declined if not given."},
+
+{k:"Conflicts", h:"Conflicts of interest",
+p:["Arise when one firm acts for two sides: <b>competitors, trading partners, buyer and seller in one deal, opponents in litigation</b>. Threats: <b>objectivity and confidentiality</b>.",
+"Manage by: <b>disclosing the conflict to all parties and obtaining consent</b> — then <b>separate engagement teams and partners</b>, information barriers (restricted file access, physical separation, signed confidentiality undertakings, training) and independent senior review of key judgements.",
+"If consent is refused, or safeguards cannot prevent material prejudice to a client — <b>decline or end</b> one of the engagements."],
+say:"The firm must <b>disclose the nature of the conflict</b> to the affected clients and <b>obtain their consent to act</b>."},
+
+{k:"ISA 250", gap:1, h:"Laws and regulations — the two categories",
+p:["<b>Category 1</b> — laws with a <b>direct effect on material amounts and disclosures</b> (tax law, company law, the reporting framework): the auditor must obtain <b>sufficient appropriate evidence of compliance</b>.",
+"<b>Category 2</b> — laws with <b>no direct FS effect but fundamental to the business</b> (operating licences, environmental rules): <b>limited procedures only</b> — <b>enquire of management</b> whether the entity complies, and <b>inspect correspondence with regulators</b> — while staying alert during the rest of the audit.",
+"<b>The auditor is not responsible for preventing non-compliance.</b> Management, overseen by TCWG, must ensure operations comply — codes of conduct, monitoring legal requirements, internal controls, training, a compliance function, a register of laws."],
+say:"For laws with a <b>direct effect</b> on the financial statements the auditor obtains sufficient appropriate evidence of compliance; for other laws the auditor performs <b>specified limited procedures</b> only."},
+
+{k:"ISA 250", h:"When non-compliance turns up",
+p:["First <b>understand the act</b> and evaluate the possible FS effect: fines and penalties, <b>contingent liabilities</b>, even going concern.",
+"Procedures: enquire of management about <b>penalties</b> · inspect <b>correspondence with the regulator</b> · read <b>board minutes</b> · ask the entity’s <b>legal advisers</b> · obtain <b>written representations</b> covering all known or possible non-compliance.",
+"Reporting: to management and TCWG (if management is implicated — the <b>audit committee</b>). Material effect on the FS → <b>modify the opinion</b>. Consider legal duties to report externally; <b>UK regulated entities: report matters of material significance straight to the regulator</b>."],
+say:"<b>Withdrawal is not a substitute for reporting</b>: if a duty to report exists, resigning does not remove it.",
+trap:"Non-compliance ≠ automatic resignation. Evaluate, report properly, and only consider withdrawal where management integrity is in doubt."},
+
+{k:"NOCLAR", h:"NOCLAR in one screen",
+p:["When an accountant identifies or suspects <b>non-compliance with laws and regulations</b>: <b>understand the matter → discuss with management and TCWG → assess their response → decide whether further action is needed</b>, tested against the <b>reasonable and informed third party</b>.",
+"Further action can include <b>disclosing to an appropriate authority even without a legal duty</b> — the public interest can override confidentiality — or withdrawing. In extreme cases (imminent, substantial harm) disclosure may come first.",
+"Why it exists: accountants historically hid behind confidentiality while scandals grew. A predecessor must share the facts with a proposed successor on request."],
+say:"NOCLAR guidance permits disclosure to an appropriate authority <b>in the public interest</b>, notwithstanding the duty of confidentiality."},
+
+{k:"ISA 240", gap:1, h:"Fraud — who is responsible for what",
+p:["<b>Fraud is intentional</b> — deception for unjust or illegal advantage; two kinds matter: <b>fraudulent financial reporting</b> and <b>misappropriation of assets</b>. Error is unintentional.",
+"<b>Management and TCWG carry the primary responsibility</b> for prevention and detection: culture of honesty, reduced opportunity, credible deterrence, sound controls.",
+"The auditor obtains <b>reasonable — not absolute — assurance</b> that the FS are free from material misstatement, whether caused by fraud or error. Fraud is harder to find than error because of <b>concealment, collusion and sophistication</b>.",
+"The auditor must: apply <b>professional scepticism</b> · hold an <b>engagement-team discussion</b> on fraud susceptibility · enquire of <b>management, internal audit and TCWG</b> · treat <b>revenue recognition as a presumed (rebuttable) fraud risk</b> · treat <b>management override of controls as a significant risk on every audit</b>."],
+say:"The primary responsibility for the <b>prevention and detection of fraud</b> rests with management and those charged with governance; the auditor obtains <b>reasonable assurance</b> that the financial statements are free from material misstatement.",
+trap:"“Responsibilities” questions: <b>two blocks — management first, auditor second.</b> Mixing them costs structure marks."},
+
+{k:"ISA 240", h:"Fraud procedures and reporting",
+p:["Because override is a significant risk, always: test <b>journal entries</b> (especially at period end, plus unusual ones through the year) · review <b>estimates for bias</b> including a <b>retrospective review</b> of last year’s judgements · examine <b>significant unusual transactions</b> outside the normal course of business. Add <b>unpredictable procedures</b>.",
+"<b>Written representations</b>: management acknowledges its control responsibility and has disclosed its fraud risk assessment, and all known, suspected or alleged frauds.",
+"Reporting: fraud found → the <b>appropriate level of management</b>; management implicated → <b>TCWG</b>; doubts about TCWG integrity → <b>legal advice</b>; consider any external duty. Material and uncorrected → <b>modified opinion</b>. UK: client will not investigate → report to the appropriate authority."],
+say:"Journal entries, estimates and unusual transactions are tested on every audit because <b>management override of controls is a significant risk</b>."},
+
+{k:"Liability", gap:1, h:"Negligence — the three tests, Caparo and Bannerman",
+p:["The <b>client</b> sues in <b>contract</b> — the engagement letter. A <b>third party</b> must sue in the tort of negligence and prove three things: the auditor <b>owed a duty of care</b> · <b>breached</b> the standard of care · and the claimant <b>suffered loss as a direct result</b>.",
+"A duty of care needs a <b>special relationship</b>: the auditor knew — or should have known — that <b>that person or class</b> would rely on the financial statements, they did rely, and would have acted differently otherwise.",
+"<b>Caparo v Dickman (1990)</b>: the duty is owed to the <b>shareholders as a body</b> — not to individual shareholders, and not to outsiders speculating on share purchases.",
+"<b>RBS v Bannerman (2002)</b>: the auditor <b>knew</b> the bank would rely on the accounts (facility letters) and gave <b>no disclaimer</b> — so a duty arose. Hence the standard <b>Bannerman disclaimer paragraph</b> in UK auditor’s reports."],
+say:"Following <b>Caparo</b>, the auditor owes a duty of care to the shareholders <b>as a body</b>, not to individual investors or third parties — unless the auditor knew of their reliance and gave no disclaimer (<b>Bannerman</b>)."},
+
+{k:"Liability", h:"Defending claims and limiting exposure",
+p:["Strongest defence (<b>Lloyd Cheyham</b>): show the work <b>followed auditing standards</b>, with <b>working papers</b> evidencing considered judgement. <b>ADT v BDO</b> is the warning: a partner’s spoken assurance to a known bidder created a duty — £65m.",
+"Limiting exposure: <b>engagement letter</b> defining duties + a <b>Bannerman disclaimer</b> · restrict who may use each report · <b>client screening</b> · quality management · <b>professional indemnity insurance</b> (and fidelity guarantee) · <b>LLP status</b> · <b>liability caps</b> — permitted by the Companies Act 2006 with <b>shareholder approval</b>.",
+"The <b>expectation gap</b>: users think auditors find all fraud, check every transaction and guarantee survival. Split it as the <b>knowledge gap</b>, <b>performance gap</b> and <b>evolution gap</b>, and close it with clearer reporting and education."],
+say:"Compliance with <b>ISAs</b> and documented professional judgement is strong evidence that <b>due skill and care</b> was exercised."},
+
+{k:"Money laundering", gap:1, h:"Money laundering — written in from scratch",
+p:["The notes do not cover this at all — it is core AAA and the heart of the Clean Co case. <b>Money laundering</b> is concealing the origin and ownership of criminal proceeds to make them look legitimate.",
+"Three stages: <b>Placement</b> — dirty cash enters the financial system · <b>Layering</b> — chains of transactions disguise the trail · <b>Integration</b> — the funds come back out looking clean.",
+"Offences: <b>money laundering itself · failure to report · tipping off</b> the suspect.",
+"The firm’s programme: an <b>MLRO</b> of appropriate seniority and experience · <b>internal reporting lines</b> with a standard suspicion report (suspect’s name, amounts, grounds and evidence, whereabouts of the cash) · <b>customer due diligence</b> · <b>record retention</b> · staff <b>training</b>. Report suspicions to the MLRO <b>as soon as possible</b>; the MLRO evaluates, documents, and decides whether to report externally."],
+say:"Reporting suspicions of money laundering is a <b>legal duty which overrides confidentiality</b> — and informing the client would itself be an offence: <b>tipping off</b>.",
+trap:"Never advise “resign and explain the suspicions to the client/TCWG” — real candidates did, and that <b>is tipping off</b>."}
+]}
+];
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   DRILL CONTENT
+===================================================================== */
+const DECKS=[
+
+/* ---------------- UNIT 1 ---------------- */
+{u:"Unit 1",un:"Regulation, governance & audit committees",n:"Regulation & the global bodies",cards:[
+{t:"Why",q:"Why do assurance services exist at all?",a:["They provide an <b>independent opinion</b> on whether a subject matter complies with <b>pre-determined criteria</b>, so users can <b>place reliance</b> on the information when making decisions.","Shareholders, banks, suppliers and customers all rely on credible information before committing resources."]},
+{t:"Why",q:"Why did regulation of the profession move away from self-regulation?",a:["<b>High-profile corporate failures</b> (Enron, Wirecard, Carillion) destroyed public confidence.","Standards set by the profession <b>for the profession</b> stopped being credible — regulation shifted to independent oversight."]},
+{t:"Define",q:"What is IFAC, when was it formed, and what is its mission?",a:["The <b>International Federation of Accountants</b> — the global organisation for the accountancy profession, formed <b>1977</b>, based in New York, with 180+ member bodies including the <b>ACCA</b>.","Mission: serve the <b>public interest</b>, strengthen the profession, promote adherence to <b>high-quality professional standards</b>."]},
+{t:"Bodies",q:"Which two standard-setting boards under IFAC must you know, and what does each produce?",a:["The <b>IAASB</b> — develops and promotes the <b>ISAs</b> to improve the uniformity of auditing practice worldwide.","The <b>IESBA</b> — produces the <b>International Code of Ethics for Professional Accountants</b>."]},
+{t:"Bodies",q:"What did the Sarbanes-Oxley Act create, and what does that body do?",a:["The <b>PCAOB</b> — Public Company Accounting Oversight Board.","It <b>sets standards for listed entities</b> and <b>inspects audit firms’ work</b> in the US."]},
+{t:"Critique ★",q:"Give three criticisms of IFAC as a global regulator.",a:["It is <b>funded by the profession</b> it regulates — still self-regulation in substance.","<b>National interests</b> bog down implementation of international standards.","Its members are professional bodies whose authority is <b>eclipsed by the largest firms</b>."]},
+{t:"Apply",q:"Why does adopting ISAs in 100+ countries still not guarantee consistent audit quality?",a:["Countries <b>adapt ISAs to local laws and customs</b>, so significant differences in quality remain between jurisdictions."],hint:"<b>Say this line:</b> harmonisation requires adoption <b>without local dilution</b> — and that has not happened."},
+{t:"Cases",q:"What is the one audit procedure everyone cites in the Wirecard failure — and why?",a:["<b>Bank confirmation</b> of cash balances.","EY reportedly failed to obtain direct confirmation of €1.9bn of cash — a <b>standard procedure</b> that would have exposed the fraud much sooner."]}
+]},
+
+{u:"Unit 1",un:"Regulation, governance & audit committees",n:"UK Code — board & NEDs",cards:[
+{t:"Define ★",q:"Define corporate governance — word for word.",a:["<b>The system of rules, practices and processes by which a company is directed and controlled.</b>"]},
+{t:"Rule",q:"How does the UK Code apply — law or something else?",a:["Not law: Principles must be applied, Provisions work on a <b>comply or explain</b> basis — depart if you explain clearly in the annual report.","It applies to <b>listed</b> companies (commercial companies and closed-ended investment fund categories)."]},
+{t:"List",q:"Name the five sections of the UK Corporate Governance Code.",a:["<b>Board leadership and company purpose</b> · <b>Division of responsibilities</b> · <b>Composition, succession and evaluation</b> · <b>Audit, risk and internal control</b> · <b>Remuneration</b>."]},
+{t:"Rule ★",q:"What proportion of the board must be independent NEDs?",a:["<b>At least half the board, excluding the chair</b>, must be independent non-executive directors."],hint:"<b>Excluding the chair</b> — the three words markers check for."},
+{t:"Rule",q:"State the Code rules on the chair and chief executive roles.",a:["The roles must <b>not be held by the same individual</b>, and a CEO should <b>not become chair</b> of the same company.","The chair must be <b>independent on appointment</b>."]},
+{t:"List ★",q:"A director fails the independence test if… (give at least five triggers)",a:["Group <b>employee</b> within 5 years · <b>material business relationship</b> within 3 years · extra <b>remuneration/options/performance pay/pension</b> · <b>close family ties</b> to advisers, directors or senior employees · <b>cross-directorships</b> · represents a <b>significant shareholder</b> · over <b>9 years</b> on the board."]},
+{t:"Rule",q:"Who is the senior independent director and what do they do?",a:["An independent NED who acts as a <b>sounding board for the chair</b> and an alternative channel for shareholders.","Leads the NEDs’ <b>annual appraisal of the chair</b>, held without the chair present."]},
+{t:"Rule",q:"What must a company do if 20% or more of votes go against a board recommendation?",a:["Explain, when announcing the result, <b>what actions it intends to take to understand the reasons</b> behind the vote."]},
+{t:"List",q:"Name the three permitted mechanisms for board engagement with the workforce.",a:["A <b>director appointed from the workforce</b> · a formal <b>workforce advisory panel</b> · a <b>designated NED</b>.","Plus whistleblowing: the workforce must be able to raise concerns <b>in confidence and anonymously</b>."]},
+{t:"Rule ★",q:"How often are directors re-elected, and how long can the chair stay?",a:["<b>All directors: annual re-election.</b>","The chair: no more than <b>9 years from first appointment to the board</b> (short extension possible for succession planning)."],hint:"The 9 years runs from joining the <b>board</b> — an internal promotion to chair does not reset the clock."}
+]},
+
+{u:"Unit 1",un:"Regulation, governance & audit committees",n:"UK Code — committees, controls & pay",cards:[
+{t:"Rule",q:"Nomination committee — composition and the appointment process it must run.",a:["A <b>majority of independent NEDs</b>; the chair steps aside when their successor is discussed.","Appointments: <b>formal, rigorous and transparent</b>, promoting diversity, using <b>open advertising and/or an external search consultancy</b> for the chair and NEDs."]},
+{t:"Rule",q:"What does the Code require on board evaluation?",a:["A <b>formal and rigorous annual review</b> of the board, its committees, the chair and individual directors.","FTSE 350: <b>externally facilitated at least every three years</b>, with the evaluator named in the annual report."]},
+{t:"Rule ★",q:"Provision 29 of the 2024 Code — what does it add and when does it bite?",a:["The board must monitor the risk management and internal control framework and <b>review its effectiveness at least annually</b> — covering <b>all material controls: financial, operational, reporting and compliance</b>.","Applies to periods beginning on or after <b>1 January 2026</b> (the rest of the 2024 Code: 1 January 2025)."]},
+{t:"Rule",q:"What must the board say about going concern and prospects in the annual report?",a:["Whether the <b>going concern basis</b> is appropriate, and any material uncertainties, looking out <b>at least 12 months from approval</b> of the FS.","How it assessed the company’s <b>prospects</b>, over what period, and why that period is appropriate — and whether it reasonably expects the company to <b>meet its liabilities</b> over it."]},
+{t:"Rule",q:"Remuneration committee — composition rules.",a:["At least <b>three independent NEDs</b>.","The board chair <b>cannot chair it</b> — member only if independent on appointment. <b>No director sets their own pay.</b>"]},
+{t:"Rule",q:"What does the Code say about NED pay specifically?",a:["Set by the board, reflecting <b>time commitment and responsibility</b> — and it must <b>not include share options or performance-related elements</b> (they would compromise independence)."]},
+{t:"Define ★",q:"Malus vs clawback — define both.",a:["<b>Malus</b>: reduces or cancels a bonus <b>before it vests</b>.","<b>Clawback</b>: recovers cash or shares <b>already paid or vested</b>.","Directors’ contracts must include both — the safeguard Carillion lacked."]},
+{t:"Rule",q:"Executive share awards and pensions — the two numbers/alignments to quote.",a:["Share awards: total vesting and holding period of <b>five years or more</b>, released in phases.","Pensions: contribution rates <b>aligned with those available to the workforce</b>. Notice periods: <b>one year or less</b>."]},
+{t:"Apply",q:"Why does good governance reduce audit risk? Trace the chain.",a:["Compliance strengthens the <b>control environment</b> → greater focus on reporting and controls → lower <b>control risk and inherent risk</b> → lower risk of material misstatement.","UK: the auditor of a listed company also <b>reports on compliance with the Code</b>."]}
+]},
+
+{u:"Unit 1",un:"Regulation, governance & audit committees",n:"Audit committees",cards:[
+{t:"List ★",q:"The three objectives of an audit committee.",a:["Increase <b>public confidence</b> in the credibility and objectivity of published financial information.","Assist directors in meeting their <b>financial reporting responsibilities</b>.","Strengthen the <b>independent position of the external auditor</b>."]},
+{t:"Rule ★",q:"Audit committee composition — all four requirements.",a:["<b>Independent NEDs only</b>, minimum <b>three (two for smaller companies)</b>.","The <b>board chair is not a member</b>.","At least one member with <b>recent and relevant financial experience</b>; the committee as a whole with <b>sector competence</b>."]},
+{t:"List",q:"Give five core responsibilities of the audit committee.",a:["Monitor the <b>integrity of the financial statements</b> · advise whether the annual report is <b>fair, balanced and understandable</b> · review <b>internal financial controls and risk systems</b> · monitor <b>internal audit</b> (or annually consider the need for one) · recommend the external auditor’s <b>appointment, removal and remuneration</b> · monitor auditor <b>independence</b> and the <b>non-audit services policy</b>."]},
+{t:"Rule",q:"How often must the committee meet, and what meeting must happen without management?",a:["<b>At least three meetings a year</b> (as many as duties require).","Meet the <b>external and internal auditors without management present at least annually</b>."]},
+{t:"Rule",q:"What can the audit committee do if it disagrees with the board and cannot resolve it?",a:["It has the right to <b>report the issue to the shareholders</b>.","Day to day, it reports to the board; its <b>chair attends the AGM</b> to answer questions."]},
+{t:"Rule ★",q:"Audit tendering and firm rotation — the two numbers.",a:["<b>FTSE 350: tender at least every 10 years.</b>","<b>PIEs: rotate the audit firm after 20 years.</b>"]},
+{t:"Rule",q:"Under the FRC Minimum Standard, on what basis must the committee choose the auditor?",a:["<b>Quality</b> — independence, ability to <b>challenge</b>, technical skills.","Explicitly <b>not price</b> and not cultural fit."]},
+{t:"Apply",q:"Internal audit has no function at a listed company. What must the audit committee do?",a:["<b>Consider annually whether one is needed</b> and recommend to the board.","The annual report must <b>explain the absence</b> and how internal assurance is achieved."]},
+{t:"Eval",q:"Two benefits and two drawbacks of an audit committee — go.",a:["Benefits: more <b>credible FS</b>; stronger control environment (<b>internal audit reports to the committee</b>); fewer auditor–management conflicts; easier finance.","Drawbacks: <b>recruiting suitable NEDs</b> is hard; may be seen as <b>policing management</b>; NED overload; <b>cost</b>."]},
+{t:"Apply",q:"Who reviews the written representation letter before it is signed — and who investigates if the auditor resigns?",a:["The <b>audit committee</b>, both times.","It also monitors management’s <b>responsiveness to the auditor’s findings</b>."]}
+]},
+
+{u:"Unit 1",un:"Regulation, governance & audit committees",n:"UK reform & the FRC",cards:[
+{t:"Reform ★",q:"Kingman’s verdict on the FRC — and the fix.",a:["The FRC is <b>“not fit for purpose”</b> and should be rebuilt as <b>ARGA</b> — a statutory regulator with <b>statutory funding</b>.","The levy-funding model left the FRC <b>too close to the firms it regulates</b>."]},
+{t:"Reform",q:"Name three further Kingman recommendations beyond creating ARGA.",a:["A duty for auditors to <b>report viability/serious concerns</b> (French-style).","Power to <b>recommend shareholder action</b> in serious cases (e.g. dismissing senior staff).","<b>Proactive enforcement</b> and overhauled recruitment at the regulator."]},
+{t:"Reform ★",q:"Give four Brydon proposals by name.",a:["<b>Professional suspicion</b> alongside scepticism · auditor reporting on the directors’ <b>section 172 statement</b> · a <b>Resilience Statement</b> and Audit &amp; Assurance Policy · <b>SOX-style CEO/CFO attestation</b> of internal controls.","Also: redefining audit around <b>decision-useful information</b>, an auditing profession <b>separate from accountancy</b>, “present fairly” wording, disclosure of audit profitability."]},
+{t:"Bodies",q:"What does the FRC actually do today? Name four roles.",a:["Issues <b>ISAs (UK)</b> and the <b>Ethical Standard</b> · owns the <b>UK Corporate Governance Code</b> and Stewardship Code · monitors quality via the <b>Audit Quality Review</b> team (big firms annually, others three-yearly) · runs <b>independent enforcement</b> for public-interest cases."]},
+{t:"Rule ★",q:"UK small-company audit exemption — the three thresholds and the rule for using them.",a:["Turnover ≤ <b>£10.2m</b> · gross assets ≤ <b>£5.1m</b> · employees ≤ <b>50</b>.","Meet <b>two of the three</b> → audit exempt (voluntary audit still allowed)."]},
+{t:"Cases",q:"Why is Carillion the standard example in governance-failure answers?",a:["Second-largest UK contractor; collapsed 2018 with <b>£1.5bn debts</b>; executives kept bonuses because clawback only applied to <b>gross misconduct or misstatement</b>.","Links pay design, weak governance, and audit criticism in one story."]},
+{t:"Exam",q:"Where do you find what is actually examinable for current issues?",a:["The ACCA <b>examinable documents list</b> and recent <b>technical articles</b> by the examining team — check both in the weeks before the exam."]}
+]},
+
+/* ---------------- UNIT 2 : ETHICS ---------------- */
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Fundamental principles & framework",cards:[
+{t:"List ★",q:"Name the five fundamental principles.",a:["<b>Integrity · Objectivity · Professional competence and due care · Confidentiality · Professional behaviour.</b>"]},
+{t:"Define",q:"Integrity and objectivity — one line each.",a:["<b>Integrity</b>: straightforward and honest in all professional relationships — with the strength of character to stand your ground.","<b>Objectivity</b>: judgement not compromised by <b>bias, conflict of interest or undue influence</b>."]},
+{t:"Define",q:"Professional competence and due care — the two halves.",a:["<b>Attain and maintain</b> knowledge and skill at the level the client is entitled to expect (CPD).","Act <b>diligently</b> in accordance with technical and professional standards."]},
+{t:"Rule",q:"Principles-based vs rules-based codes — why does the Code choose principles?",a:["Principles require compliance with the <b>spirit</b>, use <b>professional judgement</b>, flex to new situations, and cross borders.","Rules invite <b>narrow interpretation</b> to dodge the spirit and can never cover every case."]},
+{t:"Define",q:"What is the reasonable and informed third-party test?",a:["Asking whether an <b>objective, reasonable and informed third party</b> — aware of the roles of auditor and management — would conclude the outcome is acceptable (e.g. that independence is impaired)."]},
+{t:"List ★",q:"Name four professional biases (there are eight).",a:["<b>Anchoring · automation · availability · confirmation · groupthink · overconfidence · representation · selective perception.</b>","Mitigate: <b>consult</b>, invite <b>challenge</b>, bias <b>training</b>."]},
+{t:"Apply",q:"You are pressured by a manager to sign off work you have not done. Walk the safeguard ladder.",a:["Raise it with the <b>person applying the pressure</b> → your <b>manager</b> (if not the source) → <b>HR / dispute-resolution / whistleblowing</b> routes → <b>ACCA advice</b> → <b>legal advice</b>.","<b>Document every step.</b> Never breach the principles — and never pressure others to."]},
+{t:"Rule",q:"When may you depart from the Code?",a:["Only where <b>laws and regulations preclude compliance</b> — otherwise uphold the principles, respect their aim and intent, and act in the <b>public interest</b>."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Threats & the exam shape",cards:[
+{t:"List ★",q:"Name the five ethical threats.",a:["<b>Self-interest · Self-review · Advocacy · Familiarity · Intimidation.</b>"]},
+{t:"Shape ★",q:"The four-stage shape for EVERY ethics answer — recite it.",a:["<b>1 — Name the threat.</b>","<b>2 — Explain why it arises on THESE facts.</b>","<b>3 — Assess the significance.</b>","<b>4 — Recommend a specific safeguard.</b>"],hint:"One mark per stage. A bare list of threats earns almost nothing."},
+{t:"Define",q:"Self-review threat — define it and give the classic example.",a:["The auditor <b>reviews work the firm itself performed</b> and is unlikely to identify or admit its shortcomings.","Classic: the firm prepares figures (tax computation, valuations, system outputs) that flow into the <b>financial statements it audits</b>."]},
+{t:"Define",q:"Advocacy threat — define with two examples.",a:["The firm <b>promotes or represents the client’s position</b> and is seen to take sides.","Examples: representing the client in <b>court or a tax dispute</b>; <b>negotiating finance</b> on its behalf; promoting its shares."]},
+{t:"List ★",q:"Which activities count as assuming management responsibility? (Give five.)",a:["Setting <b>policies and strategic direction</b> · <b>hiring or dismissing</b> employees · <b>authorising transactions</b> · deciding <b>which recommendations to implement</b> · taking responsibility for the <b>financial statements</b> or <b>internal controls</b> · reporting to TCWG on management’s behalf."]},
+{t:"Rule",q:"What factors drive the significance of any threat?",a:["<b>Value</b> involved · <b>seniority</b> of people involved · <b>impact on the firm</b> (fees) · <b>materiality to the FS</b> · whether the client is a <b>PIE</b>."]},
+{t:"Define",q:"What makes an entity a public interest entity?",a:["<b>Publicly traded</b>, a <b>deposit-taker</b> (bank), an <b>insurer</b>, or <b>designated by law or regulation</b> because of heightened public interest."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Self-interest — fees & money",cards:[
+{t:"Rule ★",q:"Fee dependency, INT, non-PIE: the threshold, the years, the response.",a:["Total fees above <b>30%</b> of the firm’s income for <b>five consecutive years</b>.","Response: an <b>engagement quality review</b> — pre-issuance or post-issuance of the fifth-year opinion."]},
+{t:"Rule ★",q:"Fee dependency, INT, PIE: thresholds and the endgame.",a:["Above <b>15%</b> for <b>two consecutive years</b> → disclose to TCWG + engagement quality review.","Still above 15% after <b>five consecutive years → resign</b> (narrow public-interest exception with pre-issuance reviews)."]},
+{t:"Rule ★",q:"UK fee caps for one audited entity — all four numbers.",a:["<b>Listed: 10%</b> of firm income → cannot act; at <b>5%</b> → disclose to Ethics Partner + TCWG and consider safeguards.","<b>Non-listed: 15%</b> → cannot act; at <b>10%</b> → disclose and consider safeguards."]},
+{t:"Rule",q:"UK: the cap on non-audit fees for a listed audit client.",a:["Non-audit/additional service fees limited to <b>70% of the average audit fee over the last three consecutive years</b>."]},
+{t:"Rule",q:"Overdue fees — why a threat, and what does the firm do?",a:["They can amount to a <b>loan</b> to the client, and the firm may go easy to get paid — self-interest.","<b>Obtain payment before the auditor’s report is issued</b>; consider partial payment, an independent review, and whether to continue."]},
+{t:"Rule ★",q:"Contingent fees — state the rule for audit and for non-assurance work.",a:["<b>Audit: prohibited outright.</b>","Non-assurance services to an audit client: prohibited if the fee is <b>material to the firm</b> or the outcome depends on a <b>future judgement relating to a material FS amount</b>."]},
+{t:"Rule",q:"Gifts and hospitality — the exact test.",a:["Only acceptable when the value is <b>trivial AND inconsequential</b> — and never when intended to <b>improperly influence</b> behaviour.","UK: repeated gifts are judged on their <b>cumulative effect</b>; doubt goes to the engagement partner, then the <b>Ethics Partner</b>."]},
+{t:"Rule",q:"Who is banned from holding shares in an audit client?",a:["The <b>firm</b> (and network firms) · <b>audit team members and their immediate family</b> · <b>partners in the engagement office</b> · any partner providing <b>non-audit services</b> to that client.","Inherited or gifted interest: <b>dispose immediately</b>."]},
+{t:"Rule",q:"Loans to or from an audit client — when are they acceptable?",a:["Only from a <b>bank or financial institution</b> under <b>normal lending procedures, terms and conditions</b>; a material bank loan needs an <b>independent review</b> of the work.","From a non-bank client: only if <b>immaterial</b> to both sides."]},
+{t:"Apply",q:"A team member is evaluated on selling non-audit services to their audit client. Allowed?",a:["No — self-interest. <b>Revise the compensation plan</b>, remove the individual, or review their work.","A <b>key audit partner must never</b> be evaluated on or compensated for selling non-assurance services to their client."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Familiarity, rotation & moving jobs",cards:[
+{t:"Define",q:"Familiarity threat — define it and its twin effect.",a:["The auditor becomes <b>too sympathetic or too trusting</b> of the client and loses <b>professional scepticism</b>.","Long association adds self-interest: fear of losing a longstanding client."]},
+{t:"Rule ★",q:"INT partner rotation at a PIE: time-on and the three cooling-off periods.",a:["Key audit partners: maximum <b>seven cumulative years</b> on.","Cooling-off: <b>5 years — engagement partner · 3 — EQR · 2 — other key audit partners</b>.","During cooling-off: no team membership, no consulting with the team or client, no influence over the audit."]},
+{t:"Rule ★",q:"UK rotation for listed clients: partner and EQR numbers.",a:["Engagement partner: <b>five years</b> (audit committee may extend by up to two — seven max), then five out.","<b>EQR: seven years</b> on, then <b>five</b> out. Non-listed: at <b>ten years</b>, rotate or safeguard + tell TCWG."]},
+{t:"Rule",q:"An audit client lists mid-relationship. What happens to the partner’s clock?",a:["Time already served counts. UK: if the partner has already served <b>four or more years</b>, they may continue for a <b>maximum of two more</b>."]},
+{t:"Rule",q:"Immediate family member of a team member is FD at the client. Response?",a:["<b>Remove the individual from the engagement team</b> — an immediate family member as director/employee able to influence the FS is incompatible.","Lesser roles: restructure duties so paths never cross, and review."]},
+{t:"Rule ★",q:"A partner leaves the firm to become FD of a PIE audit client. When is independence safe?",a:["Only after the client has issued <b>12 months of audited financial statements</b> since the partner left the team.","<b>UK is harder:</b> if they were engagement partner within the previous <b>two years — the firm must resign</b> and stay out for two years."]},
+{t:"Rule",q:"A senior team member tells you they are interviewing with the client. Actions?",a:["Firm policy requires them to <b>notify the firm</b> → <b>remove them from the engagement</b> immediately → have an appropriate reviewer <b>re-review their significant judgements</b>."]},
+{t:"Rule",q:"Recruitment services for an audit client — what is allowed and what never is?",a:["Allowed: reviewing qualifications and <b>advising on financial competence</b> — the client makes every decision.","Never: recruiting <b>directors or senior management</b> able to influence the financial statements. UK: recruitment and remuneration services are <b>prohibited</b>."]},
+{t:"Rule",q:"Loaned (seconded) staff to an audit client — the three conditions and the UK extra.",a:["<b>Short period</b> · <b>no management responsibility</b> · client <b>directs and supervises</b>.","UK: secondment under <b>three months</b>; on return, no audit work on anything they performed."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Non-audit services — the rules",cards:[
+{t:"Rule ★",q:"The PIE golden rule for non-audit services.",a:["A NAS that <b>might create a self-review threat cannot be provided</b> to a PIE audit client — <b>regardless of materiality</b>."],hint:"When safeguards fail anywhere: <b>adjust the scope, decline/end the service, or end the audit</b>."},
+{t:"Rule ★",q:"Accounting and bookkeeping services — PIE vs non-PIE.",a:["<b>PIE: prohibited.</b>","Non-PIE: only services that are <b>routine or mechanical</b> (client-set policies, client-coded entries, client-approved trial balance) — separate team + independent review."]},
+{t:"Rule ★",q:"Internal audit services — INT rule and the stricter UK rule.",a:["INT, PIE: prohibited where related to <b>internal control over financial reporting, financial accounting systems, or material amounts</b>.","<b>UK: prohibited for every audited entity, full stop.</b>"]},
+{t:"Rule",q:"Tax: returns vs calculations vs planning — three different rules.",a:["<b>Returns</b>: generally fine — historical, authority-checked.","<b>Calculations for accounting entries</b>: PIE — prohibited; non-PIE — separate team + review.","<b>Planning/advice</b>: prohibited where effectiveness <b>depends on a doubtful accounting treatment</b>; otherwise safeguards, consider pre-clearance."]},
+{t:"Rule",q:"Tax disputes — when does helping become prohibited advocacy?",a:["Acting as <b>advocate before a public tribunal or court</b>: prohibited where the amounts are <b>material</b> — for a PIE, prohibited at all.","A continuing <b>advisory role</b> (information, factual accounts, analysis) stays permissible."]},
+{t:"Rule",q:"IT systems services — the threat pair and the rules.",a:["<b>Self-review</b> (system output feeds the FS) plus the risk of <b>assuming management responsibility</b> (hosting data, operating systems).","PIE: prohibited if self-review might arise. Non-PIE: separate team; the <b>client makes and owns every design and implementation decision</b>."]},
+{t:"Rule ★",q:"Valuation services — the two-condition prohibition.",a:["Prohibited where the valuation involves <b>significant subjectivity</b> AND has a <b>material effect</b> on the financial statements.","PIE: prohibited wherever a self-review threat would arise. Where allowed: separate team + review."]},
+{t:"Rule",q:"Corporate finance — the absolute prohibitions.",a:["<b>Promoting, dealing in or underwriting the client’s shares.</b>","Advice whose effectiveness depends on a <b>particular accounting treatment</b> the team doubts."]},
+{t:"Rule",q:"Legal services — the two hard stops.",a:["Never act as <b>general counsel</b> to an audit client.","No <b>advocacy</b> where the amounts involved are material to the FS."]},
+{t:"Rule",q:"UK: name five prohibited non-audit services for audited entities.",a:["<b>Internal audit</b> · IT services touching financial information · <b>recruitment and remuneration</b> services · tax structured to promote schemes / advocacy / (listed) tax calcs for accounting entries · corporate finance promotion/underwriting · restructuring in a management or advocacy role · <b>bookkeeping and payroll</b> (listed; non-listed only routine/mechanical with safeguards)."]},
+{t:"Define",q:"Informed management (UK) — what is it and why does it matter?",a:["A designated member of client management, <b>capable of making independent judgements</b>, given <b>objective and transparent information</b> and a genuine choice between alternatives.","<b>Without informed management, no safeguard can neutralise the management threat</b> — the service must be declined."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Confidentiality & conflicts",cards:[
+{t:"Rule ★",q:"The three gateways for disclosing confidential information.",a:["<b>Required by law</b> (court evidence; reporting offences — money laundering above all).","<b>Permitted by law and authorised by the client.</b>","A <b>professional duty or right</b> — ACCA quality review or investigation, defending yourself, complying with standards."]},
+{t:"Rule",q:"Public interest disclosure — what do you weigh before making it?",a:["Size of amounts and <b>likely financial damage</b> · whether the <b>public is affected</b> · <b>likelihood of repetition</b> · <b>gravity</b> · why the client will not disclose · standards and <b>legal advice</b>.","Protection: disclose to a <b>proper authority</b>, in good faith, <b>without malice</b>."]},
+{t:"Apply",q:"An ex-director shareholder asks you (the auditor) for the CEO’s pay package. Answer?",a:["<b>Refuse</b> — the duty of confidentiality is owed to the company and there is no legal or professional duty to disclose.","Point them to <b>public sources</b>: the audited FS disclosures and documents at the registered office. Working papers are the <b>firm’s property</b>."]},
+{t:"Define",q:"When does a conflict of interest arise between clients? Give three set-ups.",a:["Auditing <b>competitors</b> · clients that <b>trade with each other</b> or are in <b>litigation</b> with each other · advising <b>buyer and seller on the same transaction</b>.","Threats: <b>objectivity and confidentiality</b>."]},
+{t:"Rule ★",q:"Conflict of interest — the safeguard sequence.",a:["<b>Disclose the conflict to all affected clients and obtain consent to act.</b>","Then: <b>separate engagement teams and partners</b> · information barriers (restricted access, physical separation, signed confidentiality undertakings) · independent review of key judgements.","Consent refused, or prejudice unavoidable → <b>decline or end</b> one engagement."]},
+{t:"Rule",q:"How long does the duty of confidentiality last, and what about a new employer?",a:["It <b>continues after the engagement ends</b>.","Moving jobs: you may use <b>experience</b>, never <b>confidential information</b> from the former employer."]},
+{t:"Apply",q:"Your firm is asked to audit a new company set up by a director who just quit your existing client — in direct competition. Can you?",a:["Possible <b>with safeguards</b>: disclosure + consent, different partners and teams, strict information barriers.","But consider <b>perception</b>: the existing client may see material prejudice and refuse consent — then decline. Engagement letters should reserve the <b>right to act for competitors</b>."]}
+]},
+
+/* ---------------- UNIT 2 : RESPONSIBILITIES ---------------- */
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"ISA 250 & NOCLAR ★",cards:[
+{t:"Rule ★",q:"ISA 250: the two categories of laws and what the auditor does for each.",a:["<b>Direct effect</b> on material FS amounts/disclosures (tax, company law): obtain <b>sufficient appropriate evidence of compliance</b>.","<b>No direct effect but fundamental to operations</b> (licences, environment): <b>limited procedures only</b> — enquire of management + inspect regulator correspondence."],hint:"<b>Say this line:</b> the auditor is <b>not responsible for preventing non-compliance</b> — management is."},
+{t:"List",q:"How can management prevent and detect non-compliance? (Give five.)",a:["Monitor legal requirements · operate <b>internal controls</b> · a <b>code of conduct</b>, trained and disciplined · engage <b>legal advisers</b> · maintain a <b>register of laws</b> · a compliance function / internal audit / audit committee."]},
+{t:"List ★",q:"You suspect non-compliance. Name the audit procedures.",a:["<b>Understand the act</b> and circumstances; evaluate the FS effect (fines, <b>contingent liabilities</b>, going concern).","Enquire about <b>penalties</b> · inspect <b>regulator correspondence</b> · read <b>board minutes</b> · ask the entity’s <b>legal department</b> · obtain <b>written representations</b>."]},
+{t:"Rule",q:"Reporting non-compliance — the chain inside and outside the entity.",a:["To <b>management and TCWG</b>; if management is implicated → the <b>audit committee/supervisory board</b>.","Material FS effect → <b>qualified or adverse opinion</b>. Consider legal/regulatory duty to report externally; UK regulated entities → report matters of <b>material significance to the regulator</b> as soon as practicable."]},
+{t:"Trap ★",q:"Client refuses to fix things. Can the auditor just resign and walk away?",a:["Resignation may be considered — but <b>withdrawal is never a substitute for reporting</b>.","If a duty to report exists, the auditor <b>must still report</b>."]},
+{t:"Define",q:"What is NOCLAR and why was it introduced?",a:["Code guidance on responding to <b>non-compliance with laws and regulations</b>.","Introduced because accountants <b>stayed silent behind confidentiality</b> while scandals grew — it lets them act in the <b>public interest</b>."]},
+{t:"Rule",q:"The NOCLAR sequence for an auditor.",a:["<b>Understand</b> the matter → <b>discuss</b> with management/TCWG and urge action → <b>assess the response</b> (timely? investigated? disclosed?) → decide on <b>further action</b> via the third-party test.","Further action: disclose to an authority <b>even without legal duty</b>, or withdraw. Imminent substantial harm → disclosure may come first."]},
+{t:"Rule",q:"NOCLAR: what must a predecessor auditor do for a proposed successor?",a:["On request, provide <b>all relevant facts about the non-compliance</b> — it may change the acceptance decision."]},
+{t:"Apply",q:"News reports guests fell ill at your restaurant client. Procedures?",a:["Understand the applicable <b>health and hygiene framework</b> · <b>enquire of directors</b> about instances of non-compliance · inspect <b>correspondence with the local authority/inspectors</b> · evaluate the <b>financial impact</b> (penalties, claims, remediation) · obtain <b>written representations</b>."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"ISA 240 — fraud ★",cards:[
+{t:"Define",q:"Fraud vs error — the distinguishing factor, and the two categories of fraud.",a:["<b>Intent.</b> Fraud is an intentional act using <b>deception</b> for unjust or illegal advantage; error is unintentional.","Two categories: <b>fraudulent financial reporting</b> and <b>misappropriation of assets</b>."]},
+{t:"Rule ★",q:"Who holds primary responsibility for preventing and detecting fraud — and what is the auditor’s responsibility?",a:["<b>Management and those charged with governance</b> hold primary responsibility.","The auditor obtains <b>reasonable — not absolute — assurance</b> that the FS are free from material misstatement, whether caused by fraud or error."],hint:"Two blocks in the answer: management first, auditor second. Never blended."},
+{t:"Why",q:"Why is fraud harder to detect than error?",a:["<b>Concealment</b>, forged documents, <b>collusion</b>, sophisticated schemes — and the auditor has <b>no investigative legal powers</b>, limited time and sampling.","Kingston Cotton Mill: the auditor is <b>“a watchdog, not a bloodhound.”</b>"]},
+{t:"List ★",q:"The auditor’s required fraud procedures at planning.",a:["<b>Engagement-team discussion</b> of fraud susceptibility · enquiries of <b>management</b> (their risk assessment and knowledge), <b>internal audit</b>, and <b>TCWG</b> · consider <b>analytical relationships</b> · apply <b>professional scepticism</b> throughout."]},
+{t:"Rule ★",q:"Which two risks does ISA 240 hard-code into every audit?",a:["<b>Revenue recognition</b> — a presumed (rebuttable) fraud risk.","<b>Management override of controls</b> — a significant risk on every audit."]},
+{t:"List ★",q:"The three mandatory responses to management override.",a:["Test <b>journal entries</b> (period-end and unusual ones through the year).","Review <b>estimates for bias</b> — including a <b>retrospective review</b> of last year’s judgements.","Evaluate <b>significant unusual transactions</b> outside the normal course of business.","Plus an element of <b>unpredictability</b>."]},
+{t:"Rule",q:"The four fraud-related written representations.",a:["Management acknowledges its responsibility for <b>controls to prevent and detect fraud</b> · has disclosed its <b>fraud risk assessment</b> · has disclosed all <b>known or suspected frauds</b> · has disclosed all <b>allegations</b> affecting the FS."]},
+{t:"Rule",q:"The fraud reporting chain — internal and external.",a:["Fraud → the <b>appropriate level of management</b>; management involved → <b>TCWG</b>; doubts about TCWG → <b>legal advice</b>.","Material and uncorrected → <b>modified opinion</b>. Consider external duties (they override confidentiality); UK: client will not investigate → inform the <b>relevant authority</b>."]},
+{t:"Define",q:"The expectation gap — and its three named components.",a:["The gap between what the public <b>thinks auditors do</b> and what they <b>actually do</b>.","<b>Knowledge gap</b> (public misunderstanding) · <b>performance gap</b> (unclear standards under-delivered) · <b>evolution gap</b> (what audit could become)."]},
+{t:"Apply",q:"Give two live proposals for expanding the auditor’s fraud role.",a:["<b>Forensic training / forensic specialists</b> on audits and stronger scepticism language (challenge, question).","Expanded <b>auditor reporting</b> on fraud procedures; UK ISA 240 already requires explaining <b>to what extent the audit could detect irregularities including fraud</b>, tailored to the client."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Liability & negligence ★",cards:[
+{t:"Rule ★",q:"A third party sues the auditor in negligence. What three things must they prove?",a:["The auditor <b>owed a duty of care</b>.","The auditor <b>breached</b> the standard of care.","The claimant <b>suffered loss as a direct result</b> of the breach."]},
+{t:"Rule",q:"When does a duty of care to a third party exist?",a:["A <b>special relationship</b>: the auditor <b>knew or ought to have known</b> that this person or class would rely on the FS, they had sufficient <b>proximity</b>, they <b>did rely</b>, and would have acted differently otherwise."]},
+{t:"Case ★",q:"Caparo v Dickman (1990) — the holding you must quote.",a:["The auditor owes a duty of care to the <b>shareholders as a body</b> — <b>not</b> to individual shareholders or members of the public buying shares.","Statutory accounts exist so shareholders can exercise <b>stewardship over the company</b>, not to inform speculation."]},
+{t:"Case ★",q:"RBS v Bannerman (2002) — what created the duty, and what is the fix?",a:["The auditor <b>knew</b> (via facility letters) that the bank would rely on the audited FS for lending — and gave <b>no disclaimer</b> → duty of care.","Fix: the <b>Bannerman disclaimer paragraph</b> — the report is for the members as a body; responsibility to no one else is accepted."]},
+{t:"Case",q:"ADT v BDO Binder Hamlyn — the expensive lesson.",a:["The audit partner <b>orally confirmed</b> the accounts to a known bidder → duty of care → <b>£65m</b> award.","Assurance given to a known relying party, outside the report, still binds."]},
+{t:"Case",q:"Lloyd Cheyham v Littlejohn — how did the auditor win?",a:["Showed the work <b>followed auditing standards</b>, with <b>working papers</b> proving considered judgement — and the claimant’s own reliance was unreasonable.","Compliance with standards + documentation = the negligence defence."]},
+{t:"List ★",q:"Seven ways a firm limits its liability exposure.",a:["<b>Engagement letter</b> defining duties (and third-party clause) · <b>Bannerman disclaimer</b> · restrict report use to its purpose · <b>client screening</b> · quality work under ISQM · <b>PII</b> (+ fidelity guarantee) · <b>LLP</b> status · <b>liability caps</b> — lawful under CA 2006 with <b>shareholder approval</b>."]},
+{t:"Eval",q:"Liability caps — one argument for, one against.",a:["For: keeps firms in the market, <b>quantifies exposure</b>, stops auditors being scapegoats for directors.","Against: <b>weakens accountability</b>, may devalue the audit, shareholders may be under-protected, hard to agree the number."]},
+{t:"Apply ★",q:"An immaterial fraud slips through and the client sues. Negligent?",a:["Generally <b>no</b> — audits are designed to detect <b>material</b> misstatement.","Exceptions: the auditor <b>found it and stayed silent</b>; or tested that immaterial area <b>badly</b>; or was <b>specifically engaged</b> to look and worked negligently."]},
+{t:"Apply",q:"Fraud is 13% of profit before tax and no work was done on that area. Exposure?",a:["<b>Material</b> (over ~5% PBT) — standards require testing material areas, so skipping it looks like <b>breach of due care</b>.","Mitigation: analytical procedures should have flagged it; the client’s own <b>control failures</b> share blame — but expect a claim."]}
+]},
+
+{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Money laundering ★ (gap)",cards:[
+{t:"Define ★",q:"Define money laundering and name its three stages in order.",a:["Concealing the <b>true origin and ownership of criminal proceeds</b> to give them a legitimate cover.","<b>Placement</b> → <b>Layering</b> → <b>Integration</b>."],hint:"Placement: dirty cash enters the system. Layering: transactions bury the trail. Integration: it comes out clean."},
+{t:"List ★",q:"The three money laundering offences an accountant can commit.",a:["<b>Money laundering</b> itself (handling/concealing proceeds).","<b>Failure to report</b> knowledge or suspicion.","<b>Tipping off</b> the suspect that a report or investigation exists."]},
+{t:"Rule ★",q:"What must a firm’s anti-money laundering programme contain?",a:["An appointed <b>MLRO</b> with appropriate seniority and experience.","<b>Internal reporting lines</b> and a standard suspicion report: suspect’s name, <b>amounts</b>, grounds and supporting evidence, whereabouts of the cash.","<b>Customer due diligence</b> · <b>record retention</b> · staff <b>training</b>."]},
+{t:"Rule",q:"You suspect a client of laundering. Walk the exact reporting path.",a:["Report to the <b>MLRO as soon as possible</b> — non-disclosure is itself an offence.","The MLRO <b>evaluates all circumstances, documents the process</b>, and decides whether to report to the external authorities."]},
+{t:"Rule ★",q:"How does the reporting duty interact with confidentiality?",a:["The legal duty to report <b>overrides the duty of confidentiality</b>.","And you must not breathe a word to the client — that is <b>tipping off</b>."]},
+{t:"Apply ★",q:"75% cash sales at a client. Why is that a laundering indicator — finish with the stage.",a:["Cash sales are <b>hard to trace</b>, so illicit funds can be introduced <b>alongside genuine takings</b> and passed off as revenue.","That is the <b>placement</b> stage."],hint:"The examiner’s tip: end indicator sentences with <b>because…</b> and then name the stage — that is the “so what”."},
+{t:"Apply",q:"A director runs frequent buy-and-sell property deals in international locations. Read it as an examiner.",a:["Properties possibly bought with illegal funds (<b>placement</b>) and sold to make money look legitimate (<b>integration</b>).","A high volume of such deals suggests <b>layering</b> — making the source ever harder to trace."]},
+{t:"Trap ★",q:"After reporting suspicions to the MLRO, should the firm resign and explain why to the client?",a:["<b>No.</b> Explaining would be <b>tipping off</b> — a criminal offence.","Real exam answers made exactly this mistake. Continue normally while the MLRO handles reporting."]}
+]}
+];
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   CASE LAB CONTENT
+===================================================================== */
+const CASES=[
+
+/* ---------- 1. CLEAN CO (Thomasson & Co) ---------- */
+{name:"Clean Co (Thomasson & Co)", tag:"Money laundering + ethics", marks:20, mins:39, recon:1,
+scen:[
+"You are a manager in Thomasson &amp; Co, a firm of Chartered Certified Accountants. Clean Co, an <b>unlisted</b> audit client, manufactures and sells cleaning products. Around <b>75% of its sales are made in cash</b>, with a high volume of individual sales transactions.",
+"During the year the firm has provided several services in addition to the audit. It prepared the <b>company’s tax computation</b>, which forms the basis of the tax payable and the tax charge in the financial statements. It also prepared the <b>personal tax computation of Simon Blackers</b>, the managing director, the fee for which was <b>billed to the company</b>.",
+"While performing Simon’s personal tax work, the team noted a <b>sale of goods for $33,000 to one of Simon’s business associates, settled in cash</b>, and a <b>significant number of purchases and sales of properties in international locations</b>.",
+"Management has now asked Thomasson &amp; Co to assist with the <b>design and implementation of a new website and online sales system</b>, which will generate sales data feeding directly into the financial statements."],
+reqs:[
+"<b>(a)(i)</b> Discuss the policies and procedures an audit firm should have in place as part of its anti-money laundering programme. <b>(4 marks)</b>",
+"<b>(a)(ii)</b> Evaluate whether there are any indicators of money laundering by Clean Co or its staff. <b>(6 marks)</b>",
+"<b>(b)</b> Evaluate the ethical and professional issues raised by the services provided to Clean Co, and recommend the actions the firm should take. <b>(10 marks)</b>"],
+skel:[
+{h:"(a)(i) The firm’s AML programme", pts:["Appoint an <b>MLRO</b> (seniority + experience)","<b>Internal reporting lines</b> + a standard suspicion report — name, amounts, grounds, whereabouts","Everyone reports suspicions to the MLRO <b>as soon as possible</b> (failure = offence)","MLRO <b>evaluates, documents, decides</b> on external report","Legal duty to report <b>overrides confidentiality</b>"]},
+{h:"(a)(ii) Indicators — each one: fact → because → stage", pts:["Define money laundering in one line","<b>Cash-intensive business</b> (75%) → untraceable → placement","<b>$33,000 round-sum cash sale</b> to an associate → out of pattern for cleaning products → placement","<b>International property deals</b> → placement + integration; volume → layering"]},
+{h:"(b) Each service: threat → these facts → significance → safeguards", pts:["<b>Company tax computation</b> → self-review (+advocacy) → feeds the tax charge → unlisted, so allowed WITH safeguards","<b>Simon’s personal tax</b> → no prohibition, but criminal-association risk + fee billed to company = benefit/remuneration issue","<b>Website + online sales system</b> → self-review (+management threat, UK) → revenue is FS-critical → may be too significant even for an unlisted client; safeguards or decline"]}],
+model:[
+{h:"(a)(i) Anti-money laundering programme",
+ps:["Thomasson &amp; Co should have established an anti-money laundering programme with a <b>money laundering reporting officer (MLRO)</b> of appropriate <b>seniority and experience</b>, and <b>internal reporting lines</b> for raising suspicions.",
+"The firm should use a <b>standard internal report</b>: the <b>name of the suspect</b>, the <b>amounts potentially involved</b>, the <b>reasons for the suspicions with supporting evidence</b>, and the <b>whereabouts of the laundered cash</b>.",
+"Any individual with suspicions must disclose them to the MLRO <b>as soon as possible</b> — <b>failure to report is itself an offence</b> under the regulations.",
+"On receipt, the MLRO must <b>consider all the circumstances, document the process</b>, and decide whether to report to the <b>appropriate external authorities</b>. The firm has a <b>legal duty to report which overrides the duty of confidentiality</b>."]},
+{h:"(a)(ii) Indicators of money laundering",
+ps:["Money laundering is the process by which criminals <b>conceal the true origin and ownership of the proceeds of crime</b>, ultimately providing a <b>legitimate cover</b> for their income.",
+"<b>Cash-intensive business:</b> 75% of sales are cash-based with high transaction volumes. This creates a significant risk that <b>illicit funds are passed off as legitimate sales</b>, because additional cash can be introduced alongside genuine takings — the <b>placement</b> stage.",
+"<b>The $33,000 sale:</b> a sale to a business associate settled in cash may be <b>placement of illegal funds</b> disguised as genuine revenue. The <b>size of the transaction</b> for a cleaning-products business and the <b>round-sum amount</b> are additional grounds for suspicion.",
+"<b>International property transactions:</b> properties may have been <b>purchased with illegal funds (placement)</b> and sold to make the money appear legitimate (<b>integration</b>). The <b>high volume</b> of such transactions may indicate <b>layering</b> — making the original source harder to trace."]},
+{h:"(b) Company tax computation",
+ps:["Preparing the company’s tax computation creates a <b>self-review threat</b>: the calculation <b>forms the basis of the tax payable and the tax charge</b> in the financial statements, so the audit team may accept the figures <b>without adequate testing</b> — the firm is unlikely to identify shortcomings in its own work.",
+"There is also a potential <b>advocacy threat</b> — the firm could be seen to <b>promote Clean Co’s position with the tax authorities</b>, compromising objectivity.",
+"Because Clean Co is <b>unlisted</b>, the service may be acceptable <b>with safeguards</b>: use <b>professionals who are not members of the audit team</b> to prepare the computations, and have them reviewed by an <b>independent tax partner or senior tax employee</b>. The firm should confirm <b>who performed the work</b> and whether the threat was properly assessed before the service was accepted."]},
+{h:"(b) Simon’s personal tax computation",
+ps:["There is <b>no prohibition</b> on preparing a director’s personal tax return. The issues are different: if the money laundering suspicions are well founded, the firm risks <b>association with criminal activity</b>.",
+"The fee was <b>billed to the company</b>: the work may be a <b>taxable benefit</b> for Simon which should be reflected in his <b>directors’ remuneration / loan account</b> — not buried in the company’s professional fees. The firm should consider the appropriateness of the billing arrangement."]},
+{h:"(b) Website and online sales system",
+ps:["Designing and implementing IT systems that <b>generate data significant to the accounting records</b> creates a clear <b>self-review threat</b>: the firm would audit <b>sales figures produced by a system it built</b>, and may place too much reliance on it — heightened here because the auditor may rely on <b>controls testing and analytical review</b> of the system’s outputs.",
+"There is also a risk of <b>assuming management responsibility</b> if the firm makes decisions about the system (the UK Ethical Standard calls this the <b>management threat</b> — systems design is management’s job).",
+"For revenue — critical to the financial statements — the threat <b>may be too significant even for an unlisted client</b> unless robust safeguards apply: the client <b>acknowledges responsibility for the system and its controls</b> and makes <b>all management decisions</b>; responsibilities are set out in a <b>separate engagement letter</b>; a <b>separate team of non-audit staff</b> performs the work, subject to <b>independent professional review</b>.",
+"If the self-review threat cannot be reduced to an acceptable level, or the firm would end up taking management decisions, <b>the service should not be provided</b>."]}],
+check:[
+"Named each threat AND explained it on these facts — every indicator sentence carried a <b>because</b>",
+"Tied each laundering indicator to a stage: placement, layering or integration (the “so what”)",
+"Stayed on the FIRM’S programme in (a)(i) — not the client’s cash controls",
+"Did not drift into employee theft/fraud — the question is laundering",
+"Assessed significance before safeguards, using Clean Co’s unlisted status",
+"Safeguards were specific: separate non-audit team, independent review, client makes all decisions, separate engagement letter",
+"Spotted that billing Simon’s personal tax to the company = benefit/remuneration issue (not “disallowed”)",
+"Reported suspicions to the MLRO — and did NOT suggest resigning and explaining to the client/TCWG (tipping off)"]},
+
+/* ---------- 2. AVENTURA ---------- */
+{name:"Aventura (Voest & Co)", tag:"Gifts, hospitality & ex-team staff", marks:15, mins:29,
+scen:[
+"Aventura is a <b>listed</b> company manufacturing and wholesaling fashion clothes and audio-video equipment, audited by Voest &amp; Co. The audit manager is Darius Harken. The group audit for the year to 31 March 20X5 is nearing completion. Three matters have arisen:",
+"<b>(i)</b> During the annual physical count of fashion clothes at the principal warehouse, the audit staff attending were invited to <b>buy any items at 30% of retail price</b>.",
+"<b>(ii)</b> The chief executive, Armando Thyolo, owns a private jet and invoices the company monthly for business use. One invoice shows that <b>Darius Harken was flown to Florida</b> in September 20X4 and flown back two weeks later. Neither Aventura nor Voest &amp; Co has any office or associate in Florida.",
+"<b>(iii)</b> Last week Armando announced his <b>engagement to marry Kirsten Fennimore</b> — who was Voest &amp; Co’s <b>accountant in charge of the Aventura audit</b> until she left to join the client in January 20X5."],
+reqs:["Comment on the ethical and other professional issues raised, and recommend any actions to be taken by the auditor. <b>(15 marks)</b>"],
+skel:[
+{h:"(i) Discounted goods at the count", pts:["Self-interest threat (gift) → why → significance test: 70% off = more than trivial? → actions: refuse, discuss with manager, integrity of the count itself"]},
+{h:"(ii) The jet flight", pts:["Self-interest + familiarity → substantial personal benefit from the CEO → significant → remove Darius, re-review ALL his work, communicate gift policy, check for other occasions"]},
+{h:"(iii) Kirsten — ex-AIC now at the client (and engaged to the CEO)", pts:["Familiarity both ways + was the relationship live pre-departure? → review her past work independently → rotate/refresh the team"]}],
+model:[
+{h:"(i) Goods offered at the inventory count",
+ps:["Accepting goods, particularly during the count, creates a <b>self-interest threat</b> — staff may relax their procedures to keep the <b>perk</b>, and externally it may be perceived as a <b>bribe</b> for a soft count.",
+"A 70% discount is unlikely to be material to the client but may well be <b>more than trivial and inconsequential</b> to the audit team, and the auditor should consider whether it was <b>intended to influence</b> judgement. Purchases during the count also create <b>inventory movement</b>, increasing the risk of miscounting.",
+"The offer should <b>not have been accepted during the count</b>; all such offers should be referred to the audit manager. If problems later emerged with inventory, accepting goods would strengthen any <b>negligence claim</b> against the firm."]},
+{h:"(ii) The private jet flight",
+ps:["Darius has received a <b>substantial benefit</b> from the audit client — a <b>self-interest threat</b>: he may feel indebted and overlook issues. A two-week trip also suggests he is <b>over-familiar</b> with the chief executive, undermining scepticism.",
+"The value is significant and <b>outside the boundaries of a normal professional relationship</b> — and it only surfaced through the invoice audit, suggesting it was <b>not disclosed</b>. A manager should understand the ethical position; concerns arise about his conduct.",
+"Actions: <b>remove Darius from the audit immediately</b> (and consider discipline) · <b>re-review all his work</b>, focusing on judgement areas, before the report is signed · <b>ask whether the jet was used on other occasions</b> and corroborate with Armando · re-communicate the firm’s <b>gift approval policy</b>."]},
+{h:"(iii) Kirsten Fennimore",
+ps:["As accountant in charge (not manager or partner), Kirsten’s objectivity issues are <b>unlikely to have impaired the prior-year opinion</b> — but if the <b>relationship with Armando pre-dated her departure</b>, her work may have been influenced: she should have been <b>removed from the engagement immediately</b> when it began.",
+"Either the firm failed in <b>due care when assigning staff</b>, or Kirsten failed in <b>professional behaviour</b> by not disclosing the relationship.",
+"Now she is at the client there is a strong <b>familiarity threat</b> to the current team — recent colleagues may audit her less sceptically. The 20X4 and 20X5 files — <b>especially her work</b> — should be re-reviewed by an <b>independent partner</b>, and the team should be <b>rotated or refreshed</b>, possibly from another office."]}],
+check:[
+"Treated each matter separately with the four-stage shape",
+"Tested the gift against trivial AND inconsequential — and considered intent to influence",
+"Spotted the count-integrity angle (movements during counting), not just the ethics",
+"For the jet: removal + re-review of ALL his judgement work + checked for other occasions",
+"For Kirsten: asked WHEN the relationship began — the timeline is the point",
+"Recommended independent partner re-review of her files and team rotation",
+"Kept actions specific to the firm (who does what), not vague “apply safeguards”"]},
+
+/* ---------- 3. FOX & STEEPLE ---------- */
+{name:"Fox & Steeple (staffing three audits)", tag:"Threat-spotting across clients", marks:15, mins:29,
+scen:[
+"You are an audit manager in Fox &amp; Steeple, responsible for allocating staff to three audits for the year ending 31 December 20X5:",
+"<b>Blythe Co</b> — a new private-company client (sportswear manufacturer). The finance director, Peter, sees little value in the audit and put it out to <b>tender as a cost-cutting exercise</b>. In line with the tender terms, the firm indicated there would be <b>no interim audit</b>.",
+"<b>Huggins Co</b> — a long-standing client operating a national supermarket chain, which <b>listed in 20X4 with corporate finance advice from your firm</b>. Senior management expects a thorough examination of the <b>computerised systems</b>, and wants assurance the annual report will <b>not attract adverse criticism</b>.",
+"<b>Gray Co</b> — an audit client of <b>seven years</b> (communications and software), originally advised by the firm on a buyout. The firm provides <b>technical financial-reporting advice and tax services</b>, and has now been asked to conduct <b>due diligence reviews on potential acquisitions</b>."],
+reqs:["Comment on the ethical and other professional issues raised, and recommend any actions that should be taken in respect of: <b>(a)</b> Blythe Co, <b>(b)</b> Huggins Co, <b>(c)</b> Gray Co. <b>(15 marks)</b>"],
+skel:[
+{h:"Blythe Co", pts:["Intimidation/self-interest via fee pressure + competence & due care → low significance (small new client) → sceptical, experienced senior + EQ reviewer for detection risk"]},
+{h:"Huggins Co", pts:["Self-interest (prestige listed client, fee caps INT 15% / UK 10%) → familiarity (long association → rotate INT 7 / UK 5) → self-review (systems work; listed = don’t touch FR systems) → intimidation (pressure over the annual report)"]},
+{h:"Gray Co", pts:["Familiarity (7 years) → self-review (FR advice + tax + due diligence) → management-responsibility risk → separate teams, unlisted so allowed with safeguards"]}],
+model:[
+{h:"(a) Blythe Co",
+ps:["The cost-cutting tender creates <b>intimidation and self-interest threats</b> and a threat to <b>professional competence and due care</b>: Peter’s stipulation of <b>no interim audit</b> may squeeze the evidence obtained, risking an inappropriate opinion.",
+"The threats are <b>unlikely to be significant</b> — Blythe is a small, new client with little leverage — but as a new client <b>detection risk is higher</b> (no cumulative knowledge and experience).",
+"Actions: assign senior staff <b>alert to the need for professional scepticism</b> and an audit senior <b>experienced in standing up to management</b>; appoint an <b>engagement quality reviewer</b> to address the increased risk."]},
+{h:"(b) Huggins Co",
+ps:["<b>Self-interest:</b> a listed client brings prestige and significant fees — the firm may fear losing it. <b>Monitor the fee level</b> against the ethical limits [INT: <b>15%</b> of firm income for two consecutive years; UK: <b>10%</b> on a regular basis].",
+"<b>Familiarity:</b> a long-standing client that is now listed — <b>rotate the engagement partner</b> after the prescribed period [INT: <b>7 years</b>; UK: <b>5 years</b>].",
+"<b>Self-review:</b> examining the computerised systems relevant to financial reporting creates self-review. As Huggins is <b>listed</b>, systems work relating to <b>financial reporting or internal controls should not be undertaken</b> — the threat is too significant; anything else needs <b>separate teams</b> with the right skills.",
+"<b>Intimidation:</b> seeking assurance the annual report “will not attract adverse criticism” signals pressure to <b>accept omissions</b> — the team must hold its scepticism."]},
+{h:"(c) Gray Co",
+ps:["<b>Familiarity:</b> seven years as client — if the same partner has served throughout, complacency is possible. Not yet significant, but consider an <b>EQ reviewer</b> going forward.",
+"<b>Self-review:</b> financial-reporting advice, tax services and now due diligence all feed the numbers the firm audits — it may hesitate to criticise its own advice. Gray is <b>unlisted</b>, so the services are permissible <b>with safeguards</b>: <b>separate teams</b> for each service, each with the skills the work needs (revenue recognition, internally generated intangibles).",
+"<b>Management responsibility:</b> advice must not slide into decisions — the firm must not <b>authorise transactions, prepare the FS, design controls or determine journal entries</b>; Gray’s management must evaluate and decide."]}],
+check:[
+"One block per client — no blending",
+"Quoted the right fee threshold for the listing status (and flagged INT vs UK)",
+"Rotation numbers attached to the right regime (INT 7 / UK 5)",
+"Listed client: refused FR-systems work outright rather than “safeguarding” it",
+"Unlisted client: allowed the services WITH named safeguards (separate skilled teams)",
+"Mentioned detection risk / EQ reviewer for the new client",
+"Actions were staffing decisions — the thing the question actually asked about"]},
+
+/* ---------- 4. LAMBLEY ---------- */
+{name:"Lambley Trading (petty cash fraud)", tag:"Liability, materiality & fraud", marks:10, mins:20,
+scen:[
+"The audited financial statements of Lambley Trading were approved at the AGM on 3 June 20X5. On 7 June the managing director discovered a <b>petty cash fraud</b> by the cashier, carried out <b>over a year</b>: the cashier made out, signed and claimed petty cash expenses charged to motor expenses, with <b>no receipts attached</b>. The managing director signs all cheques reimbursing the float.",
+"Lambley has revenue of <b>$2 million</b> and profit before tax of <b>$150,000</b>. The <b>cashier prepared the draft financial statements</b> for audit. Your firm audited Lambley; <b>no audit work was performed on petty cash</b> because the risk of material misstatement was assessed as low."],
+reqs:["<b>(a)</b> State the auditor’s responsibilities for detecting fraud and error. <b>(b)</b> Is the firm negligent if the fraud amounted to $5,000? <b>(c)</b> And if it amounted to $20,000? <b>(10 marks)</b>"],
+skel:[
+{h:"(a) Responsibilities", pts:["Reasonable expectation of detecting MATERIAL fraud/error → not absolute → when immaterial fraud still bites (found-but-silent, negligent work on tested areas, specific engagement)"]},
+{h:"(b) $5,000", pts:["Materiality math (3.3% PBT = immaterial) → no work required → weak counter-arguments (analytics) → claim unlikely"]},
+{h:"(c) $20,000", pts:["13.3% PBT = material → material areas must be tested → analytics should have flagged → client’s own control failures share blame"]}],
+model:[
+{h:"(a) The auditor’s responsibilities",
+ps:["The auditor designs procedures to have a <b>reasonable expectation of detecting material fraud and error</b>. Failing to detect <b>material</b> fraud generally puts the auditor at fault — unless it was well <b>concealed</b>.",
+"A claim over <b>immaterial</b> fraud fails except where the auditor: <b>found it and did not report it</b> to management; tested the immaterial area <b>negligently</b>; or was <b>specifically engaged</b> to examine it and worked negligently."]},
+{h:"(b) If the fraud is $5,000",
+ps:["$5,000 is <b>3.3% of profit before tax — immaterial</b>. The auditor is not responsible for detecting immaterial fraud and did no work there, so <b>negligence is unlikely</b>.",
+"The counter-argument — that <b>analytical procedures</b> on motor expenses or the petty cash trend should have flagged it — is <b>relatively weak</b>, though the client’s confidence in the firm may still suffer."]},
+{h:"(c) If the fraud is $20,000",
+ps:["$20,000 is <b>13.3% of profit before tax — material</b>. Standards require <b>all material balances to be tested</b>: with no petty cash work at all, there was <b>no chance of detecting it</b>, and the auditor appears <b>negligent</b>.",
+"At minimum, comparing petty cash spend with <b>prior year and budget</b> should have triggered investigation — and vouchers <b>signed by the cashier with no receipts</b> should have raised suspicion.",
+"Mitigation: the company bears part of the blame — a <b>significant control deficiency</b> let one person record, pay and authorise petty cash, and the managing director signing reimbursement cheques should have noticed the growth."]}],
+check:[
+"Did the percentage math BOTH times and said the materiality conclusion out loud",
+"Stated “reasonable, not absolute” before arguing either way",
+"Knew the three exceptions where immaterial fraud still creates liability",
+"Used analytical procedures as the should-have-caught-it argument",
+"Balanced the answer with the client’s own control failures",
+"Kept (b) and (c) conclusions different — that is the whole point of the question"]}
+];
+
+/* boot */
 buildHome();
+show('home');
 </script>
 </body>
 </html>
