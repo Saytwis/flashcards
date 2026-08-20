@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f4">
+<title>GST Recall — Units 1, 2 &amp; 5</title>
+<style>
+  :root{
+    --bg:#f6f6f4;
+    --card:#ffffff;
+    --ink:#1c1c1a;
+    --mute:#77776f;
+    --line:#e5e5e0;
+    --mark:#ffe9a0;          /* highlighter */
+    --amber:#8a6210;         /* hint keywords */
+    --amber-line:#e0a33c;
+    --red:#b4372a;           /* again / high-yield */
+    --red-soft:#fbeeec;
+    --green:#22694c;         /* got it */
+    --green-soft:#eaf4ee;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15.5px;
+    line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:26px 18px calc(30px + env(safe-area-inset-bottom))}
+
+  /* ---------- home ---------- */
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:28px;font-weight:400;letter-spacing:-.01em;margin:0 0 6px;
+  }
+  h1 .hl{background:linear-gradient(transparent 58%, var(--mark) 42%);padding:0 3px}
+  .lede{color:var(--mute);font-size:14px;margin:0 0 30px;max-width:52ch}
+  .lede b{color:var(--ink);font-weight:600}
+  .lede .again-w{color:var(--red);font-weight:600}
+
+  .unit{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute);font-weight:700;margin:30px 0 4px;
+    display:flex;justify-content:space-between;align-items:baseline;
+  }
+  .unit small{font-weight:600;letter-spacing:.04em;text-transform:none;font-size:11px}
+  .decklist{border-top:1px solid var(--line)}
+  .deck{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    width:100%;padding:15px 4px;border:0;border-bottom:1px solid var(--line);
+    background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;
+  }
+  .deck:hover{background:#fbfbf9}
+  .deck:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .deck-name{font-size:15px;font-weight:500}
+  .deck-n{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .allbtn{
+    display:block;width:100%;margin-top:28px;padding:16px;
+    background:var(--ink);color:#fff;border:0;border-radius:10px;
+    font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+  }
+  .allbtn:hover{background:#000}
+  .allbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  .foot{margin-top:34px;font-size:11.5px;color:var(--mute);line-height:1.6}
+
+  /* ---------- study ---------- */
+  .study{display:none}
+  .study.on{display:block}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+  .back{
+    background:none;border:0;color:var(--mute);font:inherit;font-size:13.5px;font-weight:500;
+    cursor:pointer;padding:8px 4px 8px 0;
+  }
+  .back:hover{color:var(--ink)}
+  .back:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+  .tally{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tally .t-a{color:var(--red);font-weight:600}
+  .tally .t-g{color:var(--green);font-weight:600}
+
+  .track{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:20px}
+  .fill{height:100%;background:var(--green);width:0;transition:width .3s ease}
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 22px 18px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(28,28,26,.05), 0 10px 28px -18px rgba(28,28,26,.18);
+    animation:in .18s ease;
+  }
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .sec{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    color:var(--ink);background:var(--bg);border:1px solid var(--line);
+    padding:3px 8px;border-radius:6px;white-space:nowrap;
+  }
+  .sec.hot{color:var(--red);border-color:#eccfca;background:var(--red-soft)}
+  .dk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b3b3aa;font-weight:600;text-align:right}
+  .q{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:21px;line-height:1.35;letter-spacing:-.005em;margin:0;
+    min-height:56px;
+  }
+  .cue{
+    margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b3b3aa;
+    font-weight:600;text-align:center;
+  }
+  .ans{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .ans.on{display:block;animation:in .16s ease}
+  .ans p{margin:0 0 9px;font-size:15px;line-height:1.55}
+  .ans p:last-child{margin-bottom:0}
+  .ans b{
+    font-weight:650;
+    background:linear-gradient(transparent 58%, var(--mark) 42%);
+    padding:0 2px;
+  }
+  .hint{
+    margin-top:13px;padding:2px 0 2px 12px;border-left:3px solid var(--amber-line);
+    font-size:13px;line-height:1.55;color:#6d6553;
+  }
+  .hint b{background:none;padding:0;color:var(--amber);font-weight:650}
+
+  /* ---------- actions ---------- */
+  .acts{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;
+    position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, var(--bg) 75%, transparent);
+  }
+  .act{
+    padding:15px 12px;border-radius:10px;cursor:pointer;font:inherit;
+    font-size:15px;font-weight:600;min-height:52px;
+    background:var(--card);transition:background .12s;
+  }
+  .act:active{transform:scale(.99)}
+  .act:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .again{border:1.5px solid #e5c4be;color:var(--red)}
+  .again:hover{background:var(--red-soft)}
+  .got{border:1.5px solid #bcd8c8;color:var(--green)}
+  .got:hover{background:var(--green-soft)}
+
+  .keys{margin-top:6px;text-align:center;font-size:11.5px;color:var(--mute)}
+  .keys kbd{
+    background:var(--card);border:1px solid var(--line);border-bottom-width:2px;
+    border-radius:4px;padding:0 5px;font-family:inherit;font-size:10.5px;
+  }
+  .swipehint{display:none;margin-top:6px;text-align:center;font-size:11.5px;color:var(--mute)}
+
+  /* ---------- done ---------- */
+  .done{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 22px;animation:in .2s ease;
+  }
+  .done h2{font-family:Georgia,serif;font-size:22px;font-weight:400;margin:0 0 8px}
+  .done p{color:var(--mute);font-size:14px;margin:0 0 16px}
+  .done p b{color:var(--ink)}
+  .missed-h{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;margin:18px 0 8px}
+  .missed ul{margin:0 0 20px;padding-left:18px}
+  .missed li{font-size:14px;line-height:1.7}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    padding:13px 20px;border-radius:10px;cursor:pointer;font:inherit;
+    font-size:14px;font-weight:600;min-height:48px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+  }
+  .btn:hover{border-color:var(--ink)}
+  .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.pri:hover{background:#000}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  @media (max-width:540px){
+    .wrap{padding:20px 14px calc(24px + env(safe-area-inset-bottom))}
+    h1{font-size:24px}
+    .q{font-size:19px}
+    .card{padding:18px 16px 15px}
+    .keys{display:none}
+    .swipehint{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home">
+    <h1>GST <span class="hl">Recall</span></h1>
+    <p class="lede"><b>Say the answer out loud</b> before you flip — reading is not studying. Cards you mark <span class="again-w">Again</span> come back at the end of the round and keep coming back until they stick.</p>
+    <div id="decklist"></div>
+    <button class="allbtn" id="allbtn">Study everything</button>
+    <p class="foot">Built from the Unit 1, 2 and 5 cram sheets. Section numbers are CGST Act, 2017 unless marked IGST. Rates follow the study material (to 31.10.2024) — the Sept 2025 slab change is flagged where it matters.</p>
+  </section>
+
+  <section id="study" class="study">
+    <div class="bar">
+      <button class="back" id="back">← Decks</button>
+      <div class="tally"><span id="cLeft">0 left</span> · <span class="t-a" id="cAgain">0 again</span> · <span class="t-g" id="cGot">0 done</span></div>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+
+    <div id="cardHost"></div>
+
+    <div class="acts" id="acts">
+      <button class="act again" id="bAgain">Again</button>
+      <button class="act got" id="bGot">Got it</button>
+    </div>
+    <div class="keys"><kbd>Space</kbd> flip · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>Esc</kbd> decks</div>
+    <div class="swipehint">Tap to flip · swipe → got it · swipe ← again</div>
+  </section>
+
+</div>
+
+<script>
+/* 13 decks · 130 cards */
+const DECKS = [
+{u:"Unit 1",un:"Fundamentals of GST",n:"Key dates & origins",cards:[
+ {t:"1954",q:"Which country was first in the world to implement VAT/GST, and when?",a:["<b>France</b>, in <b>1954</b>."],hint:"Over 160 countries now have VAT/GST. Most use a single unified GST — only federal countries like <b>Brazil and Canada</b> use a dual model, which is what India copied."},
+ {t:"2000",q:"What happened in the year 2000?",a:["The then Prime Minister introduced the concept of GST and <b>set up a committee</b> to design a GST model for India."]},
+ {t:"2003–04",q:"What did the task force on Fiscal Responsibility & Budget Management recommend?",a:["Formed in <b>2003</b>, it recommended in <b>2004</b> a <b>fully integrated GST on a national basis</b>."]},
+ {t:"2006",q:"What was announced in the 2006–07 Union Budget, and by whom?",a:["<b>P. Chidambaram</b> announced GST would be introduced from <b>1 April 2010</b>."],hint:"That deadline was missed — GST then drifted for years."},
+ {t:"19 Dec 2014",q:"What was tabled in the Lok Sabha on 19 December 2014?",a:["The <b>Constitution (122nd Amendment) BILL, 2014</b>."],hint:"THE TRAP: the Bill is the <b>122nd</b>. The Act is the <b>101st</b>. Examiners swap them deliberately."},
+ {t:"8 Sept 2016",q:"What happened on 8 September 2016?",a:["The President gave assent, and the Bill became the <b>Constitution (101st Amendment) Act, 2016</b>."],hint:"It has <b>20 sections</b>. Article 279A was notified 12.09.2016; the rest on 16.09.2016."},
+ {t:"15 Sept 2016",q:"What happened on 15 September 2016?",a:["The President <b>constituted the GST Council</b>."],hint:"Article 279A provisions came into force three days earlier, on 12 September 2016."},
+ {t:"12 April 2017",q:"What happened on 12 April 2017?",a:["The President gave assent to the <b>CGST, IGST, UTGST and Compensation Cess</b> Bills — they became Acts."]},
+ {t:"30 June 2017",q:"What was the position on 30 June 2017?",a:["All States and UTs had passed their SGST/UTGST Acts — <b>except Jammu & Kashmir</b>."]},
+ {t:"1 July 2017",q:"What happened on 1 July 2017 — and what about J&K?",a:["<b>GST was launched</b> across India.","GST was extended to <b>Jammu & Kashmir on 8 July 2017</b>."]},
+]},
+
+{u:"Unit 1",un:"Fundamentals of GST",n:"Core concepts",cards:[
+ {t:"Definition",q:"Define GST in one sentence.",a:["A <b>destination-based</b> tax on <b>supply</b>, where only the <b>value you added</b> is taxed, and the <b>final consumer</b> bears the whole burden."],hint:"Three words to land: destination-based, supply, value addition."},
+ {t:"Direct vs indirect",q:"What is the single difference between a direct and an indirect tax?",a:["A direct tax <b>cannot be shifted</b>. An indirect tax <b>can</b> be — it's passed down the chain to the consumer."],hint:"Indirect taxes are <b>consumption taxes</b> and are <b>regressive</b> — they ignore ability to pay."},
+ {t:"Cascading",q:"Show the cascading problem with the textbook numbers.",a:["Goods ₹1,000 → excise @12.5% = ₹125","<b>VAT charged on ₹1,125, not ₹1,000</b>","VAT @14.3% = ₹160.88 → invoice <b>₹1,285.88</b>"],hint:"You paid VAT <b>on the excise duty</b>. That is cascading — tax on tax."},
+ {t:"5 problems",q:"Name the five defects of the pre-GST regime.",a:["<b>1.</b> Double taxation — goods vs services was blurry (software paid both)","<b>2.</b> Cascading — VAT charged on a value including excise","<b>3.</b> No cross set-off — CENVAT Central, VAT State","<b>4.</b> VAT and service tax never integrated — States couldn't tax services","<b>5.</b> CST was non-VATable AND origin-based"]},
+ {t:"CST",q:"Why was CST broken in two separate ways?",a:["It was <b>non-VATable</b> — no credit, so it stuck as a cost.","It was <b>origin-based</b> — revenue went to the State the goods came <b>from</b>, not where consumed."],hint:"That breaks the basic principle that a consumption tax should accrue where consumption happens."},
+ {t:"Destination",q:"What does 'destination-based' actually mean? Give the illustration.",a:["Tax accrues where the goods are <b>consumed</b>, not produced.","A produces in Delhi and sells to B in Haryana → the tax goes to <b>Haryana</b>, not Delhi."],hint:"In the textbook's Illustration 2, the exporting State ends with <b>NIL</b> revenue. That's destination-based taxation in numbers."},
+ {t:"Value addition",q:"How does GST ensure only value addition is taxed?",a:["Tax is collected at every stage, and <b>credit of tax paid at the previous stage</b> is available as set-off.","So each person pays tax only on the value <b>he</b> added, and the consumer bears the total."]},
+ {t:"Taxable event",q:"What is the taxable event under GST, and what did it replace?",a:["<b>Supply</b>.","It replaced the old concepts of <b>manufacture</b>, <b>sale of goods</b>, and <b>rendering of services</b>."]},
+ {t:"Dual GST",q:"Why did India adopt a dual GST model?",a:["Because of India's <b>federal structure</b> — both Centre and States have constitutional taxing powers and both need revenue.","Dual GST keeps faith with the constitutional requirement of <b>fiscal federalism</b>."],hint:"Centre and States levy <b>simultaneously</b> on the same supply chain, production to distribution."},
+]},
+
+{u:"Unit 1",un:"Fundamentals of GST",n:"Constitutional articles",cards:[
+ {t:"Art. 265",q:"Article 265",a:["<b>No tax shall be levied or collected except by authority of law.</b>"],hint:"Stops arbitrary taxation. The taxing body must have legislative competence."},
+ {t:"Art. 245",q:"Article 245",a:["Parliament makes laws for <b>India</b>; a State legislature for <b>its State</b>.","A Parliamentary law is <b>not invalid</b> merely because it has extra-territorial operation."]},
+ {t:"Art. 246",q:"Article 246 and the Seventh Schedule",a:["Article 246 gives Union and States their taxing authority.","The <b>Seventh Schedule</b> has three lists: <b>List I Union</b> (tax entries <b>82–91</b>), <b>List II State</b> (tax entries <b>45–63</b>), <b>List III Concurrent</b>."],hint:"Income tax = <b>Entry 82</b>. Customs duty = <b>Entry 83</b>."},
+ {t:"Art. 246A ★",q:"Article 246A — the most important one",a:["<b>NEW.</b> Both <b>Parliament and every State</b> can make GST laws.","<b>Parliament has exclusive power</b> for inter-State supply.","For the 5 petroleum products it applies only from a date the <b>GST Council</b> recommends."],hint:"This is the article that <b>made GST possible</b>. Before it, Centre and States could never tax the same transaction. It overrides Articles 246 and 254."},
+ {t:"Art. 248",q:"Article 248 — what changed?",a:["Residuary power of Parliament is now made <b>subject to Article 246A</b>."]},
+ {t:"Arts. 249 & 250",q:"Articles 249 and 250 — what changed?",a:["Parliament's power to legislate on <b>State List</b> matters — in the <b>national interest</b> (249) or during an <b>Emergency</b> (250) — was <b>extended to GST</b>."]},
+ {t:"Art. 268",q:"Article 268 — what changed?",a:["The words <b>'and such duties of excise on medicinal and toilet preparations'</b> were <b>omitted</b> — those duties went into GST.","Stamp duties remain."]},
+ {t:"Art. 268A",q:"What happened to Article 268A?",a:["It was <b>DELETED entirely</b>."],hint:"It was the service tax article, inserted by the <b>88th Amendment, 2003</b> — and it was <b>never even notified</b>. GST made it pointless."},
+ {t:"Art. 269A ★",q:"Article 269A",a:["<b>NEW.</b> IGST on inter-State supply is <b>levied and collected by the Centre</b>, then apportioned between Union and States on the Council's recommendation.","<b>Imports are deemed to be inter-State supply.</b>","Where IGST is used to pay SGST (or vice versa), that amount <b>does not form part of the Consolidated Fund</b>.","<b>Parliament</b> formulates place-of-supply principles."],hint:"The Consolidated Fund carve-out is the plumbing that lets money move between Centre and States."},
+ {t:"Art. 270",q:"Article 270 — what changed?",a:["Provides for <b>distribution of GST</b> between Centre and States, by <b>order of the President</b> after considering the <b>Finance Commission's</b> recommendations."]},
+ {t:"Art. 271",q:"Article 271 — what changed?",a:["Parliament can add a surcharge on taxes and keep it entirely — <b>but GST is now excluded</b> from that power."],hint:"Protects the States' share."},
+ {t:"Art. 366(12A)",q:"Article 366(12A) — define GST",a:["Any tax on <b>supply of goods, or services, or both</b>, <b>except taxes on the supply of alcoholic liquor for human consumption</b>."],hint:"This is <b>why alcohol is permanently out</b> — it's excluded by the constitutional definition itself. Bringing it in would need a constitutional amendment."},
+ {t:"Art. 366 others",q:"What else did Article 366 define or amend?",a:["<b>366(26A) Services</b> = <b>anything other than goods</b>.","<b>366(12) Goods</b> = includes all materials, commodities and articles <em>(already existed)</em>.","<b>'State'</b> — for Articles <b>246A, 268, 269, 269A and 279A</b> — <b>includes a UT with Legislature</b>."],hint:"That last one is why <b>Delhi, Puducherry and J&K</b> charge SGST rather than UTGST."},
+ {t:"Art. 286",q:"Article 286 — what changed?",a:["<b>'Sale or purchase'</b> became <b>'supply'</b>. <b>'Goods'</b> became <b>'goods or services or both'</b>.","So States <b>cannot tax inter-State supply</b> — only the Centre can, under 269A.","The concept of <b>'declared goods of special importance'</b> was <b>omitted</b>."]},
+ {t:"Art. 368",q:"Article 368 — what changed and why does it matter?",a:["<b>Article 279A was brought within its purview.</b>","So amending the GST Council now needs <b>two-thirds of each House of Parliament</b> PLUS <b>ratification by at least half the States</b>."],hint:"The Council is deliberately locked. Contrast: changing a <b>rate</b> takes only a Council recommendation and a notification."},
+]},
+
+{u:"Unit 1",un:"Fundamentals of GST",n:"GST Council (Art. 279A)",cards:[
+ {t:"Who chairs",q:"Who is the Chairperson of the GST Council, and who are the members?",a:["<b>Chairperson: the Union Finance Minister.</b>","Member: the Union Minister of State for Revenue or Finance.","Members: the Minister for Finance/Taxation (or any other nominated Minister) of <b>each State</b>."]},
+ {t:"Vice-Chair",q:"How is the Vice-Chairperson chosen?",a:["The <b>State members choose one from amongst themselves</b>, for such period as they decide."]},
+ {t:"The numbers ★",q:"Quorum, majority, and vote weightage?",a:["<b>Quorum:</b> one-half of total members","<b>Decision:</b> not less than <b>three-fourths</b> of weighted votes of members present and voting","<b>Centre:</b> one-third of total votes cast","<b>All States together:</b> two-thirds"],hint:"Do the maths: the Centre alone can't pass anything, and the States can't steamroll the Centre. Deliberate — nobody acts alone."},
+ {t:"Functions",q:"List what the GST Council recommends on.",a:["Taxes/cesses to be <b>subsumed</b>","Goods and services to be <b>taxed or exempted</b>","<b>Model GST laws</b>, principles of levy, IGST apportionment, <b>place of supply</b> principles","<b>Threshold limit</b> of turnover","<b>Rates, including floor rates with bands</b>","Special rates during a <b>natural calamity or disaster</b>","Special provisions for the <b>11 Special Category States</b>","Any other GST matter"]},
+ {t:"Petroleum",q:"What special power does the Council have over petroleum?",a:["It <b>recommends the date</b> on which GST will be levied on petroleum crude, high speed diesel, motor spirit (petrol), natural gas and ATF."],hint:"Nine years on, it has never notified one."},
+ {t:"11 States",q:"Name the 11 Special Category States.",a:["Arunachal Pradesh, Assam, Jammu & Kashmir, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, <b>Himachal Pradesh, Uttarakhand</b>."],hint:"People forget the last two."},
+ {t:"Not invalid",q:"When are the Council's proceedings NOT invalid?",a:["Merely because of: any <b>vacancy</b> · any <b>defect in its constitution</b> · any <b>defect in a member's appointment</b> · any <b>procedural irregularity not affecting the merits</b>."]},
+ {t:"Disputes",q:"What disputes must the Council set up a mechanism to resolve?",a:["(a) <b>Centre v. one or more States</b>","(b) <b>Centre + State(s) v. other State(s)</b>","(c) <b>Between two or more States</b>","— arising out of its recommendations or their implementation."],hint:"Also: it must be guided by the need for a <b>harmonised structure</b> and a <b>harmonised national market</b>."},
+]},
+
+{u:"Unit 1",un:"Fundamentals of GST",n:"In / out / subsumed",cards:[
+ {t:"NOT subsumed ★",q:"Which taxes were NOT subsumed into GST?",a:["<b>Basic Customs Duty</b>","<b>Entertainment tax levied by LOCAL bodies</b> (only the State-level one went)","State excise on <b>alcohol</b>","Stamp duty, property tax, electricity duty, toll"],hint:"This is the #1 MCQ in the unit. <b>Customs duty</b> is the most common wrong answer — only CVD and Special CVD went in."},
+ {t:"Central subsumed",q:"Which Central taxes were subsumed?",a:["Central Excise Duty + Additional Excise Duties","Service Tax","Excise under the <b>Medicinal & Toilet Preparations Act, 1955</b>","<b>CVD & Special CVD</b>","<b>Central Sales Tax</b>","Central surcharges & cesses relating to supply"]},
+ {t:"State subsumed",q:"Which State taxes were subsumed?",a:["VAT / Sales Tax","Entry Tax (all forms) & Purchase Tax","Luxury Tax","Entertainment Tax — <b>except local bodies</b>","Tax on lottery, betting and gambling","Taxes on advertisements","State surcharges & cesses"]},
+ {t:"4 principles",q:"What four principles decided what got subsumed?",a:["<b>1.</b> Must be an <b>indirect tax</b> on supply of goods or services","<b>2.</b> Must be part of the <b>transaction chain</b> (import/manufacture → consumption)","<b>3.</b> Must allow <b>free flow of credit</b> intra- and inter-State","<b>4.</b> <b>Revenue fairness</b> for both Union and States"]},
+ {t:"Alcohol",q:"What is the position of alcoholic liquor for human consumption?",a:["<b>Permanently outside GST</b> — excluded by the definition in <b>Article 366(12A)</b>.","Manufacture still bears <b>State excise duty</b>; sale bears <b>CST/VAT</b>."]},
+ {t:"Petroleum",q:"What is the position of the 5 petroleum products?",a:["<b>Temporarily</b> outside GST — <b>the GST Council decides the date</b> they come in.","Until then: <b>central excise</b> on manufacture, <b>CST/VAT</b> on sale."],hint:"The five: petroleum <b>crude</b>, <b>high speed diesel</b>, <b>motor spirit (petrol)</b>, <b>natural gas</b>, <b>ATF</b>."},
+ {t:"Alcohol vs petrol ★",q:"State the difference between why alcohol is out and why petrol is out.",a:["<b>Alcohol is out by DEFINITION</b> — Art. 366(12A). Permanent. Only a constitutional amendment can change it.","<b>Petrol is out by DATE</b> — Art. 246A. Temporary. The GST Council just picks a day."],hint:"This exact distinction is a standard 5-marker. Don't mix them up."},
+ {t:"Tobacco",q:"How is tobacco taxed?",a:["<b>GST is leviable</b> on tobacco — it's inside GST.","<b>BUT</b> the Union Government retained the power to levy <b>central excise duty</b> on it too.","So tobacco bears <b>GST + central excise</b>."]},
+ {t:"Narcotics",q:"How are opium, Indian hemp and other narcotics taxed?",a:["<b>GST is leviable</b> on them.","<b>BUT</b> State Governments retained the power to levy <b>State excise duty</b>.","So they bear <b>GST + State excise</b>."],hint:"Tobacco = <b>Central</b> excise. Narcotics = <b>State</b> excise. Don't swap them."},
+ {t:"Real estate",q:"What is the position of real estate?",a:["<b>Kept outside GST</b> — no GST on sale or purchase of <b>immovable property</b>."]},
+]},
+
+{u:"Unit 1",un:"Fundamentals of GST",n:"Framework & portals",cards:[
+ {t:"Which tax",q:"Intra-State vs inter-State — which tax, levied by whom?",a:["<b>INTRA-STATE</b> (supplier and place of supply in the same State/UT) → <b>CGST + SGST</b>, or CGST + UTGST. Levied by Centre + that State/UT.","<b>INTER-STATE</b> (two States, two UTs, or a State and a UT) → <b>IGST</b>. Levied by the Centre only."],hint:"<b>IGST = CGST + SGST added together.</b> One tax instead of two."},
+ {t:"Legislation",q:"How many GST laws does India have?",a:["<b>ONE CGST Act</b> — the Centre's, same everywhere.","<b>ONE UTGST Act</b> — for UTs with <b>no legislature</b>.","<b>MANY SGST Acts</b> — every State, plus the 3 UTs that <b>do</b> have a legislature."],hint:"<b>The rule:</b> got your own assembly? Write your own law. No assembly? Use the UTGST Act."},
+ {t:"Which UTs",q:"Which UTs use the UTGST Act, and which have their own SGST Act?",a:["<b>UTGST Act</b> (no legislature): A&N Islands, Lakshadweep, <b>Ladakh</b>, Dadra & Nagar Haveli and Daman & Diu, Chandigarh.","<b>Own SGST Act</b> (has legislature): <b>Delhi, Puducherry, Jammu & Kashmir</b>."],hint:"The book's two examples: <b>Ladakh = CGST + UTGST. Delhi = CGST + SGST.</b>"},
+ {t:"Uniformity",q:"Why are all the SGST Acts near-identical, and why does it matter?",a:["They follow the <b>uniform model law</b> from the GST Council.","Same taxable event, taxable person, classification, valuation, and procedure for levy and collection.","This is what <b>preserves the essence of dual GST</b>."]},
+ {t:"HSN / SAC",q:"How are goods and services classified?",a:["<b>HSN</b> (Harmonised System of Nomenclature) for <b>goods</b> — chapters follow the First Schedule to the <b>Customs Tariff Act, 1975</b>.","<b>SAC</b> (Services Accounting Code) for <b>services</b>."],hint:"Classification determines the rate."},
+ {t:"Thresholds",q:"State the three registration threshold tiers.",a:["<b>₹10 lakh</b> — Manipur, Mizoram, Nagaland, Tripura","<b>₹20 lakh</b> — Arunachal Pradesh, Meghalaya, Sikkim, Uttarakhand, Puducherry, Telangana","<b>₹20 lakh</b> services / <b>₹40 lakh</b> goods only — <b>all other States</b> (including Karnataka)"],hint:"Some categories must register <b>regardless of turnover</b>."},
+ {t:"Credit order",q:"State the order of utilising input tax credit.",a:["<b>IGST credit first</b> — against IGST, then CGST and SGST in <b>any order, any proportion</b>.","<b>Only after IGST is fully used</b> → CGST credit → pay CGST, then IGST.","Then SGST/UTGST credit → pay SGST/UTGST, then IGST."],hint:"<b>Hard rule: CGST credit can NEVER pay SGST, and vice versa.</b> That protects the Centre–State revenue split."},
+ {t:"Portals",q:"Name the three portals and who runs each.",a:["<b>www.gst.gov.in</b> — run by <b>GSTN</b>","<b>www.ewaybillgst.gov.in</b> — run by <b>NIC</b>","<b>Invoice Registration Portal (IRP)</b> — run by <b>NIC</b>"],hint:"<b>GSTN runs the main portal. NIC runs the other two.</b> E-invoicing applies above <b>₹5 crore</b> turnover."},
+ {t:"Comp cess",q:"What is the Compensation Cess?",a:["Levied under the <b>GST (Compensation to States) Cess Act, 2017</b> on luxury/demerit goods — <b>pan masala, tobacco, aerated waters, motor cars</b>.","On <b>both</b> intra-State and inter-State supplies.","Originally 5 years to 30 June 2022, <b>extended to 31 March 2026</b>."],hint:"Each State gets compensation for <b>5 years</b> from when it brought its SGST Act into force."},
+]},
+
+{u:"Unit 2",un:"GST Acts & Definitions",n:"The three Acts",cards:[
+ {t:"Comparison ★",q:"Compare CGST, SGST and IGST across the five rows.",a:["<b>Levied by:</b> Centre · State · Centre","<b>Applies to:</b> intra-State · intra-State · inter-State + imports","<b>Revenue to:</b> Centre · State · Centre, then the <b>destination State</b>","<b>Act:</b> CGST Act 2017 · Karnataka GST Act 2017 · IGST Act 2017","<b>ITC use:</b> CGST→IGST · SGST→IGST · IGST→CGST→SGST"],hint:"Almost certainly a question. It's one table — learn it cold."},
+ {t:"CGST",q:"Salient features of the CGST Act.",a:["Levy under <b>s.9</b>; rate <b>capped at 20%</b> in the Act itself","<b>ITC ss.16–21</b>","<b>Composition scheme s.10</b> — lower fixed rate, <b>no ITC</b>","<b>Reverse charge s.9(3)/9(4)</b>","Time, value and place of supply <b>ss.12–15</b>","Penalties and offences <b>ss.122–138</b>"],hint:"It subsumed excise duty, service tax and CVD."},
+ {t:"SGST",q:"Salient features of the SGST / Karnataka GST Act.",a:["<b>Mirror legislation</b> — near-identical to CGST, just 'State tax' for 'central tax'","Revenue accrues <b>entirely to the State</b> = <b>fiscal autonomy</b>","<b>Uniform model law</b> from the Council keeps 'one nation one tax' real","<b>SGST credit can never be used against CGST</b>","Subsumed VAT, entry tax, luxury tax, State entertainment tax, purchase tax"],hint:"Karnataka GST Act, 2017 = <b>Karnataka Act No. 27 of 2017</b>. It also governs State GSTAT benches and the State AAR."},
+ {t:"IGST",q:"Salient features of the IGST Act.",a:["Levy under <b>s.5</b>; imports treated as inter-State under <b>s.7</b>","<b>Destination-based</b> — revenue goes where consumed","<b>Place of supply rules: Chapter V, ss.10–13</b>","<b>Exports zero-rated under s.16</b>","Credit order <b>IGST → CGST → SGST</b>","Special provisions for <b>OIDAR</b>"]},
+ {t:"Zero-rated",q:"What are the two options for an exporter under s.16 IGST?",a:["<b>1.</b> Pay IGST and <b>claim a refund</b>, or","<b>2.</b> Export under a <b>Letter of Undertaking (LUT)</b> <b>without paying tax</b> at all."],hint:"Supplies to <b>SEZ units and developers</b> are also zero-rated."},
+ {t:"Why IGST",q:"Why does IGST exist at all?",a:["It's the <b>bridge mechanism</b> of the dual GST model — one tax instead of two for inter-State trade.","The Centre collects it and apportions it to the <b>consuming</b> State, which is how the destination principle works across borders."],hint:"It also removed the old problem of the credit chain breaking on inter-State sales, because CST was non-VATable."},
+ {t:"Credit rule",q:"State the one hard rule about CGST and SGST credit.",a:["<b>CGST credit can NEVER be used to pay SGST. SGST credit can NEVER be used to pay CGST.</b>"],hint:"Because CGST money belongs to the Centre and SGST money belongs to the State. Letting them cross would mean one government paying the other's bills. <b>IGST is the exception</b> — it can go anywhere, because IGST <em>is</em> CGST + SGST combined."},
+]},
+
+{u:"Unit 2",un:"GST Acts & Definitions",n:"Definitions — Tier 1 (the 14)",cards:[
+ {t:"s.2(6)",q:"Aggregate Turnover",a:["Everything you sold across all of India under <b>one PAN</b>, before tax.","<b>Taxable supplies</b> (excluding inward supplies on reverse charge) <b>+ exempt supplies + exports + inter-State supplies</b>","Computed on an <b>all-India basis</b>, <b>excluding</b> CGST, SGST, UTGST, IGST and cess"],hint:"Why it matters: decides (i) whether you must <b>register</b> and (ii) whether you can use the <b>composition scheme</b>."},
+ {t:"s.2(17)",q:"Business",a:["Almost <b>any</b> activity. Even if you made <b>no profit</b>. Even if you did it <b>once</b>.","Trade, commerce, manufacture, profession, vocation, adventure, wager or similar activity","Also: clubs charging members for a <b>subscription</b> · <b>admission to premises for consideration</b> · commencement or closure of business · holder of an office · race club · Government as public authority"],hint:"The two phrases that carry the marks: <b>'whether or not for a pecuniary benefit'</b> and <b>'whether or not there is volume, frequency, continuity or regularity'</b>."},
+ {t:"s.2(19)",q:"Capital Goods",a:["Big stuff that goes on the <b>balance sheet</b>, not into expenses.","Value is <b>capitalised in the books of account</b> of the person claiming ITC, <b>and</b> used or intended to be used for business."],hint:"It's an <b>accounting</b> test, not a size or price test. Van you depreciate = yes. Laptop written off in year one = no."},
+ {t:"s.2(30)",q:"Composite Supply",a:["Things that <b>naturally go together</b>, one of which is the main one.","Two or more taxable supplies · <b>naturally bundled</b> · in the <b>ordinary course of business</b> · one is the <b>principal supply</b>."],hint:"<b>Tax = rate of the principal supply</b>, applied to the whole value. Example: charger with a phone."},
+ {t:"s.2(74)",q:"Mixed Supply",a:["Random things bundled together for <b>one price</b>.","Two or more <b>individual</b> supplies, made in conjunction, <b>for a single price</b>, where it is <b>not</b> a composite supply."],hint:"<b>Tax = the highest rate</b> in the bundle. Example: gift hamper of chocolates, sweets, dry fruits."},
+ {t:"s.2(90)",q:"Principal Supply",a:["The <b>predominant element</b> of a composite supply, to which every other supply in the bundle is <b>ancillary</b>."]},
+ {t:"s.2(20)",q:"Casual Taxable Person",a:["Occasional seller with <b>no fixed place of business in THAT State</b>.","Occasionally undertakes supply in the course or furtherance of business — as principal, agent or otherwise."],hint:"A Karnataka jeweller doing a Delhi exhibition. He may well have a shop in Karnataka."},
+ {t:"s.2(77)",q:"Non-resident Taxable Person",a:["Occasional seller with <b>no fixed place of business or residence ANYWHERE IN INDIA</b>."],hint:"A Dubai trader doing that same Delhi exhibition. <b>The difference from casual is 'in that State' vs 'in India'.</b>"},
+ {t:"s.2(98)",q:"Reverse Charge",a:["The <b>buyer pays the tax instead of the seller</b>.","Liability to pay by the <b>recipient</b> instead of the supplier, under <b>s.9(3) or 9(4) CGST</b>, or <b>s.5(3) or 5(4) IGST</b>."],hint:"<b>Don't drop the IGST half</b> — that's the limb covering imported services. It exists because the seller is hard to reach: unregistered, or sitting abroad."},
+ {t:"s.2(62)",q:"Input Tax",a:["The GST charged <b>TO you</b> on things you bought.","CGST/SGST/IGST/UTGST charged on any supply <b>made to</b> a registered person.","<b>Includes</b> IGST on import of goods and reverse-charge tax. <b>Excludes</b> tax paid under the <b>composition levy</b>."]},
+ {t:"s.2(63)",q:"Input Tax Credit",a:["The <b>credit</b> of that input tax — what you set off against what you owe.","You pay GST when you buy; you collect GST when you sell; you subtract the first from the second and pay only the difference."],hint:"Buy for ₹1,000 + ₹180 GST. Sell for ₹1,500 + ₹270 GST. Claim ₹180 credit, <b>pay ₹90</b>. That ₹90 is 18% of the ₹500 you added. This is what kills cascading."},
+ {t:"s.2(52)",q:"Goods",a:["<b>Movable stuff.</b> Not money. Not securities.","Every kind of <b>movable property other than money and securities</b>, <b>but includes</b> actionable claims, growing crops, grass, and things attached to land <b>agreed to be severed before supply</b>."]},
+ {t:"s.2(85)",q:"Place of Business",a:["Anywhere you actually operate — and you can have <b>many</b>. Three limbs joined by <b>OR</b>:","(a) where business is <b>ordinarily carried on</b>, <b>including a warehouse or godown</b>","(b) where you keep your <b>books of account</b>","(c) where you do business <b>through an agent</b>"],hint:"Every place of business must be declared in your registration. An undeclared godown means the goods there can be treated as <b>unaccounted stock</b>."},
+ {t:"s.2(119)",q:"Works Contract",a:["Building or repair work on a <b>building</b>, where <b>goods also change hands</b>.","Contract for building, construction, fabrication, erection, installation, repair, maintenance, renovation etc. of <b>immovable property</b>, involving <b>transfer of property in goods</b>."],hint:"Needs <b>BOTH</b>: immovable property AND transfer of goods. Repairing a car = no. Repairing a building = yes."},
+ {t:"s.2(6) IGST",q:"Export of Services — the five conditions",a:["<b>1.</b> Supplier located <b>in India</b>","<b>2.</b> Recipient located <b>outside India</b>","<b>3.</b> Place of supply <b>outside India</b>","<b>4.</b> Payment in <b>convertible foreign exchange</b> (or INR where RBI permits)","<b>5.</b> Supplier and recipient are <b>not merely establishments of a distinct person</b>"],hint:"All five must be satisfied <b>cumulatively</b>. Condition 5 means a head office can't 'export' to its own branch."},
+]},
+
+{u:"Unit 2",un:"GST Acts & Definitions",n:"Definitions — Tier 2",cards:[
+ {t:"s.2(5)",q:"Agent",a:["Sells or buys <b>on behalf of someone else</b>, as a business.","Includes a <b>factor, broker, commission agent, arhatia, del credere agent, auctioneer</b> or any other mercantile agent, <b>by whatever name called</b>."],hint:"The other person is the <b>Principal</b>, s.2(88). An <b>arhatia</b> is a traditional agricultural-market commission agent. A <b>del credere</b> agent also guarantees the buyer will pay."},
+ {t:"s.2(84)",q:"Person",a:["Individual · HUF · company · firm · LLP · AOP/BOI (in or outside India) · corporation under a Central/State Act or Government company · <b>body corporate incorporated outside India</b> · co-operative society · local authority · Central or State Government · society · trust · every <b>artificial juridical person</b>."]},
+ {t:"s.2(105)",q:"Supplier",a:["The person supplying the goods or services — and <b>includes an agent</b> acting on his behalf."]},
+ {t:"s.2(61)",q:"Input Service Distributor (ISD)",a:["A head office that receives bills for <b>input services</b> and passes the credit to branches with the <b>same PAN</b>.","An <b>office of the supplier</b> receiving tax invoices under s.31 for input services, issuing a prescribed document to distribute CGST/SGST/IGST/UTGST credit."]},
+ {t:"s.2(13) IGST",q:"Intermediary",a:["A middleman who <b>arranges or facilitates</b> a supply between <b>two or more persons</b> — but <b>does NOT supply on his own account</b>."],hint:"<b>Two-part test:</b> at least <b>three parties</b>, and he must not be supplying on his own account. That's what separates an intermediary from a principal-to-principal supply."},
+ {t:"s.2(83)",q:"Outward Supply",a:["Anything you supply out — by <b>sale, transfer, barter, exchange, licence, rental, lease or disposal</b>, or any other mode — made or agreed to be made in the course or furtherance of business."]},
+ {t:"s.2(47)",q:"Exempt Supply",a:["Supply attracting a <b>nil rate</b> of tax, or <b>wholly exempt</b> under <b>s.11 CGST</b> or <b>s.6 IGST</b> — <b>and includes non-taxable supply</b>."],hint:"That last clause matters: exempt supply <b>includes</b> non-taxable supply."},
+ {t:"s.2(68)",q:"Job Work",a:["Any treatment or process undertaken <b>on goods belonging to another registered person</b>."],hint:"If the goods are yours, it's manufacture, not job work."},
+ {t:"s.2(72)",q:"Manufacture",a:["Processing of raw material or inputs resulting in a <b>new product having a distinct name, character and use</b>."]},
+ {t:"s.2(94)",q:"Registered Person",a:["A person registered under <b>section 25</b> — <b>but does NOT include a person holding a Unique Identity Number (UIN)</b>."],hint:"UIN holders are UN bodies, embassies and consulates. They're in the system to <b>claim refunds</b>, not to pay tax — so the Act deliberately keeps them out."},
+ {t:"s.2(4)",q:"Adjudicating Authority",a:["Any authority authorised to pass an order or decision under the Act.","<b>Excludes</b> the CBIC, the Revisional Authority, the AAR, the AAAR, the Appellate Authority, the Appellate Tribunal, and the authority under s.171(2)."],hint:"It's the <b>first-stage</b> decider, not an appeal body."},
+ {t:"s.2(102)",q:"Services",a:["<b>Anything other than goods</b>, money and securities.","<b>BUT includes</b> activities relating to the <b>use or conversion of money</b>, from one form/currency/denomination to another, <b>for which a separate consideration is charged</b>."],hint:"Forex at an airport counter: the currency isn't taxed, but the <b>commission is a service</b>. 'Goods' and 'services' are drafted as a pair so that together they cover everything."},
+ {t:"s.2(11) IGST",q:"Import of Services",a:["Supplier located <b>outside India</b> + recipient located <b>in India</b> + place of supply <b>in India</b>."],hint:"Compare <b>Import of goods s.2(10)</b> = simply <b>bringing goods into India</b> from outside."},
+]},
+
+{u:"Unit 2",un:"GST Acts & Definitions",n:"The 4 distinctions",cards:[
+ {t:"Distinguish ★",q:"Composite vs Mixed supply — give at least four points of difference.",a:["<b>Naturally bundled?</b> Composite yes · Mixed no","<b>Single price?</b> Composite — not essential · Mixed — <b>yes, that's the defining feature</b>","<b>Principal supply?</b> Composite yes · Mixed no","<b>Rate charged:</b> Composite = <b>rate of the principal supply</b> · Mixed = <b>highest rate</b> in the bundle","<b>Example:</b> charger with a phone · gift hamper for one price"],hint:"<b>The order to apply:</b> ask 'is it composite?' FIRST. Only if no, check mixed. A supply can be mixed only if it is not composite."},
+ {t:"Distinguish",q:"Casual vs Non-resident taxable person",a:["<b>Casual</b> — no fixed place of business <b>in that State</b>. He may have one elsewhere in India.","<b>Non-resident</b> — no fixed place of business or residence <b>anywhere in India</b>."],hint:"Karnataka jeweller at a Delhi exhibition = casual. Dubai trader doing the same = non-resident."},
+ {t:"Distinguish",q:"Place of business vs Principal place of business",a:["<b>Place of business s.2(85)</b> = <b>every</b> location you operate from. Factual, plural.","<b>Principal place of business s.2(89)</b> = the <b>one</b> specified in your <b>certificate of registration</b>. Documentary, singular."],hint:"It's not 'the biggest office'. It's whatever you wrote on the form. Notices get served there and it fixes jurisdiction."},
+ {t:"Distinguish",q:"Taxable vs Exempt vs Non-taxable supply",a:["<b>Taxable s.2(108)</b> — <b>leviable to tax</b> under the Act","<b>Exempt s.2(47)</b> — nil rate or wholly exempt under s.11 CGST / s.6 IGST, <b>and includes non-taxable supply</b>","<b>Non-taxable s.2(78)</b> — not leviable to tax at all, e.g. <b>alcoholic liquor</b>"],hint:"Why it matters: <b>aggregate turnover counts taxable AND exempt supplies together</b>."},
+ {t:"Naturally bundled",q:"How do you tell if supplies are 'naturally bundled'? Give the indicators.",a:["<b>1.</b> The <b>recipient expects</b> them as a package (mobile phone always sold with a battery)","<b>2.</b> <b>Most suppliers</b> in that line of business offer the same bundle (catering on board with air transport)","<b>3.</b> One is the <b>main service</b> and the others are <b>ancillary</b> to enjoying it (hotel stay with free breakfast)","<b>4.</b> <b>Single price</b>, paid regardless of how much you use","<b>5.</b> Advertised as a package · not available separately · <b>integral</b> — remove one and the nature changes"],hint:"There's <b>no straitjacket formula</b>. Each case is examined on its own facts."},
+ {t:"Trap",q:"'Composite supply is treated as the supply attracting the highest rate of tax.' Examine the validity.",a:["<b>FALSE.</b>","That is the rule for <b>MIXED</b> supply, under <b>s.8(b)</b>.","A <b>composite</b> supply is treated as a supply of the <b>principal supply</b>, under <b>s.8(a)</b>, and taxed at the principal supply's rate."],hint:"This exact question is in your study material. They've deliberately swapped the two rules."},
+]},
+
+{u:"Unit 2",un:"GST Acts & Definitions",n:"Composite vs mixed — applied",cards:[
+ {t:"3 outcomes ★",q:"A case study gives you bundled items. What are the THREE possible answers?",a:["<b>1. COMPOSITE</b> — naturally bundled, one main item → rate of the <b>main item</b>","<b>2. MIXED</b> — not bundled, but <b>one single price</b> → <b>highest rate</b>","<b>3. NEITHER</b> — not bundled, and <b>priced separately</b> → <b>each at its own rate</b>"],hint:"<b>Most students only know two.</b> If a case study has three parts, one is very likely testing the third."},
+ {t:"Worked",q:"Rati Computers supplies a laptop (₹52,000) with a bag (₹3,000) for ₹55,000. Laptop 18%, bag 28%. Nature and tax?",a:["Naturally bundled → <b>COMPOSITE supply</b>, principal supply = the <b>laptop</b>.","Under <b>s.8(a)</b>, taxed as a supply of the principal supply.","<b>Whole ₹55,000 taxed at 18% = ₹9,900.</b>"],hint:"The bag's 28% is irrelevant — it gets pulled down to 18%."},
+ {t:"Worked",q:"Sringaar Enterprises supplies 10,000 kits at ₹50 each (₹5,00,000). Each kit: shampoo 18%, face wash 28%, kajal 12%. Nature and tax?",a:["Not naturally bundled, but a <b>single price</b> → <b>MIXED supply</b>.","Under <b>s.8(b)</b>, taxed at the <b>highest rate</b> — the face wash at 28%.","<b>Whole ₹5,00,000 taxed at 28% = ₹1,40,000.</b>"]},
+ {t:"Worked",q:"Car servicing involving spare parts and labour, where the value of goods and services is shown SEPARATELY. Nature and tax?",a:["Not naturally bundled, and <b>no single price</b> → <b>NEITHER composite nor mixed</b>.","Each is taxed at <b>its own applicable rate</b> — goods at the goods rate, services at the services rate."],hint:"This is the third outcome. A single price is <b>essential</b> to a mixed supply."},
+ {t:"How to write",q:"What's the three-move structure for answering a composite/mixed case study?",a:["<b>1. State the rule</b> with the section — s.2(30)/s.2(74) and s.8.","<b>2. Apply it to the facts</b> — say <em>why</em> it is or isn't naturally bundled, and name the principal supply.","<b>3. Conclude with the rate</b> and the number."],hint:"<b>The marks are in the reasoning, not the label.</b> Writing 'composite supply, ₹9,900' gets about 1 mark. Explaining why gets full marks even if the arithmetic slips."},
+]},
+
+{u:"Unit 5",un:"GST and Technology",n:"GSTN",cards:[
+ {t:"Why",q:"Why was a common portal (GSTN) needed at all? Two reasons.",a:["<b>1. Integration problem</b> — Centre and States ran <b>separate IT systems</b> on different laws, formats and levels of maturity. <b>36 tax administrations</b> had to come onto one platform.","<b>2. Settlement problem</b> — GST is <b>destination-based</b>, so IGST money constantly moves between Centre and States. Something had to act as a <b>clearing house</b>."]},
+ {t:"Structure ★",q:"GSTN — what kind of company, incorporated when, with what capital?",a:["A <b>Section 8 company</b> — meaning <b>not-for-profit</b> — under the Companies Act.","Incorporated <b>28 March 2013</b>.","Authorised capital <b>₹10 crore</b>."]},
+ {t:"Ownership ★",q:"GSTN ownership — then and now.",a:["<b>Originally:</b> Centre 24.5% · States + Empowered Committee 24.5% · <b>private financial institutions 51%</b>.","<b>Now: 100% Government-owned</b> — Centre 50%, States and UTs 50%."],hint:"Say <b>both</b>, plus the reason for the change: <b>strategic Government control over sensitive taxpayer data</b>. That reason is usually the extra mark."},
+ {t:"Vision",q:"State GSTN's vision.",a:["To become a trusted <b>National Information Utility (NIU)</b> providing a <b>reliable, efficient and robust IT backbone</b> for the smooth functioning of GST, enabling economic agents to leverage the <b>entire nation as One Market</b> with <b>minimum indirect tax compliance cost</b>."]},
+ {t:"Mission",q:"State GSTN's mission — any five.",a:["Common and shared <b>IT infrastructure</b> to Centre, States and taxpayers","Common <b>registration, return and payment</b> services","<b>Partner with other agencies</b> for a user-friendly eco-system","<b>Encourage and collaborate with GSPs</b>","<b>Research and best practices</b>; training and consultancy","<b>Back-end services</b> to tax departments","Develop a <b>Taxpayer Profiling Utility (TPU)</b>","Improve <b>compliance and transparency</b>"]},
+ {t:"Functions ★",q:"List GSTN's six functions.",a:["<b>1.</b> Facilitating <b>registration</b> — issues the 15-digit PAN-based <b>GSTIN</b>","<b>2.</b> <b>Forwarding returns</b> to Central and State authorities","<b>3.</b> <b>Computation and settlement of IGST</b>","<b>4.</b> <b>Matching tax payments</b> with the banking network","<b>5.</b> <b>MIS reports</b> to Centre and States","<b>6.</b> <b>Analysis of taxpayers' profiles</b>"],hint:"Memory hook: <b>Register · Return · Settle · Match · Report · Profile</b>"},
+ {t:"Features",q:"Salient features of GSTN.",a:["Trusted <b>National Information Utility</b>","<b>Handles complex transactions</b> — huge volume plus IGST settlement across Centre and 36 States/UTs","<b>Strategic Government control</b> — the data is sensitive","<b>Expenses shared</b> between Centre and States","<b>One single portal</b>, over <b>internet</b> (taxpayers, CAs) and <b>intranet</b> (tax officials)"]},
+ {t:"Eco-system",q:"Describe the GST eco-system.",a:["Everyone links to one portal: <b>taxpayer → tax professional → GST portal (GSTN) → Central tax authorities → State/UT Commercial Tax Departments → banks → accounting authorities</b>."]},
+ {t:"GSTIN",q:"What is a GSTIN?",a:["The GST identification number — a <b>15-digit</b>, <b>PAN-based</b>, <b>State-specific</b> number.","One registration per State/UT. Registration is <b>not tax-specific</b> — a single registration covers CGST, SGST/UTGST, IGST and cess."]},
+ {t:"Current",q:"Give one current development involving GSTN.",a:["GSTN launched the <b>Invoice Management System (IMS)</b> in <b>October 2024</b>.","It lets the recipient <b>Accept, Reject or keep Pending</b> each invoice <em>before</em> GSTR-2B is generated — so the taxpayer now controls what enters his credit statement."],hint:"Also: NIC launched the <b>E-Way Bill 2.0 portal</b> on <b>1 July 2025</b>, running alongside the original with automatic syncing so work continues if one goes down."},
+]},
+
+{u:"Unit 5",un:"GST and Technology",n:"GSP & ASP",cards:[
+ {t:"Concept ★",q:"What is a GST Suvidha Provider, and what's the underlying idea?",a:["GSTN follows a <b>platform approach</b> — every function (registration, uploading invoices, filing returns, payments) is available through <b>APIs</b>.","GSTN selected certain <b>IT / ITeS / financial technology</b> companies, called <b>GSPs</b>, and gave them access to build apps for taxpayers."],hint:"<b>Say this line — it's worth a mark:</b> a GSP is an <b>additional channel</b> and using it is <b>completely optional</b>. Any taxpayer can go straight to gst.gov.in."},
+ {t:"What they build",q:"What do GSPs actually develop?",a:["<b>Return filing</b> applications","<b>Reconciliation</b> of the purchase register against auto-populated data — <b>accept / reject / modify</b>","Compliance <b>dashboards</b>","<b>Role-based access</b> so a large company can split invoice uploading and return filing between staff","Apps for <b>tax professionals</b> managing many clients","<b>ERP / accounting package integration</b>"]},
+ {t:"Who qualifies",q:"Who can become a GSP? State the pre-qualification criteria.",a:["A company <b>registered in India</b> in the <b>IT / ITeS / BFSI</b> domain.","Must meet GSTN's <b>pre-qualification criteria</b>: minimum <b>paid-up capital</b> · minimum <b>average turnover</b> over the last 3 years · <b>back-end infrastructure located in India</b> · a live demonstration through the <b>GST System sandbox</b>."]},
+ {t:"The contract",q:"What happens after a GSP qualifies?",a:["It <b>signs a contract with GSTN</b> covering: definitions, responsibilities and <b>legal liabilities</b> · the <b>technical architectural framework</b> for integration · <b>commercial terms with SLAs</b>.","On signing it receives a <b>unique licence key (Client ID + Client Secret)</b> to authenticate every API call.","It can generate <b>multiple licence keys</b>."],hint:"This is how GSTN keeps API access <b>controlled and traceable</b>."},
+ {t:"Architecture ★",q:"Describe the architecture for a GSP to integrate with the GST system.",a:["<b>TAXPAYER</b> (own ERP / accounting software)","↓","<b>ASP</b> — builds the app the taxpayer sees; converts raw sales/purchase data into GST format","↓","<b>GSP</b> — licensed API gateway; authenticates with its licence key over a secure channel","↓","<b>GSTN / GST SYSTEM</b> → www.gst.gov.in"],hint:"This is the literal answer to the syllabus phrase 'architecture to integrate with GST system'. Draw the box."},
+ {t:"Two interactions",q:"When a taxpayer onboards a GSP, how many sets of interactions are there?",a:["<b>Two.</b>","<b>1.</b> Between the <b>taxpayer and the GSP</b>","<b>2.</b> Between the <b>GSP and the GST System</b>"]},
+ {t:"ASP vs GSP ★",q:"Distinguish between an ASP and a GSP.",a:["The <b>ASP handles the DATA</b>. The <b>GSP handles the CONNECTION</b>.","ASPs face the taxpayer — they take raw purchase and sales data, turn it into returns, and pass it to the GST System <b>through a GSP</b>.","Many companies are <b>both</b>."]},
+ {t:"Eco-system",q:"Describe the GSP eco-system, layer by layer.",a:["<b>Data source</b> — taxpayer's ERP: generates invoices and transaction data","<b>Application layer</b> — <b>ASP</b>: converts data into GST format, provides the interface","<b>Gateway layer</b> — <b>GSP</b>: licensed, secure API access into GSTN","<b>Core layer</b> — <b>GSTN</b>: registration, returns, payments, ledgers, IGST settlement","<b>Adjacent</b> — <b>NIC</b>: e-way bill portal and the IRP"]},
+ {t:"Current",q:"Give one current development showing GSPs and ASPs at work.",a:["<b>GSTN Advisory No. 661 (21 May 2026)</b> made <b>'Ship-To GSTIN'</b> mandatory in Bill-To/Ship-To e-way bill transactions, and added a voluntary <b>EWB closure</b> facility.","NIC released the API changes in the <b>sandbox</b> first, and <b>ERP vendors, GSPs and ASPs</b> had to test and deploy them before go-live on <b>1 August 2026</b>."],hint:"This is the only recent development that shows the GSP layer doing its architectural job. Perfect closing line for a GSP question."},
+]},
+
+{u:"Unit 5",un:"GST and Technology",n:"The three portals",cards:[
+ {t:"The three ★",q:"Name the three portals and who runs each.",a:["<b>www.gst.gov.in</b> — run by <b>GSTN</b> — registration, returns, payments, refunds","<b>www.ewaybillgst.gov.in</b> — run by <b>NIC</b> — e-way bill","<b>Invoice Registration Portal (IRP)</b> — run by <b>NIC</b> — e-invoices"],hint:"<b>Only one thing to remember: GSTN runs the main portal, NIC runs the other two.</b> NIC = National Informatics Centre, Ministry of Electronics & IT."},
+ {t:"E-way bill",q:"What is an e-way bill?",a:["An <b>electronic document generated on the portal evidencing the MOVEMENT OF GOODS</b>.","Generated at <b>www.ewaybillgst.gov.in</b>, managed by <b>NIC</b>."]},
+ {t:"E-invoice",q:"Who has to issue e-invoices, and where?",a:["All registered businesses with <b>PAN-based aggregate turnover above ₹5 crore</b> in any preceding financial year from 2017-18 onwards.","Uploaded to the <b>Invoice Registration Portal (IRP)</b>, managed by <b>NIC</b>."]},
+ {t:"Access",q:"Who can access the GST common portal, and how?",a:["Over the <b>internet</b> — by <b>taxpayers and their CAs / tax advocates</b>.","Over the <b>intranet</b> — by <b>tax officials</b>.","It is <b>one single common portal</b> for all GST-related services."]},
+]},
+];
+
+/* ---------- state ---------- */
+const $ = id => document.getElementById(id);
+let queue=[], again=[], got=0, total=0, cur=null, flipped=false, deckName="";
+
+function buildHome(){
+  const host=$('decklist'); host.innerHTML='';
+  let grand=0;
+  [...new Set(DECKS.map(d=>d.u))].forEach(u=>{
+    const ds=DECKS.filter(d=>d.u===u);
+    const count=ds.reduce((n,d)=>n+d.cards.length,0);
+    grand+=count;
+    const h=document.createElement('div');
+    h.className='unit';
+    h.innerHTML=`<span>${u} — ${ds[0].un}</span><small>${count} cards</small>`;
+    host.appendChild(h);
+    const list=document.createElement('div');
+    list.className='decklist';
+    ds.forEach(d=>{
+      const b=document.createElement('button');
+      b.className='deck';
+      b.innerHTML=`<span class="deck-name">${d.n}</span><span class="deck-n">${d.cards.length}</span>`;
+      b.onclick=()=>start(d.cards.slice(), d.n, false);
+      list.appendChild(b);
+    });
+    host.appendChild(list);
+  });
+  $('allbtn').textContent=`Study everything — all ${grand} cards, shuffled`;
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function start(cards,name,doShuffle){
+  queue=doShuffle?shuffle(cards):cards;
+  again=[]; got=0; total=queue.length; deckName=name;
+  $('home').style.display='none';
+  $('study').classList.add('on');
+  window.scrollTo({top:0});
+  next();
+}
+
+function next(){
+  if(queue.length===0){
+    if(again.length>0){roundEnd();return;}
+    finish();return;
+  }
+  cur=queue.shift(); flipped=false;
+  render(); update();
+}
+
+function render(){
+  $('acts').style.display='grid';
+  document.querySelector('.keys').style.display='';
+  document.querySelector('.swipehint').style.display='';
+  const ans=cur.a.map(l=>`<p>${l}</p>`).join('');
+  const hint=cur.hint?`<div class="hint">${cur.hint}</div>`:'';
+  const hot=cur.t.includes('★')?' hot':'';
+  $('cardHost').innerHTML=`
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard — tap to reveal the answer">
+      <div class="card-head"><span class="sec${hot}">${cur.t}</span><span class="dk">${deckName}</span></div>
+      <p class="q">${cur.q}</p>
+      <div class="ans" id="ans">${ans}${hint}</div>
+      <div class="cue" id="cue">Answer out loud · tap to check</div>
+    </div>`;
+  const card=$('card');
+  card.onclick=flip;
+  attachSwipe(card);
+}
+
+function flip(){
+  if(flipped) return;
+  flipped=true;
+  $('ans').classList.add('on');
+  $('cue').style.display='none';
+}
+
+function mark(ok){
+  if(!flipped){flip();return;}
+  if(ok) got++; else again.push(cur);
+  next();
+}
+
+function update(){
+  $('cLeft').textContent=queue.length+' left';
+  $('cAgain').textContent=again.length+' again';
+  $('cGot').textContent=got+' done';
+  $('fill').style.width=total?(got/total*100)+'%':'0%';
+}
+
+function roundEnd(){
+  const n=again.length;
+  $('acts').style.display='none';
+  document.querySelector('.keys').style.display='none';
+  document.querySelector('.swipehint').style.display='none';
+  $('cardHost').innerHTML=`
+    <div class="done">
+      <h2>Round done — ${n} to go again</h2>
+      <p>You retired <b>${got}</b>. These ${n} came back because you marked them <b style="color:var(--red)">Again</b>. Run them until the pile is empty — that's the whole point.</p>
+      <div class="missed-h">Still to nail</div>
+      <div class="missed"><ul>${again.map(c=>`<li>${c.q}</li>`).join('')}</ul></div>
+      <div class="btnrow">
+        <button class="btn pri" id="redo">Run these ${n} again</button>
+        <button class="btn" id="quit">Back to decks</button>
+      </div>
+    </div>`;
+  $('redo').onclick=()=>{queue=shuffle(again.slice());again=[];next();};
+  $('quit').onclick=home;
+}
+
+function finish(){
+  $('acts').style.display='none';
+  document.querySelector('.keys').style.display='none';
+  document.querySelector('.swipehint').style.display='none';
+  $('cardHost').innerHTML=`
+    <div class="done">
+      <h2>Pile cleared</h2>
+      <p>Every card in <b>${deckName}</b> retired. Come back once more before you sleep — a second pass an hour later is worth more than doubling the first one.</p>
+      <div class="btnrow"><button class="btn pri" id="quit">Back to decks</button></div>
+    </div>`;
+  $('quit').onclick=home;
+}
+
+function home(){
+  $('study').classList.remove('on');
+  $('home').style.display='';
+  window.scrollTo({top:0});
+}
+
+/* swipe (mobile) */
+let tx=0,ty=0;
+function attachSwipe(el){
+  el.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
+  el.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>70 && Math.abs(dx)>2*Math.abs(dy)){
+      if(!flipped){flip();return;}
+      mark(dx>0);
+    }
+  },{passive:true});
+}
+
+$('back').onclick=home;
+$('bAgain').onclick=()=>mark(false);
+$('bGot').onclick=()=>mark(true);
+$('allbtn').onclick=()=>{
+  const all=[]; DECKS.forEach(d=>d.cards.forEach(c=>all.push(c)));
+  start(all,'All units',true);
+};
+
+document.addEventListener('keydown',e=>{
+  if(!$('study').classList.contains('on')) return;
+  if(e.code==='Space'){e.preventDefault(); flipped?mark(true):flip();}
+  else if(e.key==='1'||e.key==='ArrowLeft'){e.preventDefault(); mark(false);}
+  else if(e.key==='2'||e.key==='ArrowRight'){e.preventDefault(); mark(true);}
+  else if(e.key==='Escape'){home();}
+});
+
+buildHome();
+</script>
+</body>
+</html>
