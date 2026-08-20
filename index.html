@@ -184,6 +184,41 @@
     font-variant-numeric:tabular-nums;
   }
 
+  /* ---------- games ---------- */
+  .sky{position:relative;height:112px;margin:2px 0 14px;border-bottom:1px dashed var(--line);overflow:hidden}
+  .ast{
+    position:absolute;left:50%;top:-40px;transform:translateX(-50%);
+    font-size:30px;opacity:0;transition:top .55s cubic-bezier(.55,0,1,.45), opacity .15s;
+  }
+  .ast.falling{opacity:1;top:52px}
+  .ast.boom{opacity:1;top:8px;transition:top .25s ease}
+  .cono{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:46px;line-height:1}
+  .cono.hit{animation:shake .45s}
+  .cono.down{filter:grayscale(1);opacity:.6}
+  .lives{position:absolute;right:2px;top:2px;font-size:14px;letter-spacing:2px}
+  @keyframes shake{20%{transform:translateX(-54%) rotate(-8deg)}60%{transform:translateX(-46%) rotate(8deg)}}
+  .opts{display:grid;gap:8px;margin-top:12px}
+  .opt{
+    text-align:left;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--card);font:inherit;font-size:13.5px;line-height:1.5;cursor:pointer;color:var(--ink);
+  }
+  .opt:hover{border-color:#bcbcb4}
+  .opt b{font-weight:650;background:linear-gradient(transparent 58%, var(--mark) 42%);padding:0 2px}
+  .opt .ol{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:600;color:var(--mute);margin-right:7px}
+  .opt.right{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrongpick{border-color:var(--red);background:var(--red-soft)}
+  .opts.lock .opt{pointer-events:none}
+  .blitzq{font-family:Georgia,serif;font-size:18px;line-height:1.35;margin:0 0 14px}
+  .blitza{
+    padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+    font-size:14.5px;line-height:1.5;
+  }
+  .blitza b{font-weight:650;background:linear-gradient(transparent 58%, var(--mark) 42%);padding:0 2px}
+  .verdict{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.5}
+  .verdict.good{background:var(--green-soft);color:#174d36;border-left:3px solid var(--green)}
+  .verdict.badv{background:var(--red-soft);color:#7c2a20;border-left:3px solid var(--red)}
+  .verdict b{background:none;font-weight:650}
+
   /* ---------- actions ---------- */
   .acts{
     display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;margin-top:14px;
@@ -314,6 +349,14 @@
     <div id="caseHost"></div>
   </section>
 
+  <section id="arcade" class="mode">
+    <div class="bar">
+      <button class="back" id="aback">← Home</button>
+      <span class="timerchip" id="achip"></span>
+    </div>
+    <div id="arcadeHost"></div>
+  </section>
+
 </div>
 
 <script>
@@ -325,11 +368,12 @@ const $=id=>document.getElementById(id);
 ===================================================================== */
 function show(sec){
   $('home').style.display = (sec==='home') ? '' : 'none';
-  ['study','learn','caselab'].forEach(id=>$(id).classList.toggle('on', id===sec));
+  ['study','learn','caselab','arcade'].forEach(id=>$(id).classList.toggle('on', id===sec));
   window.scrollTo({top:0});
 }
 function goHome(){
   stopTimer();
+  stopArcade();
   show('home');
 }
 
@@ -396,6 +440,27 @@ function buildHome(){
     clist.appendChild(b);
   });
   ch.appendChild(clist);
+
+  /* Games */
+  const gh=document.createElement('div');
+  gh.className='unit'; gh.innerHTML='<span>4 · Games — save Conocono</span><small>best scores saved on this phone</small>';
+  ch.appendChild(gh);
+  const glist=document.createElement('div'); glist.className='decklist';
+  [...new Set(DECKS.map(d=>d.u))].forEach(u=>{
+    const b=document.createElement('button');
+    b.className='deck';
+    const best=localStorage.getItem('aaa_cono_'+u);
+    b.innerHTML='<span class="deck-name">🥥 Save Conocono — '+u+'<small>multiple choice · 3 lives · wrong pick = asteroid</small></span><span class="deck-n">'+(best?('best '+best):'—')+'</span>';
+    b.onclick=()=>conoStart(u);
+    glist.appendChild(b);
+  });
+  const bb=document.createElement('button');
+  bb.className='deck';
+  const bbest=localStorage.getItem('aaa_blitz');
+  bb.innerHTML='<span class="deck-name">⚡ Blitz: true or false?<small>60 seconds · every card in the box</small></span><span class="deck-n">'+(bbest?('best '+bbest):'—')+'</span>';
+  bb.onclick=blitzStart;
+  glist.appendChild(bb);
+  ch.appendChild(glist);
 
   $('foot').innerHTML='Built from Maria’s Unit 1 and Unit 2 notes (Kaplan AAA) and the Thomasson &amp; Co model answer. Screens and cards marked <b>GAP</b> cover things the notes miss — money laundering is written in from scratch (it is absent from the notes), and the Clean Co scenario is <b>reconstructed</b> from the model answer, so wording differs from the original exam. The notes reflect the <b>2024 UK Corporate Governance Code</b> (Provision 29 applies from 1 Jan 2026). Check the ACCA examinable documents list before the exam.';
 }
@@ -722,11 +787,181 @@ function renderCase(){
 function stopTimerKeep(){ if(CS.tick){clearInterval(CS.tick);CS.tick=null;} }
 
 /* =====================================================================
+   GAMES — Save Conocono (per unit, 3 lives) + Blitz (60s true/false)
+===================================================================== */
+let AR={mode:null, tick:null, tmo:null, unit:'', lives:3, busy:false,
+        score:0, streak:0, truth:false, bcard:null, wait:false, end:0};
+
+function stopArcade(){
+  if(AR.tick){clearInterval(AR.tick);AR.tick=null;}
+  if(AR.tmo){clearTimeout(AR.tmo);AR.tmo=null;}
+  AR.mode=null; $('achip').textContent='';
+}
+
+/* ---------- SAVE CONOCONO ---------- */
+function unitCards(u){ const a=[]; DECKS.filter(d=>d.u===u).forEach(d=>d.cards.forEach(c=>a.push(c))); return a; }
+
+function conoStart(u){
+  stopTimer(); stopArcade();
+  AR.mode='cono'; AR.unit=u; AR.lives=3; AR.score=0; AR.streak=0;
+  AR.busy=false; AR.wait=false;
+  show('arcade');
+  conoQ();
+}
+
+function conoQ(){
+  const pool=unitCards(AR.unit);
+  AR.bcard=pool[Math.random()*pool.length|0];
+  /* distractors: same deck first (topically confusable), then rest of the unit */
+  const deck=DECKS.find(d=>d.cards.includes(AR.bcard));
+  const near=shuffle(deck.cards.filter(c=>c!==AR.bcard));
+  const far=shuffle(pool.filter(c=>c!==AR.bcard && !deck.cards.includes(c)));
+  const seen=new Set([AR.bcard.a[0]]);
+  const distract=[];
+  for(const c of near.concat(far)){
+    if(distract.length===3) break;
+    if(seen.has(c.a[0])) continue;
+    seen.add(c.a[0]); distract.push(c);
+  }
+  const opts=shuffle([AR.bcard, ...distract]);
+  AR.ci=opts.indexOf(AR.bcard);
+  AR.wait=false; AR.busy=false;
+  $('achip').textContent=AR.score+' pts';
+  const L=['A','B','C','D'];
+  $('arcadeHost').innerHTML=
+    '<div class="lscreen" id="conocard" style="cursor:default">'+
+      '<span class="stagechip">Save Conocono · '+AR.unit+' · streak '+AR.streak+'</span>'+
+      '<div class="sky"><div class="ast" id="ast">☄️</div><span class="lives" id="lv">'+'❤️'.repeat(AR.lives)+'🖤'.repeat(3-AR.lives)+'</span><div class="cono" id="cono">🥥</div></div>'+
+      '<p class="blitzq">'+AR.bcard.q+'</p>'+
+      '<div class="opts" id="opts">'+opts.map((c,i)=>'<button class="opt" id="op'+i+'"><span class="ol">'+L[i]+'</span>'+c.a[0]+'</button>').join('')+'</div>'+
+      '<div id="bverdict"></div>'+
+    '</div>';
+  opts.forEach((c,i)=>{ $('op'+i).onclick=()=>conoPick(i); });
+}
+
+function conoPick(i){
+  if(AR.mode!=='cono'||AR.busy||AR.wait) return;
+  const right=(i===AR.ci);
+  const ast=$('ast');
+  AR.busy=true;
+  $('opts').classList.add('lock');
+  if(right){
+    AR.score++; AR.streak++;
+    $('op'+i).classList.add('right');
+    ast.classList.add('boom');
+    AR.tmo=setTimeout(()=>{ ast.textContent='💥'; },220);
+    AR.tmo=setTimeout(()=>{ if(AR.mode==='cono') conoQ(); },650);
+  } else {
+    AR.streak=0; AR.lives--;
+    $('op'+i).classList.add('wrongpick');
+    $('op'+AR.ci).classList.add('right');
+    ast.classList.add('falling');
+    AR.tmo=setTimeout(()=>{
+      if(AR.mode!=='cono') return;
+      ast.textContent='💥';
+      const co=$('cono'); co.classList.add('hit'); if(AR.lives===0) co.classList.add('down');
+      $('lv').innerHTML='❤️'.repeat(AR.lives)+'🖤'.repeat(3-AR.lives);
+      $('bverdict').innerHTML='<div class="verdict badv"><b>The green one was right — read it before you move on.</b><br><b>'+(AR.lives>0?'Tap to keep going — '+AR.lives+(AR.lives===1?' life':' lives')+' left.':'Conocono is down. Tap to see the damage.')+'</b></div>';
+      AR.busy=false; AR.wait=true;
+      $('conocard').onclick=()=>{ if(AR.mode==='cono'&&AR.wait){ AR.lives>0?conoQ():conoEnd(); } };
+    },600);
+  }
+}
+
+function conoEnd(){
+  if(AR.tmo){clearTimeout(AR.tmo);AR.tmo=null;}
+  AR.mode=null;
+  const key='aaa_cono_'+AR.unit;
+  const prev=parseInt(localStorage.getItem(key)||'0',10);
+  const isBest=AR.score>prev;
+  if(isBest) localStorage.setItem(key,String(AR.score));
+  $('achip').textContent='';
+  $('arcadeHost').innerHTML=
+    '<div class="done">'+
+      '<h2>🥥💫 '+AR.score+' points'+(isBest?' — new best ✓':'')+'</h2>'+
+      '<p>Conocono took three asteroids on '+AR.unit+'.'+(prev&&!isBest?' Best: <b>'+prev+'</b>.':'')+' Every hit showed the real answer — those are the cards to drill next.</p>'+
+      '<div class="btnrow"><button class="btn pri" id="cre">Avenge Conocono</button><button class="btn" id="chm">Home</button></div>'+
+    '</div>';
+  $('cre').onclick=()=>conoStart(AR.unit);
+  $('chm').onclick=goHome;
+}
+
+/* ---------- BLITZ ---------- */
+function blitzStart(){
+  stopTimer(); stopArcade();
+  AR.mode='blitz'; AR.score=0; AR.streak=0; AR.wait=false;
+  AR.end=Date.now()+60000;
+  show('arcade');
+  AR.tick=setInterval(()=>{
+    const s=Math.max(0,(AR.end-Date.now())/1000);
+    $('achip').textContent=s.toFixed(0)+'s · '+AR.score+' pts';
+    if(s<=0) blitzEnd();
+  },200);
+  blitzQ();
+}
+function allCards(){ const a=[]; DECKS.forEach(d=>d.cards.forEach(c=>a.push(c))); return a; }
+function blitzQ(){
+  const pool=allCards();
+  AR.bcard=pool[Math.random()*pool.length|0];
+  AR.truth=Math.random()<0.5;
+  let line=AR.bcard.a[0];
+  if(!AR.truth){
+    let other=AR.bcard;
+    while(other===AR.bcard) other=pool[Math.random()*pool.length|0];
+    line=other.a[0];
+  }
+  AR.bshown=line; AR.wait=false;
+  $('arcadeHost').innerHTML=
+    '<div class="lscreen" style="cursor:default">'+
+      '<span class="stagechip">Blitz · streak '+AR.streak+'</span>'+
+      '<p class="blitzq">'+AR.bcard.q+'</p>'+
+      '<div class="blitza">'+line+'</div>'+
+      '<div id="bverdict"></div>'+
+    '</div>'+
+    '<div class="acts two">'+
+      '<button class="act again" id="bF">✗ False</button>'+
+      '<button class="act got" id="bT">✓ True</button>'+
+    '</div>';
+  $('bT').onclick=()=>blitzAns(true);
+  $('bF').onclick=()=>blitzAns(false);
+}
+function blitzAns(saidTrue){
+  if(AR.wait||AR.mode!=='blitz') return;
+  const right=(saidTrue===AR.truth);
+  if(right){
+    AR.score++; AR.streak++;
+    blitzQ();
+  } else {
+    AR.streak=0; AR.wait=true;
+    $('bverdict').innerHTML='<div class="verdict badv"><b>'+(AR.truth?'It was TRUE.':'It was FALSE.')+'</b> The real answer: '+AR.bcard.a[0]+'<br><b>Tap anywhere to keep going — clock is running.</b></div>';
+    document.querySelector('#arcade .lscreen').onclick=()=>{ if(AR.mode==='blitz'&&AR.wait) blitzQ(); };
+  }
+}
+function blitzEnd(){
+  if(AR.mode!=='blitz') return;
+  if(AR.tick){clearInterval(AR.tick);AR.tick=null;}
+  AR.mode=null;
+  const prev=parseInt(localStorage.getItem('aaa_blitz')||'0',10);
+  const isBest=AR.score>prev;
+  if(isBest) localStorage.setItem('aaa_blitz',String(AR.score));
+  $('achip').textContent='';
+  $('arcadeHost').innerHTML=
+    '<div class="done">'+
+      '<h2>'+AR.score+' points'+(isBest?' — new best ✓':'')+'</h2>'+
+      '<p>60 seconds of true-or-false across the whole box.'+(prev&&!isBest?' Best: <b>'+prev+'</b>.':'')+' Wrong calls showed you the real answer — that is the studying.</p>'+
+      '<div class="btnrow"><button class="btn pri" id="bre">Again</button><button class="btn" id="bhm">Home</button></div>'+
+    '</div>';
+  $('bre').onclick=blitzStart;
+  $('bhm').onclick=goHome;
+}
+
+/* =====================================================================
    WIRING + KEYS
 ===================================================================== */
 $('back').onclick=goHome;
 $('lback').onclick=goHome;
 $('cback').onclick=goHome;
+$('aback').onclick=goHome;
 $('bUndo').onclick=undo;
 $('bAgain').onclick=()=>mark(false);
 $('bGot').onclick=()=>mark(true);
@@ -751,6 +986,19 @@ document.addEventListener('keydown',e=>{
   } else if($('caselab').classList.contains('on')){
     if(e.key==='Escape'){goHome();}
     else if(e.key==='ArrowRight'){const b=$('cnext'); if(b){e.preventDefault();b.click();}}
+  } else if($('arcade').classList.contains('on')){
+    if(e.key==='Escape'){goHome();}
+    else if(AR.mode==='blitz'){
+      if(e.key==='1'||e.key==='ArrowLeft'){e.preventDefault(); AR.wait?blitzQ():blitzAns(false);}
+      else if(e.key==='2'||e.key==='ArrowRight'){e.preventDefault(); AR.wait?blitzQ():blitzAns(true);}
+      else if(e.code==='Space'&&AR.wait){e.preventDefault(); blitzQ();}
+    }
+    else if(AR.mode==='cono'){
+      const cont=()=>{ AR.lives>0?conoQ():conoEnd(); };
+      if(AR.wait && (e.code==='Space'||e.key==='Enter')){e.preventDefault(); cont();}
+      else if(!AR.wait && ['1','2','3','4'].includes(e.key)){e.preventDefault(); conoPick(Number(e.key)-1);}
+      else if(!AR.wait && ['a','b','c','d','A','B','C','D'].includes(e.key)){e.preventDefault(); conoPick('abcd'.indexOf(e.key.toLowerCase()));}
+    }
   }
 });
 </script>
