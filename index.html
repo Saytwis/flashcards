@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f6f4">
-<title>AAA Crash Room — Learn · Drill · Case Lab</title>
+<title>OM Crash Room — Learn &amp; Drill</title>
 <style>
   :root{
     --bg:#f6f6f4;
@@ -304,8 +304,8 @@
 <div class="wrap">
 
   <section id="home">
-    <h1>AAA <span class="hl">Crash Room</span></h1>
-    <p class="lede"><b>The session:</b> Learn U1 → Drill U1 → Learn U2 → Drill U2 → Case Lab. Night before: <b>Study everything</b> shuffled, plus one timed case. In Drill, <b>say the answer out loud</b> before you flip — a card you mark <span class="again-w">Again</span> returns a few cards later and must be answered <b>right twice, spaced apart</b>, before it retires.</p>
+    <h1>OM <span class="hl">Crash Room</span></h1>
+    <p class="lede"><b>Organisational Management.</b> The session: Learn U1 → Drill U1 → Learn U2 → Drill U2. Night before: <b>Study everything</b> shuffled. In Drill, <b>say the answer out loud</b> before you flip — a card you mark <span class="again-w">Again</span> returns a few cards later and must be answered <b>right twice, spaced apart</b>, before it retires.</p>
     <div id="learnlist"></div>
     <div id="decklist"></div>
     <button class="allbtn" id="allbtn">Study everything</button>
@@ -435,6 +435,7 @@ function buildHome(){
 
   /* Case Lab */
   const ch=$('caselist'); ch.innerHTML='';
+  if(CASES.length){
   const cu=document.createElement('div');
   cu.className='unit'; cu.innerHTML='<span>3 · Case Lab — attempt, then compare</span><small>marks live in the application</small>';
   ch.appendChild(cu);
@@ -447,8 +448,10 @@ function buildHome(){
     clist.appendChild(b);
   });
   ch.appendChild(clist);
+  }
 
   /* Notes — her notebook, checked */
+  if(NOTES.length){
   const nh=document.createElement('div');
   nh.className='unit'; nh.innerHTML='<span>4 · Notes — her notebook, checked</span><small>from the 12 photos</small>';
   ch.appendChild(nh);
@@ -462,10 +465,11 @@ function buildHome(){
     nlist.appendChild(b);
   });
   ch.appendChild(nlist);
+  }
 
   /* Games */
   const gh=document.createElement('div');
-  gh.className='unit'; gh.innerHTML='<span>5 · Games — save Conocono</span><small>best scores saved on this phone</small>';
+  gh.className='unit'; gh.innerHTML='<span>3 · Games — save Conocono</span><small>best scores saved on this phone</small>';
   ch.appendChild(gh);
   const glist=document.createElement('div'); glist.className='decklist';
   [...new Set(DECKS.map(d=>d.u))].forEach(u=>{
@@ -484,7 +488,7 @@ function buildHome(){
   glist.appendChild(bb);
   ch.appendChild(glist);
 
-  $('foot').innerHTML='Built from Maria’s Unit 1 and Unit 2 notes (Kaplan AAA) and the Thomasson &amp; Co model answer. Screens and cards marked <b>GAP</b> cover things the notes miss — money laundering is written in from scratch (it is absent from the notes), and the Clean Co scenario is <b>reconstructed</b> from the model answer, so wording differs from the original exam. The notes reflect the <b>2024 UK Corporate Governance Code</b> (Provision 29 applies from 1 Jan 2026). Check the ACCA examinable documents list before the exam.';
+  $('foot').innerHTML='Built from the two Organisational Management PDFs: <b>Unit 1 — Human Resource Management Concepts</b> and <b>Unit 2 — Organizational Development</b>. Every definition, list and author name in the slides is covered. Definitions in <b>bold</b> are the ones worth learning word for word.';
 }
 
 /* =====================================================================
@@ -1028,872 +1032,518 @@ document.addEventListener('keydown',e=>{
 </script>
 <script>
 "use strict";
-/* =====================================================================
-   LEARN CONTENT
-===================================================================== */
 const LESSONS=[
-{u:"Unit 1", un:"Regulation, governance & audit committees", screens:[
+{u:"Unit 1", un:"HRM concepts", screens:[
 
-{k:"Big picture", h:"Why assurance exists",
-p:["An audit gives an <b>independent opinion</b> on someone else's numbers.",
-"People risk money on those numbers. Banks lend. Investors buy shares. Suppliers give credit.",
-"They cannot check the books themselves. So they need someone independent to check for them. That is the whole product."],
-ez:"A bank will not lend $2m based on numbers the company wrote about itself. If an independent auditor has checked them, the bank can trust them enough to lend.",
-say:"An audit provides an independent opinion which enhances the <b>credibility</b> of financial information, allowing stakeholders to place reliance on it when making decisions."},
+{k:"Basics", h:"What human resources means",
+p:["<b>Human resources are people at work</b>, and what they bring with them.",
+"<b>Megginson.</b> Nationally: the <b>knowledge, skills, creative abilities, talents and attitudes</b> in the population. In a firm: the <b>inherent abilities, acquired knowledge and skills</b> of its employees.",
+"Other resources are useless without people. And people's abilities have <b>no fixed limit</b>."],
+ez:"Two factories, same machines. One does better. The difference is the people.",
+say:"Human resources are the <b>knowledge, skills, creative abilities, talents and attitudes</b> people bring to work."},
 
-{k:"Big picture", h:"Why the profession is regulated",
-p:["Big companies collapsed. Enron. Wirecard. Carillion. Each time, people lost trust in audit.",
-"The profession used to write its own rules. That is <b>self-regulation</b>. After the scandals, nobody trusted it.",
-"So independent regulators were set up. In the US the <b>Sarbanes-Oxley Act</b> created the <b>PCAOB</b>. It sets audit standards for listed companies and inspects audit firms.",
-"The <b>PIOB</b> was set up in 2005 to oversee IFAC's standard setting."],
-ez:"Football used to let the players referee their own matches. After enough scandals, they brought in independent referees. Same idea.",
-say:"A series of high-profile corporate failures eroded trust in the assurance market, so mechanisms for <b>increased independent regulation</b> of the profession were introduced."},
+{k:"Basics", h:"Defining HRM",
+p:["<b>Flippo.</b> HRM is the <b>planning, organizing, directing and controlling</b> of the <b>procurement, development, compensation, integration, maintenance and separation</b> of human resources, to achieve <b>individual, organizational and social</b> objectives.",
+"<b>NIPM.</b> The part of management <b>concerned with people at work and their relationships</b>, with regard for their <b>well-being</b>.",
+"Plainly: hire people, develop them, pay them, keep them."],
+ez:"Flippo is just the employee life cycle: hire, train, pay, keep, and eventually they leave.",
+say:"Learn <b>Flippo</b> word for word: four management functions, six HR functions, three objectives."},
 
-{k:"Bodies", h:"IFAC and its boards",
-p:["<b>IFAC</b> is the world body for accountants. Formed <b>1977</b>. Based in New York. Over 180 member bodies, including the ACCA.",
-"Two of its boards matter for you.",
-"<b>IAASB</b> writes the ISAs, the auditing standards.",
-"<b>IESBA</b> writes the Code of Ethics."],
-ez:"Every country has its own accountancy body. IFAC is the group they all belong to, and its boards write the rulebooks they all share.",
-say:"The IAASB develops and promotes ISAs to improve the <b>uniformity of auditing practice</b> worldwide.",
-trap:"IFAC is <b>funded by the profession itself</b>. So critics say it is still self-regulation. Two other criticisms: national interests slow down adoption, and the big firms have more power than the member bodies."},
+{k:"Basics", h:"Why HRM matters",
+p:["Three headings.",
+"<b>Organizational.</b> Use people well, develop them, recruit and retain the right ones.",
+"<b>Social.</b> Balance jobs and job seekers. Give satisfying work. Cut wasteful practices.",
+"<b>Professional.</b> Develop people continuously. Protect their <b>dignity</b>. Give a good working environment."],
+ez:"Same topic, three audiences: the company, society, the person.",
+say:"Always split significance into <b>organizational, social and professional</b>."},
 
-{k:"Bodies", h:"Why global harmonisation struggles",
-p:["ISAs only work if countries adopt them. Over <b>100 countries</b> have.",
-"But most countries <b>change them to fit local law and custom</b>.",
-"So the standards have the same name everywhere, but audit quality still differs between countries."],
-ez:"100 countries buy the same recipe book. Each one swaps ingredients for local taste. Same recipe name, different dish.",
-say:"ISAs have been adopted, or used as a basis for national standards, in over 100 countries. But local adaptation means <b>differences in audit quality remain</b>."},
+{k:"History", h:"How HRM developed",
+p:["Seven eras, in order.",
+"<b>Trade Union Movement</b> → <b>Social Responsibility</b> → <b>Scientific Management</b> → <b>Human Relations</b> → <b>Behavioural Science</b> → <b>Systems Approach</b> → <b>Contingency Approach</b>."],
+ez:"The direction of travel: workers as machinery, then as people, then the firm as a system.",
+say:"Name them in order. The trend runs from <b>control</b> to <b>development</b>."},
 
-{k:"Cases", h:"Wirecard and Carillion",
-p:["<b>Wirecard</b> (2020). €1.9bn of cash did not exist. The auditor, EY, never got confirmation from the bank that the cash was there. That is a basic procedure. It would have found the fraud years earlier.",
-"<b>Carillion</b> (2018). The UK's second biggest builder collapsed with £1.5bn of debt. It had priced its contracts too low for years.",
-"Carillion's directors kept their bonuses. The company could only take money back for gross misconduct. So there was nothing to claw back with."],
-ez:"Use these two by name in current issues answers. Wirecard is the missed bank confirmation. Carillion is the bonus nobody could take back.",
-say:"Audit failures like Wirecard and Carillion eroded public trust and drove the UK reform proposals: <b>Kingman, Brydon and ARGA</b>."},
+{k:"Systems", h:"The systems approach",
+p:["A <b>system is a group of inter-related elements</b> that are separate units.",
+"Four features: they are <b>inter-related in an orderly way</b>, need <b>proper and timely communication</b>, interact, and reach a <b>common goal</b>.",
+"The <b>arrangement matters more than the parts</b>. So <b>the whole becomes greater than the sum of its parts</b>.",
+"Each part is a <b>subsystem</b>. A system has a <b>boundary</b> separating it from others."],
+ez:"An engine is not a pile of parts. Arranged right it moves a car. Arranged wrong it is scrap.",
+say:"<b>The whole is greater than the sum of its parts.</b> That is the line examiners want."},
 
-{k:"Governance", h:"What corporate governance is",
-p:["<b>Corporate governance is the system of rules, practices and processes by which a company is directed and controlled.</b> Learn that line word for word.",
-"It exists to make sure companies are run for the benefit of the company and its shareholders, not the managers.",
-"Governance rules get written after scandals. The usual scandals: managers push the share price up for personal gain, hide bad results, take money out of the company, or raise finance dishonestly.",
-"The <b>OECD's six principles</b> guide governments. The UK Code follows them."],
-ez:"Shareholders own the company but do not run it. Governance is the set of controls that stops the people running it from helping themselves.",
-say:"Corporate governance is the system by which companies are <b>directed and controlled</b>, ensuring they are managed for the benefit of the company and its shareholders."},
+{k:"Systems", h:"HRM as a system",
+p:["HRM is a <b>social system</b> and an <b>open system</b>.",
+"It is <b>adaptive</b>, <b>dynamic</b> and <b>probabilistic</b>.",
+"It is <b>multilevel, multidimensional and multivariable</b>, and an <b>integrated approach</b>."],
+ez:"Probabilistic is the key word. Train two people the same way and you still get different results.",
+say:"HRM is an <b>open, adaptive, dynamic and probabilistic social system</b>."},
 
-{k:"Code", h:"The UK Code: what it is",
-p:["The Code applies to <b>listed</b> companies.",
-"It is not law. Principles must be applied. Provisions work on <b>comply or explain</b>: a company can depart from one, but must explain why in the annual report.",
-"Five sections: <b>board leadership and company purpose · division of responsibilities · composition, succession and evaluation · audit, risk and internal control · remuneration</b>.",
-"The <b>2024 Code</b> applies to periods starting on or after <b>1 January 2025</b>. One exception: <b>Provision 29</b> starts <b>1 January 2026</b>. It requires an annual review of how well <b>all material controls</b> work, covering financial, operational, reporting and compliance controls."],
-ez:"A listed company decides not to split the chair and CEO roles. No fine, no court case. But it must say so publicly and give a reason, and shareholders judge that reason.",
-say:"The Code operates on a <b>comply or explain</b> basis: a company may depart from a provision provided it gives a clear explanation in the annual report."},
+{k:"Subsystems", h:"Staffing and recruitment",
+p:["Staffing covers <b>recruitment, selection and placement</b>.",
+"Policy principles: <b>centralised</b> · fits the <b>personnel policy</b> · based on <b>merit</b> · matches the <b>job analysis</b> · <b>transparent and published</b> · a <b>mix of internal and external</b> · follows <b>statutory policy</b> · stays <b>flexible</b>.",
+"Go external when there are <b>not enough qualified people inside</b>, to get <b>specialist knowledge</b>, or to bring in people from <b>successful units</b>.",
+"External sources: campus · consultants · professional bodies · agencies · employment exchange · trade unions · <b>employee recommendations</b> · <b>solicited</b> and <b>unsolicited</b> applications."],
+ez:"Solicited means you advertised for it. Unsolicited means they wrote in unprompted.",
+say:"Recruitment policy should be <b>centralised, merit based, transparent and flexible</b>."},
 
-{k:"Code", h:"Code 1: board leadership and purpose",
-p:["The board sets the company's <b>purpose, values and strategy</b>.",
-"It must <b>assess and monitor culture</b>. If people are behaving against the company's values, the board must make management fix it.",
-"If <b>20% or more</b> of votes go against a board recommendation, the company must explain what it will do to find out why.",
-"Workforce engagement uses one of three routes: a <b>director appointed from the workforce</b>, a <b>workforce advisory panel</b>, or a <b>designated NED</b>.",
-"Staff must be able to raise concerns <b>in confidence and anonymously</b>. That is whistleblowing."],
-ez:"22% of shareholders vote against the CEO's pay. It still passes. But the company must publicly explain how it will find out why a fifth of its owners objected.",
-say:"The board should assess and monitor <b>culture</b> and ensure workforce policies and practices are consistent with the company's <b>values</b>."},
+{k:"Subsystems", h:"Training and development",
+p:["Objectives climb a ladder.",
+"<b>Workers:</b> know the organisation, gain <b>technical skill</b>, improve aptitude, <b>perform better and earn more</b>.",
+"<b>Supervisors:</b> better <b>management skill</b>, especially human relations and planning.",
+"<b>Managers:</b> sharper intelligence, <b>conceptual skill</b>, ready for <b>higher responsibility</b>."],
+ez:"Workers get technical skill. Supervisors get human relations. Managers get conceptual skill.",
+say:"Training runs from <b>technical skill for workers</b> up to <b>conceptual skill for managers</b>."},
 
-{k:"Code", h:"Code 2: chair, CEO and board balance",
-p:["The <b>chair</b> runs the board. The <b>chief executive</b> runs the business. One person cannot do both. A CEO cannot later become chair of the same company.",
-"The chair must be <b>independent on appointment</b>.",
-"<b>At least half the board, excluding the chair, must be independent NEDs.</b>",
-"One of those NEDs becomes the <b>senior independent director</b>. They are a sounding board for the chair and a route for shareholders.",
-"The NEDs meet <b>at least once a year without the chair</b> to review the chair's performance."],
-ez:"If the same person runs the business and runs the board that checks the business, nobody is actually checking anything.",
-say:"At least half the board, <b>excluding the chair</b>, should be independent non-executive directors.",
-trap:"Leaving out <b>“excluding the chair”</b> is the classic lost mark. Say those three words every time."},
+{k:"Subsystems", h:"Training methods",
+p:["<b>On the job:</b> job instruction technology · <b>coaching</b> · <b>mentoring</b> · <b>job rotation</b> · <b>apprenticeship</b> · committee assignments.",
+"<b>Off the job:</b> lectures and conferences · <b>vestibule training</b> · <b>simulation exercises</b> (management games, case study, role playing, in-basket) · <b>sensitivity training</b> · <b>transactional training</b>."],
+ez:"Vestibule training is a mock-up. Cabin crew practise in a fake plane so nobody learns on a real flight.",
+say:"Always split the answer <b>on the job</b> and <b>off the job</b>. Never one long list."},
 
-{k:"Code", h:"When is a NED not independent?",
-p:["A director is not independent if any of these apply.",
-"They were an <b>employee</b> of the group in the last <b>5 years</b>.",
-"They had a <b>material business relationship</b> with the company in the last <b>3 years</b>.",
-"They get <b>extra pay</b> beyond the director fee: share options, performance pay or a pension.",
-"They have <b>close family ties</b> with advisers, directors or senior employees.",
-"They hold <b>cross-directorships</b> with other directors.",
-"They <b>represent a big shareholder</b>.",
-"They have been on the board <b>more than 9 years</b>."],
-ez:"Someone was finance director three years ago and is now called a NED. They fail the test. Much of their job would be reviewing their own old decisions.",
-say:"Name the exact criterion the facts breach, then conclude: “therefore the director would <b>not be regarded as independent</b>.”"},
+{k:"Pay", h:"Wages and salary",
+p:["A wage plan should be linked to <b>productivity</b>, match <b>skill and job requirement</b>, carry an <b>incentive element</b>, be set by <b>job evaluation</b>, and include a <b>guaranteed minimum wage</b>.",
+"It must be <b>comparable</b> with similar industries, <b>attract talent</b>, and stay <b>flexible</b>.",
+"<b>Wages</b> are hourly or piece rate. <b>Salaries</b> are monthly. <b>Real wages</b> are what the money can actually buy."],
+ez:"Real wages explain why a pay rise can leave you worse off. If prices rise faster, real wages fell.",
+say:"Wage plans must link to <b>productivity</b>, rest on <b>job evaluation</b>, and guarantee a <b>minimum wage</b>."},
 
-{k:"Code", h:"Code 3: appointments and re-election",
-p:["A <b>nomination committee</b> appoints board members. Most of its members must be independent NEDs.",
-"The chair leaves the room when the committee discusses who replaces them.",
-"Appointments must be <b>formal, rigorous and transparent</b>, using <b>open advertising or a search consultancy</b> for the chair and NEDs.",
-"<b>All directors are re-elected every year.</b>",
-"The chair can serve <b>9 years maximum, counted from when they first joined the board</b>. It can be extended a little to help plan a handover.",
-"The board reviews its own performance every year. <b>FTSE 350</b> companies use an <b>outside evaluator at least every 3 years</b>."],
-ez:"A NED serves six years, then becomes chair. They get three more years, not nine. The clock started when they joined the board.",
-say:"All directors should be subject to <b>annual re-election</b>, and the chair should not remain in post beyond <b>nine years from first appointment to the board</b>."},
+{k:"Pay", h:"Incentives and motivation",
+p:["Wage plans are <b>non-incentive</b> (time rate) or <b>incentive</b> (piece rate).",
+"Incentive types: <b>direct · indirect · financial · semi-financial · non-financial</b>.",
+"<b>Motivation</b> is an inducement that makes a person use all their energy on the job <b>willingly</b>.",
+"<b>Positive:</b> reward, recognition, promotion. <b>Negative:</b> reprimand, fines, demotion. The notes call negative motivation <b>detractors</b>, not real motivation."],
+ez:"Positive motivation makes someone want to work. Negative makes them afraid not to. Only one lasts.",
+say:"The word is <b>willingly</b>. That is what makes it motivation rather than compulsion."},
 
-{k:"Code", h:"Code 4: audit, risk and internal control",
-p:["The board must give a <b>fair, balanced and understandable</b> picture of the company's position.",
-"It must do a <b>robust assessment of emerging and principal risks</b>: what could seriously damage the company.",
-"It must say whether the <b>going concern</b> basis is right, and name any material uncertainties. It looks forward <b>at least 12 months from approving the accounts</b>.",
-"It must explain how it judged the company's longer term <b>prospects</b>, over what period, and why that period.",
-"It must review how well risk management and internal controls work, <b>at least once a year</b>. Under the 2024 Code this covers <b>all material controls</b>."],
-ez:"Once a year the board says in public: here is what could kill this company, and here is our check that the alarm systems work.",
-say:"The board should carry out a <b>robust assessment</b> of the company's emerging and principal risks and review the effectiveness of the risk management and internal control framework <b>at least annually</b>."},
+{k:"Relations", h:"Industrial relations",
+p:["<b>Industrial relations are the relations between employer and employee through their trade union.</b>",
+"Good relations: <b>fewer disputes</b> · better <b>morale</b> · <b>positive attitudes</b> · better <b>amenities, wages and welfare</b> · higher <b>production and productivity</b>."],
+ez:"Strikes cost everyone. Good relations are cheaper than winning the argument.",
+say:"Define it <b>through the trade union</b>. That is what makes it industrial relations."},
 
-{k:"Code", h:"Code 5: remuneration",
-p:["The <b>remuneration committee</b> needs at least <b>3 independent NEDs</b>. The board chair cannot chair it, and can only be a member if they were independent on appointment.",
-"<b>No director sets their own pay.</b>",
-"NED pay must <b>not include share options or performance related pay</b>. It would compromise their independence.",
-"Executive share awards must have a <b>vesting and holding period of 5 years or more</b>.",
-"Pension contributions must be <b>in line with the workforce</b>. Notice periods are <b>one year or less</b>.",
-"Contracts must include malus and clawback. <b>Malus</b> cuts a bonus <b>before it is paid</b>. <b>Clawback</b> takes back money <b>already paid</b>."],
-ez:"A CEO is paid a £1m bonus. Later the profits turn out to be fake. Malus would have stopped the payment. Clawback gets the money back after. Carillion had neither.",
-say:"Remuneration should be designed to promote the <b>long-term sustainable success</b> of the company, with malus and clawback provisions included."},
+{k:"Department", h:"The HR department",
+p:["A <b>sound structure is a pre-requisite</b> for HRM: coordinated, free-flowing information, flexible to change.",
+"Its functions: recruit competent staff to <b>reach the organisation's goals</b> · use people <b>effectively</b> · raise <b>job satisfaction</b> · maintain <b>quality of work life</b> · maintain <b>ethical behaviour</b> · keep <b>cordial relations</b> · <b>reconcile individual and group goals with organisational goals</b>."],
+ez:"That last function is the whole job: making what the person wants and what the company wants point the same way.",
+say:"HR exists to <b>reconcile individual and group goals with organisational goals</b>."},
 
-{k:"Governance", h:"Why the auditor cares about governance",
-p:["Good governance means better internal controls and more attention on financial reporting.",
-"That lowers <b>control risk</b> and <b>inherent risk</b>. Both feed the risk of material misstatement. So the audit risk drops.",
-"In the UK, auditors of listed companies also have to <b>report on whether the company complied with the Code</b>."],
-ez:"A well run company is a tidy house. There are fewer places for an error to sit unnoticed.",
-say:"Strong corporate governance strengthens the <b>control environment</b>, reducing the risk of material misstatement in the financial statements."},
+{k:"Career", h:"Career development",
+p:["A <b>career</b> is the lifelong course of action a person chooses, or the sequence of positions they hold.",
+"<b>Career planning</b> is an ongoing process of <b>setting career goals and finding the means to reach them</b>.",
+"Steps: <b>orient</b> employees on the options → <b>assess</b> their fitness → provide <b>guidance, workshops and challenging roles</b>.",
+"<b>Career anchors</b> are patterns of <b>self-perceived talents, attitudes, motives and values</b> that guide a career. They form <b>only after real work experience</b>."],
+ez:"Someone turns down a management promotion because they love the technical work. That is their anchor.",
+say:"Career development must serve <b>both</b> the organisation's long term needs and the individual."},
 
-{k:"Audit cttee", h:"Audit committee: purpose and members",
-p:["It has three objectives.",
-"Increase <b>public confidence</b> in published financial information.",
-"Help directors meet their <b>financial reporting responsibilities</b>.",
-"Strengthen the <b>independence of the external auditor</b>.",
-"Members: <b>independent NEDs only</b>. At least <b>three</b>, or two for smaller companies. The <b>board chair cannot be a member</b>. At least one member needs <b>recent and relevant financial experience</b>. As a group they need <b>knowledge of the company's sector</b>."],
-ez:"It is the shareholders' watchdog sitting inside the boardroom. Outsiders only, and at least one of them can actually read a set of accounts.",
-say:"The audit committee should comprise at least <b>three independent NEDs</b>, at least one with <b>recent and relevant financial experience</b>."},
+{k:"Movement", h:"Promotion",
+p:["<b>Promotion is advancement to a better job</b>: more responsibility, prestige, skill, and especially <b>more pay</b>.",
+"Types: <b>vertical</b> · <b>upgradation</b> · <b>dry promotion</b>, which is a better title with <b>no pay rise</b>.",
+"Basis: <b>merit</b> · <b>seniority</b> · <b>seniority-cum-merit</b>.",
+"Purposes: use skill at the right level, build a <b>competitive spirit</b> and an <b>internal talent source</b>, reward commitment, boost <b>loyalty and morale</b>."],
+ez:"Dry promotion is the giveaway term. More work, better title, same money.",
+say:"Know the <b>three types</b> and the <b>three bases</b>. Seniority-cum-merit is the usual compromise."},
 
-{k:"Audit cttee", h:"What the audit committee does",
-p:["Monitors the <b>integrity of the financial statements</b> and the big judgements in them.",
-"Advises the board whether the annual report is <b>fair, balanced and understandable</b>.",
-"Reviews <b>internal financial controls and risk management systems</b>.",
-"Monitors <b>internal audit</b>. If there is no internal audit function, it decides every year whether one is needed.",
-"Recommends the external auditor's <b>appointment, removal and pay</b>.",
-"Reviews the auditor's <b>independence</b> and sets the policy on <b>non-audit services</b>.",
-"Its job is <b>oversight, assessment and review</b>. It makes sure things are done. It does not do them."],
-ez:"Internal audit finds a hole in the controls. The committee does not fix the hole. It makes sure management fixes it, and reports to the board.",
-trap:"For any “responsibilities” question, write <b>two separate blocks</b>: management first, then auditor or audit committee. Mixing them loses marks."},
+{k:"Movement", h:"Transfer",
+p:["A <b>transfer is a lateral shift</b> with <b>no marked change in duties, responsibility, skill or pay</b>.",
+"Reasons: meet <b>organisational needs</b> · satisfy the <b>employee</b> · use their <b>skill</b> · <b>broaden</b> their experience · fix <b>conflict</b> · adjust after layoff or closure · <b>relieve</b> heavy work · <b>punish</b> indiscipline · cut <b>fraud</b>.",
+"Types: <b>production · replacement · rotation · shift · remedial · penal</b>."],
+ez:"Penal transfer is punishment. Remedial transfer is a fix, moving someone into a job that suits them.",
+say:"The key word is <b>lateral</b>. That is what separates transfer from promotion."},
 
-{k:"Audit cttee", h:"How the committee works",
-p:["It meets <b>at least three times a year</b>.",
-"It meets the external and internal auditors <b>without management present at least once a year</b>.",
-"Only the chair and members have a right to attend. Anyone else comes by invitation.",
-"It must have <b>resources</b>, timely information, and money to take <b>independent legal or professional advice</b>.",
-"If it disagrees with the board and cannot settle it, the committee can <b>report the issue to shareholders</b>.",
-"Its chair attends the <b>AGM</b> to answer questions."],
-ez:"Once a year the auditors sit with the committee and no executives are in the room. That is when they can say the finance director pressured them.",
-say:"The audit committee should meet the external auditor <b>at least annually without management present</b>."},
+{k:"Movement", h:"Demotion, dismissal, lay off",
+p:["<b>Demotion:</b> a move with a <b>substantial reduction in status, responsibility and pay</b>.",
+"<b>Discharge or dismissal:</b> removal from the payroll. Two reasons: <b>unsatisfactory performance</b> or <b>grave misconduct</b>.",
+"<b>Lay off</b> (<b>Industrial Disputes Act 1947, s.2</b>): the employer's <b>failure, refusal or inability</b> to give work to a workman <b>whose name is borne on the muster roll</b>. Causes include shortage of coal, power or raw materials, stock build-up, or machinery breakdown."],
+ez:"Lay off is not the employee's fault. The job still exists on the muster roll. There is just no work.",
+say:"Quote the Act and the phrase <b>whose name is borne on the muster roll</b>."},
 
-{k:"Audit cttee", h:"The committee and the external auditor",
-p:["<b>FTSE 350 companies must put the audit out to tender at least every 10 years. PIEs must change audit firm after 20 years.</b> The committee runs the tender.",
-"Every year it assesses the auditor's <b>qualifications, expertise, resources and independence</b>.",
-"It checks compliance with ethical standards: fee levels, ex-audit staff now working at the client, partner rotation, non-audit services.",
-"It approves the audit fee and terms, and reviews the <b>written representation letter</b> before it is signed.",
-"The FRC <b>Minimum Standard</b> (FTSE 350) says to pick the auditor on <b>quality</b>: independence, willingness to challenge, technical skill. <b>Not on price</b>, and not on how well they fit in."],
-ez:"The committee hires and fires the auditor, not management. You should never be hired and fired by the person whose work you are checking.",
-say:"The audit committee has <b>primary responsibility</b> for the appointment of the external auditor and should assess the <b>effectiveness of the external audit process</b>."},
+{k:"Empowerment", h:"Employee empowerment",
+p:["<b>Empowerment means letting front line employees make decisions once reserved for managers.</b> It is the <b>opposite of micromanagement</b>.",
+"How: give them a <b>voice</b>, <b>room to grow</b>, frequent <b>recognition</b>, and the <b>tools, training and authority</b> they need.",
+"Benefits: higher engagement, performance and quality · greater satisfaction · <b>more trust in leadership</b> · improved creativity."],
+ez:"A hotel that lets the front desk fix a complaint on the spot, without a manager, has empowered its staff.",
+say:"Authority alone is not empowerment. It must come with <b>tools and training</b>."},
 
-{k:"Audit cttee", h:"Benefits and drawbacks",
-p:["Benefits. Financial statements are more <b>credible</b>. The control environment is stronger, because internal audit reports to the committee instead of to management. Communication improves. Fewer fights between auditors and management. Finance is easier and cheaper to raise. Listing requirements are easier to meet.",
-"Drawbacks. It is hard to <b>find NEDs</b> with the right skills and enough time. Executives may see the committee as police. NEDs can be buried in detail. Good NEDs are <b>expensive</b>."],
-ez:"A small tech company struggles to find a NED who knows both audit and its sector, and the good ones cost real money. But its bank lends cheaper because someone independent is watching.",
-say:"Pick the two benefits and two drawbacks that fit <b>the company in the scenario</b> and say why. A general list scores little."},
+{k:"Empowerment", h:"The five stages of empowerment",
+p:["<b>1. Diagnosis.</b> Find what causes powerlessness: centralised resources, authoritarian leadership, low-value rewards, poor communication.",
+"<b>2. Introduce strategies:</b> participative management, merit pay, job enrichment.",
+"<b>3. Remove powerlessness</b> and give <b>self-efficacy information</b>.",
+"<b>4. The feeling of empowerment is generated.</b>",
+"<b>5. Performance</b> results."],
+ez:"Note the order. Stage 4 is a feeling, stage 5 is the result. You cannot skip to the result.",
+say:"Learn them in order: <b>diagnose, introduce, remove, feel, perform</b>."},
 
-{k:"UK reform", h:"Kingman and ARGA",
-p:["Kingman reviewed the FRC. His verdict: it is <b>not fit for purpose</b> and should be rebuilt.",
-"The FRC was funded by a levy on audit firms. So it was too close to the firms it regulated.",
-"His fix: replace it with <b>ARGA</b>, a regulator with <b>statutory powers and statutory funding</b>.",
-"Other proposals: auditors should have a duty to <b>report serious viability concerns</b>. ARGA should be able to recommend that shareholders act, for example by removing senior staff. And it should enforce more actively."],
-ez:"The watchdog was being fed by the people it was watching. Kingman said give it its own legal teeth and its own money.",
-say:"Kingman recommended replacing the FRC with <b>ARGA</b>, a statutory regulator with independent funding, to remove the conflict of being funded by the firms it regulates."},
+{k:"Delegation", h:"Delegation",
+p:["<b>Delegation is a senior giving specific tasks to a subordinate, along with power to decide.</b>",
+"The three limbs are <b>authority, responsibility and accountability</b>, and they must <b>match in magnitude</b>.",
+"It is <b>not passing off a job</b>. The manager <b>stays responsible</b>. Done badly it causes <b>de-motivation and lower retention</b>.",
+"Benefits. <b>Manager:</b> less stress, better time use, more trust. <b>Employee:</b> skills, confidence, achievement. <b>Organisation:</b> teamwork and productivity."],
+ez:"A task without authority is not delegation. It is just dumping work on someone.",
+say:"<b>Authority, responsibility and accountability must match.</b> Give the benefits under three headings."},
 
-{k:"UK reform", h:"Brydon",
-p:["Brydon reviewed audit quality. Name two or three of his proposals precisely.",
-"Add <b>professional suspicion</b> alongside professional scepticism.",
-"The auditor should report on whether the directors' <b>section 172 statement</b> matches reality.",
-"New director statements: a <b>Resilience Statement</b> and an Audit and Assurance Policy, both with assurance.",
-"<b>CEO and CFO should personally sign off internal controls</b>, like Sarbanes-Oxley in the US.",
-"Also: redefine audit around <b>useful information</b> for users, make auditing a profession separate from accountancy, replace “true and fair” with “present fairly in all material respects”, and give shareholders a say on audit scope."],
-ez:"Brydon's theme is that audit should tell people something useful, not just tick boxes.",
-say:"Brydon recommended introducing <b>professional suspicion</b> and a <b>Resilience Statement</b>, and extending the auditor's role in fraud detection."},
+{k:"Job evaluation", h:"Job evaluation",
+p:["<b>Job evaluation analyses jobs systematically to find their relative worth.</b>",
+"<b>Kimball:</b> it determines the <b>relative value of every job</b> and the <b>fair basic wage</b> for it.",
+"Steps: <b>job analysis → job description → job grading → job pricing</b>.",
+"Techniques. <b>Qualitative:</b> ranking, and job classification or grading. <b>Quantitative:</b> factor comparison, and point comparison."],
+ez:"Job evaluation asks what the job is worth. Merit rating asks how well the person does it.",
+say:"It evaluates <b>the job, not the person</b>. That sets the fair basic wage."},
 
-{k:"UK", h:"The FRC now, and audit exemption",
-p:["What the FRC does today. It issues <b>ISAs (UK)</b> and the <b>Ethical Standard</b>. It owns the <b>UK Corporate Governance Code</b> and the Stewardship Code. Its <b>Audit Quality Review</b> team inspects big firms every year and smaller firms every three years. It runs enforcement for public interest cases.",
-"Audit exemption. A small UK company does not need an audit if it meets <b>two of these three</b>: turnover <b>£10.2m or less</b>, gross assets <b>£5.1m or less</b>, <b>50 employees or fewer</b>."],
-ez:"A company with £8m turnover and 30 staff meets two of the three limits, so no audit is required by law. Its bank might still ask for one.",
-say:"Companies meeting two of the three small-company criteria are <b>exempt from statutory audit</b> under the Companies Act 2006, though they may choose a voluntary audit."}
+{k:"Merit rating", h:"Merit rating",
+p:["<b>Merit rating is a systematic, periodic and objective performance evaluation</b> of labour. It <b>rewards contribution</b> and <b>identifies potential</b>.",
+"<b>Administrative objectives:</b> wage increase · promotion · selection · training · transfer · discharge.",
+"<b>Personnel development objectives:</b> reveal deficiencies · motivate through feedback · encourage better work · build competitiveness · enable self development."],
+ez:"The word objective matters. Merit rating exists to take favouritism out of pay and promotion.",
+say:"Split the objectives into <b>administrative</b> and <b>personnel development</b>."}
 ]},
 
 /* ===================== UNIT 2 ===================== */
-{u:"Unit 2", un:"Ethics, professional responsibilities & liability", screens:[
+{u:"Unit 2", un:"Organisational development", screens:[
 
-{k:"Principles", h:"The five fundamental principles",
-p:["<b>Integrity.</b> Be honest and straightforward. Stand your ground under pressure.",
-"<b>Objectivity.</b> Do not let bias, conflicts of interest or pressure from others affect your judgement.",
-"<b>Professional competence and due care.</b> Keep your knowledge and skill up to date. Work carefully and follow the standards.",
-"<b>Confidentiality.</b> Do not share client information, and do not use it for your own benefit.",
-"<b>Professional behaviour.</b> Follow the law and avoid anything that would embarrass the profession."],
-ez:"A client asks you to backdate an invoice. That one request hits integrity, objectivity and professional behaviour. Name the one the facts hit hardest.",
-say:"Name the specific principle threatened <b>by these facts</b> and say why. Never just list all five."},
+{k:"HRD", h:"What HRD is",
+p:["<b>HRD is a strategic approach to improving the workforce's capability.</b> It means <b>finding training needs, building programmes, and checking their impact</b>.",
+"It develops <b>skills, knowledge and competencies</b> through a <b>behavioural approach</b>.",
+"It helps workers three ways: sharpen capability for <b>present and future roles</b>, develop as <b>individuals</b>, and build a <b>culture of teamwork and collaboration</b>."],
+ez:"HRM is the whole job of managing people. HRD is the part that develops them.",
+say:"HRD develops the <b>role</b>, the <b>individual</b> and the <b>culture</b>."},
 
-{k:"Framework", h:"Principles, not rules",
-p:["The Code is <b>principles based</b>. You follow the spirit of it and use <b>professional judgement</b>.",
-"That works for new situations and in different countries. Rules cannot cover everything, and people look for gaps in rules.",
-"When you apply the framework, keep an <b>inquiring mind</b> and test your conclusion against the <b>reasonable and informed third party</b>: would an outsider who knows the facts think this is acceptable?"],
-ez:"A rule is a fence. People walk along it looking for a gap. A principle is a compass. It still works on a road nobody has mapped.",
-say:"Would an <b>objective, reasonable and informed third party</b> conclude that the firm's independence is impaired?"},
+{k:"HRD", h:"HRD definitions and functions",
+p:["<b>Nadler:</b> a series of <b>organised activities, within a specialised time, designed to produce behavioural changes</b>.",
+"<b>Khan:</b> increasing <b>knowledge, capabilities and positive work attitudes at all levels</b>.",
+"Functions: performance appraisal · training · executive development · <b>career planning</b> · <b>succession planning</b> · organisation change · social and religious involvement · <b>quality circles</b> · <b>workers' participation in management</b>."],
+ez:"Nadler's phrase behavioural changes is the test. If behaviour did not change, it did not work.",
+say:"Quote <b>Nadler</b>: organised activities, specialised time, <b>behavioural changes</b>."},
 
-{k:"Framework", h:"Professional bias",
-p:["Bias is when your judgement gets pushed off course without you noticing. Know a few by name.",
-"<b>Anchoring.</b> The first number you hear sets your expectation.",
-"<b>Confirmation.</b> You give more weight to evidence that agrees with what you already think.",
-"<b>Automation.</b> You trust what the system printed over what the evidence says.",
-"<b>Groupthink.</b> The team agrees with itself and stops challenging.",
-"Others: availability, overconfidence, representation, selective perception.",
-"How to reduce bias: <b>consult experts</b>, invite <b>challenge</b> from others, and get <b>training</b> in spotting it."],
-ez:"The client says inventory is worth about £5m before you have counted anything. Now every test you run is quietly measured against £5m. That is anchoring.",
-say:"Confirmation bias is the tendency to place more weight on information that <b>supports an existing belief</b> than on information that contradicts it."},
+{k:"Behaviour", h:"What drives behaviour",
+p:["Four internal drivers. <b>Motivation</b> drives you to goals. <b>Perception</b> is how you interpret things. <b>Values</b> are core beliefs. <b>Attitudes</b> are how you tend to respond.",
+"Behaviour is studied at four levels: <b>individual · interpersonal · group · inter-group</b>."],
+ez:"Two people get the same feedback. One hears help, the other hears attack. Same words, different perception.",
+say:"Name the four levels: <b>individual, interpersonal, group, inter-group</b>."},
 
-{k:"Framework", h:"Pressure to breach the principles",
-p:["Someone may push you to break the rules: an employer, a customer, a supplier, a lender.",
-"Common ones: misrepresent the accounts, lie to the auditor, sign off work you did not do, cut the work short.",
-"Two rules. Do not <b>let</b> pressure make you breach the principles. Do not <b>put</b> that pressure on anyone else.",
-"Escalate in order. Talk to the person applying the pressure. Then their manager. Then HR, the dispute process or whistleblowing. Then <b>ACCA or an independent adviser</b>. Then <b>legal advice</b>."],
-ez:"Your manager says just sign the section off, we are out of time. You refuse, then work up that list. Write down every step you took.",
-say:"Escalate step by step and <b>document each step</b>. Resigning is the last resort, not the first response."},
+{k:"Behaviour", h:"Factors affecting behaviour",
+p:["<b>Biographical:</b> physical characteristics, age, gender, religion, marital status, experience, intelligence, ability.",
+"<b>Learned:</b> personality, perception, attitudes, values, learning.",
+"<b>Environmental:</b> economic, social, cultural, political, legal.",
+"<b>Organisational:</b> physical facilities, structure, design, leadership, reward system."],
+ez:"Biographical is what people arrive with. Learned is what they pick up. Only the second can really change.",
+say:"Four headings: <b>biographical, learned, environmental, organisational</b>."},
 
-{k:"Threats", h:"The five threats and the answer shape",
-p:["The five threats: <b>self-interest, self-review, advocacy, familiarity, intimidation</b>.",
-"<b>Self-interest.</b> You gain financially from the client.",
-"<b>Self-review.</b> You end up checking your own work.",
-"<b>Advocacy.</b> You take the client's side and argue for them.",
-"<b>Familiarity.</b> You get too close and too trusting.",
-"<b>Intimidation.</b> The client pressures you.",
-"Every ethics answer has four stages, roughly a mark each. <b>1. Name the threat. 2. Explain why it arises on these facts. 3. Say how significant it is. 4. Give a specific safeguard.</b>"],
-ez:"All four in one breath: “Self-interest threat, because the partner owns shares in the client. He signs the opinion, so it is significant. He should sell the shares and his work should be independently reviewed.”",
-say:"Use the four stages every time. That is where the marks are.",
-trap:"Listing threats without explaining them scores almost nothing. The marks are in applying them to the facts."},
+{k:"Behaviour", h:"Internal and external influences",
+p:["<b>Internal:</b> personality · values and beliefs · <b>emotions and moods</b> · needs and goals · <b>knowledge, skills and abilities (KSAs)</b>.",
+"<b>External:</b> economic conditions · technological change · social and cultural norms · labour market · laws · unions.",
+"Inside the firm: <b>outcomes</b>, <b>supervision</b>, <b>the organisation</b> (rewards, culture, job design), and <b>coworkers</b> (norms, group dynamics)."],
+ez:"A bad mood on Monday changes decisions that day. That is an emotion, not a personality trait.",
+say:"Employees' <b>perception of the outcomes</b> they get decides whether they repeat a behaviour."},
 
-{k:"Threats", h:"Management responsibility: the red line",
-p:["The firm must <b>never take management decisions</b> for an audit client.",
-"These count as management responsibility: setting policy or strategy, hiring or firing staff, authorising transactions, choosing which recommendations to act on, taking responsibility for the accounts, taking responsibility for internal controls, and reporting to those charged with governance on management's behalf.",
-"UK addition: the firm needs <b>informed management</b>. That means one named person at the client who understands the issue and makes the decision.",
-"If there is no informed management, no safeguard works. The firm must refuse the job."],
-ez:"Advisers suggest. Managers decide. The moment the firm decides something, it has become management, and nobody can audit themselves.",
-say:"The client must make <b>all judgements and decisions</b>. The firm must not assume management responsibility."},
+{k:"Personality", h:"Personality",
+p:["<b>Personality is a dynamic, organised set of characteristics that uniquely influences a person's cognitions, motivations and behaviours.</b>",
+"From the Latin <b>persona</b>, meaning <b>mask</b>. In ancient theatre the mask did not disguise. It <b>typified the character</b>.",
+"<b>Allport (1937).</b> <b>Nomothetic</b> seeks general laws that fit many people. <b>Idiographic</b> studies the unique individual."],
+ez:"Nomothetic is a survey of a thousand people. Idiographic is a deep study of one.",
+say:"The mask <b>revealed</b> the type rather than hiding it. That is the point of persona."},
 
-{k:"Threats", h:"How significant is the threat?",
-p:["This is stage 3 of every answer, so never skip it.",
-"Judge significance on: the <b>value</b> involved, the <b>seniority</b> of the person involved, the <b>impact on the firm</b> such as fee dependence, the <b>materiality</b> to the financial statements, and whether the client is a <b>public interest entity</b>.",
-"A PIE is a listed company, a bank, an insurer, or anything the law designates because the public relies on it."],
-ez:"A £30 lunch from a client is trivial. A £3,000 watch is not. Same type of gift, completely different significance.",
-say:"Write the significance sentence every time. Markers look for it."},
+{k:"Personality", h:"Traits and types",
+p:["Traits: authoritarianism · bureaucratic personality · <b>Machiavellianism</b> · introversion and extroversion · problem-solving style · <b>locus of control</b> · self esteem · self monitoring · risk taking.",
+"<b>Big Five.</b> <b>Extroversion</b> (sociable, assertive) · <b>Agreeableness</b> (trust, kindness) · <b>Conscientiousness</b> (thoughtful, good impulse control) · <b>Emotional stability</b> (high scorers feel anxiety and moodiness) · <b>Openness</b> (imagination, broad interests).",
+"<b>Myers-Briggs</b> gives sixteen primary types."],
+ez:"Locus of control: internal means you believe you control what happens. External means you believe circumstances do.",
+say:"Name the <b>Big Five</b> with two features each."},
 
-{k:"Self-interest", h:"Fee dependency: international rules",
-p:["The problem: if one client pays a large part of the firm's income, the firm cannot afford to upset them.",
-"<b>Not a PIE.</b> Fees above <b>30%</b> of firm income for <b>5 years in a row</b>. Then an <b>engagement quality review</b> is needed, either before or after the fifth year opinion is issued.",
-"<b>A PIE.</b> Fees above <b>15%</b> for <b>2 years in a row</b>. Tell those charged with governance and get an engagement quality review. If it is still above 15% after <b>5 years, the firm must resign</b>.",
-"Safeguards: win other clients, reduce other services to this client, use an independent reviewer, and do not link partner pay to one client's fees."],
-ez:"One client is 32% of a firm's income five years running. An outside reviewer now has to check that audit. The number exists because “please do not leave us” is not independence.",
-say:"Fee dependence creates <b>self-interest and intimidation threats</b>: the firm may ignore required adjustments for fear of losing the client."},
+{k:"Personality", h:"Type A and Type B",
+p:["<b>Type A.</b> Always moving and eating rapidly · <b>impatient</b> with the pace of events · does <b>two things at once</b> · <b>cannot cope with leisure</b> · <b>obsessed with numbers</b> and how much they acquire.",
+"<b>Type B.</b> <b>No sense of time urgency</b> · <b>no need to display achievements</b> · plays <b>for fun, not superiority</b> · <b>can relax without guilt</b>."],
+ez:"The clearest test is a holiday. Type A cannot switch off. Type B relaxes without feeling guilty.",
+say:"Type A is <b>time urgency plus competitiveness</b>. Type B is the absence of both."},
 
-{k:"Self-interest", h:"UK fee rules",
-p:["UK limits on regular fee income from one client.",
-"<b>Listed client: 10%</b> of firm income and the firm cannot act. At <b>5%</b>, tell the Ethics Partner and those charged with governance.",
-"<b>Non-listed client: 15%</b> and the firm cannot act. At <b>10%</b>, disclose and consider safeguards.",
-"For listed clients, non-audit fees are capped at <b>70% of the average audit fee over the last three years</b>.",
-"<b>Overdue fees</b> can act like a loan to the client. Get paid before the auditor's report is issued.",
-"<b>Contingent fees are banned for audit work.</b> The audit fee must never depend on other services the firm sells."],
-ez:"A listed client is 11% of a UK firm's income. The firm cannot act, full stop. At 6% it keeps the client but must tell the Ethics Partner and the audit committee.",
-trap:"The international and UK numbers are different. In a UK question use the UK numbers."},
+{k:"Behaviour", h:"Perception and learning",
+p:["<b>Perception is the process by which individuals detect and interpret environmental stimuli.</b> We <b>do not simply respond</b> to stimuli. We interpret them.",
+"<b>Learning is a relatively permanent change in behaviour resulting from prior experience.</b> In practice, behaviour modified through <b>practice, training and experience</b>."],
+ez:"Relatively permanent is the key. If behaviour snaps back the next day, no learning happened.",
+say:"Learn the definition of learning <b>word for word</b>. It is a standard question."},
 
-{k:"Self-interest", h:"Gifts, business links and litigation",
-p:["<b>Gifts and hospitality.</b> Only acceptable if the value is <b>trivial and inconsequential</b>. Even then, refuse anything meant to influence you. If in doubt, ask the engagement partner, then the Ethics Partner.",
-"<b>Business relationships</b> such as joint ventures or marketing deals. Only allowed if the amounts are <b>immaterial and insignificant</b> to both sides.",
-"<b>Litigation</b> between the firm and the client. Trust breaks down and management stops being open. Discuss it, remove the people involved, get the work reviewed. If the threat cannot be reduced, <b>resign</b>. In the UK, tell those charged with governance that you intend to resign."],
-ez:"£400 concert tickets from the client: decline. A £5 branded mug: fine. The client suing the firm: usually you cannot stay.",
-say:"Gifts and hospitality may only be accepted where the value is <b>trivial and inconsequential</b>."},
+{k:"Culture", h:"Organisational culture",
+p:["<b>Culture is the shared values, beliefs and norms that shape employee behaviour.</b> It influences how people <b>think, feel and act</b>.",
+"Four things shape it: <b>communication</b> · <b>leadership</b> (setting examples) · <b>teamwork</b> · <b>feedback</b>.",
+"Culture also <b>buffers external shocks</b>. A supportive, open culture reduces the damage a recession does to motivation."],
+ez:"Culture is not the values on the wall. It is what leaders actually reward and tolerate.",
+say:"Culture can <b>reinforce or offset</b> external pressures. That interaction earns marks."},
 
-{k:"Self-interest", h:"Shares and loans",
-p:["You cannot own a piece of a company you audit.",
-"<b>No direct financial interest, and no material indirect interest</b>, for: the firm, network firms, audit team members, their <b>immediate family</b>, partners in the same office as the engagement partner, and any partner providing non-audit services to that client.",
-"Shares inherited or received as a gift must be <b>sold immediately</b>.",
-"If a close family member holds shares, take the person off the team and review their work.",
-"<b>Loans.</b> Only from a client that is a bank, and only on <b>normal commercial terms</b>. If the loan is material, someone independent reviews the audit work. A loan from a client that is not a bank is only allowed if immaterial."],
-ez:"An audit senior inherits shares in the client during the audit. Sell them straight away. A normal mortgage from a bank client is fine. A cheap loan on special terms is not.",
-say:"The engagement partner has the <b>greatest influence over the audit opinion</b>, so the threat is significant: sell the shares immediately and perform an engagement quality review of their judgements."},
+{k:"Productivity", h:"Productivity and morale",
+p:["<b>Productivity is an assessment of the efficiency of a worker</b>, measured by <b>output in a period</b> against an average for similar work.",
+"<b>Morale is the total satisfaction a person derives from the job, the atmosphere, and what appeals to them.</b> It includes <b>self confidence, optimism and a positive mental attitude</b>.",
+"Morale drives <b>retention</b>. Morale and productivity are <b>positively correlated</b>, especially with <b>group cohesiveness</b>, but the gain is <b>not always proportionate</b>."],
+ez:"Do not overclaim. Better morale usually means better output, but not in a fixed ratio.",
+say:"<b>Positively correlated, but not always proportionate.</b> Say both halves."},
 
-{k:"Familiarity", h:"Long association and rotation",
-p:["Audit the same client for years and you get too comfortable. You trust management and stop challenging them. You also do not want to lose a long standing client.",
-"<b>International, PIE clients.</b> Key audit partners serve a maximum of <b>7 years</b>. Then they must step away: <b>5 years for the engagement partner, 3 for the engagement quality reviewer, 2 for other key partners</b>. During that time they cannot be on the team, advise the team, or work for that client.",
-"<b>UK, listed clients.</b> The engagement partner serves <b>5 years</b>, extendable by 2 if the audit committee agrees. The quality reviewer serves 7 years then 5 years off. For non-listed clients, at <b>10 years</b> the partner rotates or the firm applies safeguards and tells those charged with governance.",
-"<b>Firm level, PIEs.</b> Tender the audit at <b>10 years</b>, change firm at <b>20</b>."],
-ez:"A partner has signed the same PIE's audit report for seven years. They come off the job and stay off it for five.",
-say:"Long association creates a <b>familiarity threat</b>: the partner may become too trusting of management and fail to apply sufficient professional scepticism."},
+{k:"Productivity", h:"Poor morale",
+p:["<b>Signs:</b> lateness and sluggishness · high <b>turnover</b> · constant trivial complaints · long tea breaks · <b>blaming colleagues</b> · ignoring instructions · reluctance when extra effort is needed.",
+"<b>Results:</b> dwelling on past failures · <b>self-defeating attitudes</b> · ignoring communications · grudging acceptance · <b>complaining without acting</b> · refusing responsibility for poor performance.",
+"Morale rises through <b>morale boosters</b>, and a <b>free, frank and fair</b> approach from employers."],
+ez:"Signs are what you see. Results are what it does to the organisation. Keep them apart.",
+say:"Give <b>signs</b> and <b>results</b> as two separate lists. The structure itself scores."},
 
-{k:"Familiarity", h:"People moving between firm and client",
-p:["<b>A team member is joining the client.</b> Take them off the audit immediately and review the work they recently did.",
-"<b>A partner joins a PIE client</b> in a senior role. Independence is only safe once the client has published <b>12 months</b> of audited accounts since that partner left the team.",
-"<b>UK is stricter.</b> If someone was engagement partner in the last <b>two years</b> and joins the client as a director or key manager, <b>the firm must resign</b> and cannot return for two years.",
-"<b>Client staff joining the firm.</b> They cannot audit any period they worked at the client. For earlier periods, review their work.",
-"<b>Recruitment services.</b> The firm may check qualifications and advise on financial competence, but the client makes every decision. The firm must <b>never recruit directors or senior management</b> who could influence the accounts. In the UK, recruitment and remuneration services are banned."],
-ez:"Your audit manager says she is joining the client as finance director next month. She comes off the team today, and her recent judgements get reviewed by someone independent.",
-say:"The firm should ensure <b>no significant connection remains</b> between the departing individual and the firm."},
+{k:"Motivation", h:"Motivation and de-motivation",
+p:["<b>Motivation is the internal drive that causes someone to decide to take action.</b> Shaped by <b>biological, intellectual, social and emotional</b> factors.",
+"<b>De-motivation</b> is its loss. The notes call it <b>insidious and debilitating</b>, and de-motivated staff a <b>costly liability</b>.",
+"Causes: <b>over-specialised, narrow jobs</b> · poor <b>quality of work life</b> · <b>delayed grievances</b> · <b>hypocrisy, unfairness, discrimination</b> · constant change · <b>substandard products</b>."],
+ez:"Spotting that people are unhappy comes first. You cannot fix what you have not noticed.",
+say:"Managers work <b>through others</b>, so motivating those others <b>is</b> their effectiveness."},
 
-{k:"Intimidation", gap:1, h:"Intimidation: the safeguards",
-p:["Intimidation is <b>real or perceived pressure</b> from the client. Threats to replace the firm. Pressure on fees. Litigation. A dominant chief executive leaning on the team.",
-"Your notes name the threat but stop there. These are the safeguards to write.",
-"Tell <b>those charged with governance or the audit committee</b>.",
-"<b>Remove the person</b> who is under pressure from the engagement.",
-"Get an <b>independent partner or engagement quality review</b> of the affected judgements.",
-"<b>Document</b> the pressure and what the firm did about it.",
-"Take <b>legal advice</b>.",
-"If the threat cannot be reduced to an acceptable level, <b>resign</b>."],
-ez:"The CEO says qualify the opinion and you lose the audit. You tell the audit committee, put a second partner on the judgement, write it all down, and be ready to walk away.",
-say:"The matter should be reported to <b>those charged with governance</b>, the affected judgements subject to an <b>independent partner review</b>, and the events fully <b>documented</b>. If the threat remains, the firm should not continue."},
+{k:"Motivation", h:"Types, techniques and theories",
+p:["<b>Intrinsic</b> motivation comes from the <b>work itself</b>. <b>Extrinsic</b> comes from <b>secondary outcomes</b> like pay or reputation. Dull work is done for extrinsic reasons.",
+"Techniques: financial and non-financial incentives · <b>job enrichment</b> · <b>participation in decisions</b> · praise and recognition · delegation · job security.",
+"Six theories: <b>Maslow</b> (hierarchy of needs) · <b>Alderfer</b> (ERG) · <b>Herzberg</b> (two factor) · <b>McGregor</b> (Theory X and Y) · <b>Vroom</b> (expectancy) · <b>Adams</b> (equity)."],
+ez:"Alderfer's ERG is Maslow compressed to three: Existence, Relatedness, Growth.",
+say:"Always attach the theory to its <b>author</b>."},
 
-{k:"NAS", h:"Non-audit services: the framework",
-p:["Extra services are where independence usually breaks. For each one ask two questions. Will the firm end up <b>auditing its own work</b>? Will the firm end up <b>acting like management</b>?",
-"For a <b>PIE</b>, the rule is strict: any service that <b>might create a self-review threat is banned</b>. Materiality does not matter.",
-"If a threat cannot be safeguarded, there are three options. <b>Change the scope</b> of the service. <b>Refuse or stop</b> the service. Or <b>resign from the audit</b>.",
-"Where a service is allowed, the standard safeguards are: use a <b>separate team</b> of people who are not on the audit, and get an <b>independent review</b>."],
-ez:"A PIE asks its auditor to build its billing system. Could the output reach the accounts? Yes. So it is banned. No calculations, no safeguards, just no.",
-say:"For a public interest entity, a non-audit service which <b>might create a self-review threat cannot be provided</b>, regardless of materiality."},
+{k:"Stress", h:"Stress and its types",
+p:["<b>Stress is a physical, mental or emotional response to events that causes tension.</b> Plainly, <b>an outer force taking command over inner feelings</b>.",
+"<b>Eustress</b> is challenging but <b>manageable, and leads to growth</b>. <b>Distress</b> is difficult and <b>negative</b>. The difference is whether the person <b>feels able to cope</b>.",
+"<b>Acute</b> stress is short term and passes. <b>Chronic</b> stress lasts weeks or months, and you can get <b>so used to it you stop noticing</b>."],
+ez:"Two students, one exam. The prepared one feels eustress. The unprepared one feels distress.",
+say:"Two separate classifications: <b>eustress vs distress</b>, and <b>acute vs chronic</b>."},
 
-{k:"NAS", h:"Bookkeeping and internal audit",
-p:["<b>Accounting and bookkeeping</b>, including payroll and preparing the accounts.",
-"For a <b>PIE: banned</b>.",
-"For a non-PIE: only work that is <b>routine or mechanical</b>. That means the client sets the policies and codes the entries, and the firm just posts client approved figures. Use a separate team and get a review.",
-"<b>Internal audit.</b> For a PIE it is banned where it relates to internal controls over financial reporting, accounting systems, or material amounts.",
-"<b>In the UK, internal audit services are banned for every audited entity.</b>"],
-ez:"A small unlisted client sends invoices it has already coded, and the firm posts them. That is fine. Choosing the depreciation policy is judgement, so it is not.",
-trap:"UK is stricter than international on internal audit: banned for <b>all</b> audited entities, not just PIEs."},
+{k:"Stress", h:"Causes and cures",
+p:["<b>Organisational:</b> unfair pay · strict rules · poor communication · peer pressure · <b>role ambiguity</b> · <b>role conflict</b> · no participation.",
+"<b>Individual:</b> impatience, aggression, rigidity, constant time pressure, relocation.",
+"<b>Job:</b> monotony, unsafe conditions. <b>Extra-organisational:</b> inflation, technology, rapid social change.",
+"<b>Cures:</b> clear <b>communication</b> · <b>participation in decisions</b> · <b>independence, feedback and responsibility</b> · realistic goals · <b>decentralisation</b> · fair pay · <b>job rotation and enrichment</b> · safe environment · good hiring · <b>appreciation</b>."],
+ez:"Role ambiguity means not knowing your job. Role conflict means two instructions that contradict.",
+say:"Most cures work by <b>removing role ambiguity</b> and <b>increasing participation</b>."},
 
-{k:"NAS", h:"Tax services",
-p:["Tax work is fine until the firm's own figures land in the accounts the firm audits. Then it is checking itself.",
-"<b>Tax returns.</b> Usually acceptable. They are based on past information and the tax authority reviews them.",
-"<b>Tax calculations that go into the accounts.</b> PIE: <b>banned</b>. Non-PIE: separate team plus independent review.",
-"<b>Tax planning and advice.</b> Banned if the advice only works when a particular accounting treatment is used and the team doubts that treatment. Otherwise use safeguards and consider getting pre-clearance from the tax authority.",
-"<b>Tax disputes.</b> The firm cannot argue the client's case in a tribunal or court where the amounts are material. For a PIE, not at all."],
-ez:"The firm works out the client's tax charge. That number goes into the accounts. Then the firm audits those accounts. That is why the rule exists.",
-say:"The tax computation forms the basis of the <b>tax charge in the financial statements</b>, so auditing it means reviewing the firm's own work. That is a self-review threat."},
+{k:"QWL", h:"Quality of work life",
+p:["<b>QWL is the favourableness or unfavourableness of a job environment for people.</b> It is a <b>process by which an organisation responds to employee needs</b>, and it <b>varies by industry</b>.",
+"It aims to <b>humanise work</b> and meet <b>socio-psychological needs</b>.",
+"<b>Improve it by:</b> pay and job stability · tackling <b>occupational stress</b> · <b>health programmes</b> · <b>alternative schedules</b> · recognition · a <b>grievance procedure</b> · <b>seniority and merit in promotion</b> · permanent employment.",
+"<b>Benefits:</b> fair pay · safe conditions · <b>chance to use and develop capacities</b> · <b>career growth</b> · <b>social integration</b> · <b>job security</b>."],
+ez:"Two jobs can pay the same and have completely different quality of work life.",
+say:"QWL means <b>humanising work</b> and meeting <b>socio-psychological needs</b>."},
 
-{k:"NAS", h:"IT, valuations, corporate finance, legal, loaned staff",
-p:["<b>IT systems.</b> If the firm builds the system that produces the numbers, it ends up auditing its own system. PIE: banned. Non-PIE: separate team, and the client makes and owns every decision.",
-"<b>Valuations.</b> A valuation is an opinion of what something is worth. Banned if it is <b>very subjective and material</b> to the accounts. For a PIE, banned wherever self-review could arise.",
-"<b>Corporate finance.</b> The firm must never <b>promote, trade in or underwrite</b> the client's shares. Underwriting means promising to buy any shares the public does not. You cannot sell the shares and then audit the company. Also banned: advice that only works if the accounts are prepared a certain way.",
-"<b>Legal services.</b> Never act as the client's <b>general counsel</b>, their chief in-house lawyer. Never argue their case where the amounts are material.",
-"<b>Loaned staff.</b> Only for a <b>short period</b> (UK: under three months), with <b>no management decisions</b>, and the client supervises them. Back at the firm they cannot audit the work they did there."],
-ez:"Valuing a brand at roughly £10m is subjective and material, so it is banned. Valuing something with a formula set by law is fine, with a separate team and a review.",
-say:"For each service: name the threat, state the PIE or non-PIE rule, then give the safeguard: <b>separate team plus independent review</b>."},
+{k:"QWL", h:"Workplace violence and harassment",
+p:["The main QWL issue is <b>workplace violence</b>. <b>Major:</b> physical attacks, anger related accidents, rape, murder. <b>Minor:</b> violent arguments, verbal abuse, property damage, vandalism.",
+"<b>Sexual harassment</b> is <b>sex discrimination in the workplace</b>: <b>unwelcome sexual advances, requests for sexual favours, and other verbal or physical conduct of a sexual nature</b>. Victims may sue under <b>Title VII of the Civil Rights Act 1964</b>.",
+"It damages <b>work and private life · working relations · morale · productivity · reputation · profitability and market value</b>.",
+"<b>Measures:</b> instruct staff on dealing with the opposite gender (used by <b>Wipro</b>) · a <b>harassment cell headed by both men and women</b> · <b>workshops and training</b>."],
+ez:"The key word is unwelcome. It is judged by the effect on the recipient, not the intention.",
+say:"Note the harm goes beyond the individual: <b>morale, productivity, reputation, market value</b>."},
 
-{k:"Confidentiality", h:"Confidentiality: when you can talk",
-p:["Default: client information stays inside the firm. You need the client's <b>specific permission</b> to share it.",
-"The duty <b>never ends</b>. Losing the client, resigning or changing jobs does not release you.",
-"There are three exceptions.",
-"<b>1. The law requires it.</b> A court order, or reporting crimes such as money laundering.",
-"<b>2. The client agrees</b> and the law allows it.",
-"<b>3. There is a professional duty or right.</b> An ACCA quality review or investigation, defending yourself in a claim, or complying with standards.",
-"<b>Public interest disclosure.</b> If staying silent would let the public be harmed, you may report it. Consider how big the harm is, who is affected, whether it will happen again, how serious it is, and why the client will not act. Take <b>legal advice</b> first. You are protected if you report to a proper authority, in good faith, without malice."],
-ez:"Police arrive with a court order: hand over the records. A journalist calls to confirm a rumour: say nothing, today and in ten years.",
-say:"There is <b>no legal or professional duty</b> to disclose here, so disclosure would require the client's <b>specific consent</b>."},
+{k:"Counselling", h:"Employee counselling",
+p:["<b>Counselling is a scientific and systematic interaction between an expert and someone needing guidance.</b>",
+"<b>It does not mean giving advice.</b> It creates a supportive environment so the person <b>solves their own problem</b>.",
+"It is <b>talk therapy</b> with a <b>non-judgmental counsellor</b>, helping shift perception, thinking and decisions, and <b>choose without fear of rejection</b>.",
+"Types: educational · career · conflict · mental health · rehabilitation · relationship · grief · substance abuse · spiritual."],
+ez:"Advice tells you what to do. Counselling helps you work out what to do.",
+say:"<b>Counselling does not involve giving advice.</b> That sentence is the mark."},
 
-{k:"Conflicts", h:"Conflicts of interest",
-p:["A conflict arises when the firm acts for two parties whose interests clash: competitors, two companies that trade with each other, two sides of a lawsuit, or the buyer and seller in the same deal.",
-"It threatens <b>objectivity</b> and <b>confidentiality</b>.",
-"What to do. <b>Tell both clients about the conflict and get their consent to act.</b>",
-"Then: use <b>separate teams and separate partners</b>. Put information barriers in place: restricted file access, separate offices, signed confidentiality agreements, training. Have a senior independent person review key judgements.",
-"If consent is refused, or the safeguards cannot prevent harm to a client, <b>refuse or end one of the engagements</b>."],
-ez:"The firm audits two rival drinks companies. Both must be told and both must agree. Then different partners, different teams, files kept apart.",
-say:"The firm must <b>disclose the nature of the conflict</b> to the affected clients and <b>obtain their consent to act</b>."},
+{k:"Counselling", h:"Benefits of counselling",
+p:["<b>For the organisation:</b> problems get solved · <b>better decisions</b> · a <b>new perspective</b> · <b>less absenteeism</b> · <b>fewer resignations and terminations</b>, which cuts <b>hiring and training costs</b> · <b>smoother coordination</b>.",
+"<b>For the individual:</b> they <b>understand and help themselves</b> · get <b>alternative solutions</b> · <b>cope with stress</b> · overcome <b>personal weakness and emotional irritants</b> · come out with <b>refined behaviour</b>."],
+ez:"Retention is the money argument. Keeping one employee saves the cost of hiring and training a replacement.",
+say:"Two headings: <b>organisation</b> and <b>individual</b>. Never one list."},
 
-{k:"ISA 250", gap:1, h:"Laws and regulations: the two categories",
-p:["ISA 250 splits laws into two groups, and the auditor does different work for each.",
-"<b>Group 1: laws that directly affect the numbers.</b> Tax law, company law, the financial reporting framework. The auditor must get <b>sufficient appropriate evidence that the client complied</b>.",
-"<b>Group 2: laws that do not touch the numbers but are fundamental to the business.</b> Operating licences, environmental rules. The auditor does <b>limited procedures only</b>: <b>ask management</b> whether the company complies, and <b>read the correspondence with regulators</b>.",
-"<b>The auditor is not responsible for preventing non-compliance.</b> Management is, overseen by those charged with governance. Management does this through codes of conduct, monitoring the law, internal controls, training, a compliance function and a register of relevant laws."],
-ez:"Tax law changes the numbers, so get hard evidence. A restaurant's hygiene licence never touches the ledger, but losing it closes the business. So just ask management and read the inspector's letters.",
-say:"For laws with a <b>direct effect</b> on the financial statements the auditor obtains sufficient appropriate evidence of compliance. For other laws the auditor performs <b>limited procedures</b> only."},
+{k:"Wellness", h:"Employee wellness programmes",
+p:["<b>EWPs</b>, or <b>health promotion programmes (HPPs)</b>, are activities ensuring health and fitness. <b>Wellness is more than the absence of disease.</b>",
+"<b>O'Donnell's three levels.</b> <b>Level 1:</b> educational only. <b>Level 2:</b> direct change, through supervised exercise and fitness centres. <b>Level 3:</b> <b>institutionalised wellness</b>.",
+"<b>Six areas:</b> physical · emotional · <b>financial</b> · social · occupational · intellectual."],
+ez:"Level 1 is a poster. Level 2 is a gym with a trainer. Level 3 is when wellness is simply how the firm runs.",
+say:"Quote <b>O'Donnell's three levels</b> and name all <b>six areas</b>."},
 
-{k:"ISA 250", h:"When you find non-compliance",
-p:["First, understand what happened and work out the effect on the accounts: fines and penalties, <b>contingent liabilities</b>, or even going concern.",
-"Procedures. Ask management about likely <b>penalties</b>. Read <b>correspondence with the regulator</b>. Read <b>board minutes</b>. Ask the company's <b>legal advisers</b>. Get <b>written representations</b> covering all known or suspected non-compliance.",
-"Reporting. Tell management and those charged with governance. If management is involved, tell the <b>audit committee</b>. If the effect on the accounts is material, <b>modify the opinion</b>.",
-"Consider whether you have a legal duty to report outside the company. In the UK, auditors of regulated entities report matters of material significance <b>directly to the regulator</b>."],
-ez:"The client dumped waste illegally. Is there an unrecorded fine? A missing contingent liability? Read the regulator's letters and the board minutes, then get written representations.",
-say:"<b>Resigning is not a substitute for reporting.</b> If there is a duty to report, resigning does not remove it.",
-trap:"Non-compliance does not mean automatic resignation. Investigate, report properly, and only consider resigning if management's integrity is in doubt."},
-
-{k:"NOCLAR", h:"NOCLAR",
-p:["NOCLAR is the Code's guidance for when an accountant finds or suspects <b>non-compliance with laws and regulations</b>.",
-"The steps. <b>Understand</b> what happened. <b>Discuss</b> it with management and those charged with governance and push them to act. <b>Assess their response</b>: was it quick, properly investigated, disclosed? Then decide whether <b>further action</b> is needed, using the reasonable and informed third party test.",
-"Further action can include reporting to an authority <b>even where there is no legal duty</b>, or resigning. If the harm is about to happen and is serious, you may report first.",
-"Why it exists: accountants used to stay silent and blame confidentiality while scandals grew.",
-"A previous auditor must give a proposed new auditor the relevant facts if asked."],
-ez:"You find the client paying bribes to win contracts and the board does nothing. NOCLAR means silence is not your only option. You can consider going to the authorities.",
-say:"NOCLAR guidance permits disclosure to an appropriate authority <b>in the public interest</b>, despite the duty of confidentiality."},
-
-{k:"ISA 240", gap:1, h:"Fraud: who is responsible",
-p:["<b>Fraud is intentional.</b> It uses deception to get an unfair or illegal advantage. Error is unintentional. Intent is the difference.",
-"Two kinds matter: <b>fraudulent financial reporting</b> and <b>misappropriation of assets</b>, which means theft.",
-"<b>Management and those charged with governance are primarily responsible</b> for preventing and detecting fraud. They do this with a culture of honesty, fewer opportunities, real consequences, and good controls.",
-"<b>The auditor gets reasonable assurance, not absolute assurance</b>, that the accounts are free from material misstatement, whether from fraud or error.",
-"Fraud is harder to find than error because it is <b>hidden, sometimes involves collusion, and can be sophisticated</b>.",
-"The auditor must: apply <b>professional scepticism</b>, hold a <b>team discussion</b> about how fraud could happen here, ask <b>management, internal audit and those charged with governance</b>, treat <b>revenue recognition as a fraud risk</b> unless there is a reason not to, and treat <b>management override of controls as a significant risk on every audit</b>."],
-ez:"Management builds the locks and alarms. The auditor checks a sample of the doors. If a clever thief with inside help still gets in, that is not automatically the auditor's fault.",
-say:"The primary responsibility for the <b>prevention and detection of fraud</b> rests with management and those charged with governance. The auditor obtains <b>reasonable assurance</b> that the financial statements are free from material misstatement.",
-trap:"In a responsibilities question write <b>two blocks</b>: management first, auditor second."},
-
-{k:"ISA 240", h:"Fraud procedures and reporting",
-p:["Because management override is always a significant risk, three procedures are done on every audit.",
-"Test <b>journal entries</b>, especially at the period end, plus unusual ones during the year.",
-"Review <b>estimates for bias</b>, including looking back at last year's judgements to see how they turned out.",
-"Examine <b>significant unusual transactions</b> outside the normal course of business.",
-"Also add some <b>unpredictable</b> procedures so the client cannot prepare for them.",
-"<b>Written representations.</b> Management confirms it is responsible for controls to prevent fraud, and has told you about its fraud risk assessment, all known or suspected fraud, and all allegations of fraud.",
-"Reporting. Tell the <b>right level of management</b>. If management is involved, tell <b>those charged with governance</b>. If you doubt their integrity, get <b>legal advice</b>. If the fraud is material and uncorrected, <b>modify the opinion</b>. In the UK, if the client will not investigate, tell the relevant authority."],
-ez:"A finance director inflating profit does not send a memo. They post a journal entry late on a Friday. That is why journals get tested.",
-say:"Journal entries, estimates and unusual transactions are tested on every audit because <b>management override of controls is a significant risk</b>."},
-
-{k:"Liability", gap:1, h:"Negligence, Caparo and Bannerman",
-p:["The <b>client</b> sues under contract, using the engagement letter.",
-"A <b>third party</b> must sue in negligence and prove three things. The auditor <b>owed a duty of care</b>. The auditor <b>breached</b> the standard of care. The claimant <b>suffered loss as a direct result</b>.",
-"A duty of care needs a <b>special relationship</b>. The auditor knew, or should have known, that this person or group would rely on the accounts. They did rely on them. And they would have acted differently if the accounts had been right.",
-"<b>Caparo v Dickman (1990).</b> The auditor owes a duty to the <b>shareholders as a body</b>. Not to individual shareholders. Not to the public buying shares.",
-"<b>RBS v Bannerman (2002).</b> The auditor knew the bank would use the accounts for lending, and gave <b>no disclaimer</b>. So a duty existed. This is why UK audit reports now include a disclaimer paragraph."],
-ez:"An investor reads the accounts, buys shares and loses money. Under Caparo, no duty is owed to them. A bank the auditor knew was relying on the accounts, with no disclaimer given, is Bannerman: duty owed.",
-say:"Following <b>Caparo</b>, the auditor owes a duty of care to the shareholders <b>as a body</b>, not to individual investors or third parties, unless the auditor knew of their reliance and gave no disclaimer (<b>Bannerman</b>)."},
-
-{k:"Liability", h:"Defending claims and limiting liability",
-p:["The best defence, from <b>Lloyd Cheyham</b>: show the work <b>followed auditing standards</b> and the <b>working papers</b> prove the judgements were properly considered.",
-"The warning, from <b>ADT v BDO</b>: a partner verbally confirmed the accounts to a known bidder. That created a duty. It cost £65m.",
-"Ways to limit exposure. Use an <b>engagement letter</b> that defines the firm's duties. Add a <b>Bannerman disclaimer</b>. Restrict who can use each report. <b>Screen clients</b> before accepting them. Do <b>good quality work</b>. Hold <b>professional indemnity insurance</b>. Become an <b>LLP</b>. Agree a <b>liability cap</b>, which is allowed under the Companies Act 2006 with shareholder approval.",
-"The <b>expectation gap</b> is the difference between what the public thinks auditors do and what they actually do. Three parts: the <b>knowledge gap</b> (public misunderstanding), the <b>performance gap</b> (standards not clear enough), and the <b>evolution gap</b> (what audit could become)."],
-ez:"A firm gets sued and wins by opening its files: here is the work, done to the standards, and here is every judgement written down. No working papers means no defence.",
-say:"Compliance with <b>ISAs</b> and documented professional judgement is strong evidence that <b>due skill and care</b> was exercised."},
-
-{k:"Money laundering", gap:1, h:"Money laundering",
-p:["This is missing from your notes completely, and it is the heart of the Clean Co case.",
-"<b>Money laundering</b> is hiding where criminal money came from so it looks legitimate.",
-"Three stages. <b>Placement</b>: the dirty cash enters the financial system. <b>Layering</b>: it moves through many transactions so the trail is hard to follow. <b>Integration</b>: it comes back out looking clean.",
-"Three offences. <b>Money laundering</b> itself. <b>Failure to report</b> a suspicion. <b>Tipping off</b>, which means warning the suspect.",
-"What the firm must have. A <b>money laundering reporting officer (MLRO)</b> who is senior and experienced. <b>Internal reporting lines</b> and a standard report form: the suspect's name, the amounts, the reasons with evidence, and where the money is. <b>Customer due diligence</b>. <b>Record keeping</b>. Staff <b>training</b>.",
-"If you suspect laundering, report it to the <b>MLRO as soon as possible</b>. The MLRO considers it, documents the decision, and decides whether to report to the authorities."],
-ez:"Drug money goes through a car wash till (placement), then through five accounts in three countries (layering), then buys a flat (integration).",
-say:"Reporting a suspicion of money laundering is a <b>legal duty that overrides confidentiality</b>. Telling the client would be <b>tipping off</b>, which is a criminal offence.",
-trap:"Never write “resign and explain the suspicions to the client”. That <b>is</b> tipping off. Real candidates lost marks doing exactly this."}
+{k:"Wellness", h:"Wellness in practice",
+p:["Five low cost routines: <b>meditation</b> space · <b>exercise</b> memberships · <b>cushion breaks</b> (library, cafeteria, pet care) · <b>social connection</b> (lunches, <b>pot luck</b> meals, picnics) · <b>futuristic goals</b> (sports, planting drives, charity).",
+"Also: <b>operational training</b> · <b>financial risk management</b> advice · <b>employee assistance</b> · <b>paramedic services</b> · <b>smoking cessation</b> · <b>stress reduction</b>.",
+"<b>Benefits:</b> more <b>productivity</b> · high <b>morale</b> · better <b>recruitment and retention</b> · less <b>absenteeism</b> · lower <b>health risks</b> · <b>camaraderie</b>."],
+ez:"The list is deliberately cheap. Most of it costs time and space, not money.",
+say:"Learn the <b>six benefits</b>. They close any wellness answer."}
 ]}
 ];
 
-/* =====================================================================
-   NOTES — Maria's handwritten notebook (12 photos), page by page,
-   checked against the study texts. gap:1 = something to write back in.
-===================================================================== */
-const NOTES=[
-{u:"Her notebook", un:"Maria's notebook — checked & corrected", screens:[
+const NOTES=[];
+const CASES=[];
 
-{k:"Notebook", h:"Page: Regulation of the profession + IFAC",
-p:["Your notes have this right: scandals → global changes — <b>IAASB's ISAs</b> adopted worldwide, <b>IESBA's Code of Ethics</b>, <b>Sarbanes-Oxley 2002 → PCAOB</b> (standards for listed entities + inspections of audit firms), <b>PIOB 2005</b> overseeing IFAC's standard-setting.",
-"IFAC page is solid too: formed <b>1977</b>, New York, 180+ member bodies including ACCA; mission = <b>public interest + high-quality standards</b>; structure = <b>Council</b> (one rep per member body, meets yearly, elects the board) → <b>Board</b> (policy) → <b>Nominating Committee</b>."],
-say:"Worth adding in the margin: IFAC's three criticisms — <b>funded by the profession</b> (self-regulation), <b>national interests</b> slow adoption, and the big firms <b>eclipse</b> the member bodies."},
-
-{k:"Notebook", h:"Page: Corporate governance + the six principles",
-p:["Your definition is word-perfect: <b>the system of rules, practices and processes by which a company is directed and controlled</b> — and the OECD framing of relationships between management, board, shareholders and stakeholders.",
-"Scandal causes listed correctly: manipulate the share price · disguise poor results · extract funds · raise finance fraudulently.",
-"Six OECD principles and the five UK Code sections both match the study text. Nothing to fix on this page."]},
-
-{k:"Notebook", h:"Page: Code 1 & 2 — leadership + division of responsibilities",
-p:["Code 1 highlights all check out: culture assessed by the board · <b>confidential anonymous whistleblowing</b> · workforce engagement via a <b>workforce director, advisory panel, or designated NED</b> · the <b>20% vote-against → explain</b> provision · minute unresolved director concerns.",
-"Code 2: chair leads the board, <b>independent on appointment</b>, information flow; <b>CEO ≠ chair</b> and a CEO cannot become chair of the same company; senior independent director as sounding board; FTSE 100 limit of <b>one NED role</b> for full-time executives."],
-trap:"Your page says <b>“at least 50% independent NEDs.”</b> The provision is: at least half the board <b>excluding the chair</b>. Write those three words in — markers look for them.", gap:1},
-
-{k:"Notebook", h:"Page: Code 3 — composition, succession, evaluation",
-p:["All four of your numbered points are right: nomination committee with a <b>majority of independent NEDs</b> and the <b>chair stepping out when their successor is chosen</b>; <b>open advertising / search consultancy</b>; <b>annual re-election of all directors</b>; chair capped at <b>9 years with limited extension for succession planning</b>; FTSE 350 <b>external board evaluation at least every 3 years</b>."],
-say:"One precision to pencil in: the chair's 9 years run from <b>first appointment to the board</b> — a NED promoted to chair carries their old years with them."},
-
-{k:"Notebook", h:"Page: Code 4 & 5 — audit committee mandate + remuneration",
-p:["Your three Code-4 layers are a good compression: <b>mandate</b> (independent NEDs, minimum 3 or 2 for smaller companies, board chair excluded, one member with <b>recent and relevant financial experience</b>) → <b>going concern</b> (state the basis + material uncertainties, at least <b>12 months</b>) → <b>emerging risks</b> (robust assessment + <b>annual review</b> of risk management and internal control).",
-"Code 5 pages match too: pay aligned to <b>purpose, values, long-term strategy</b>; <b>no director sets their own pay</b>; committee of <b>3+ independent NEDs</b>, board chair a member only if independent on appointment and <b>never its chair</b>; notice periods <b>one year or less</b>; NED pay excludes performance shares; pensions aligned with the workforce."],
-trap:"Your Step 3 says “clawbacks” for everything. Split it: <b>malus</b> cuts a bonus <b>before it vests</b>; <b>clawback</b> recovers what was <b>already paid</b>. Contracts need both — that distinction is a mark.", gap:1},
-
-{k:"Notebook", h:"Page: your audit committee “balance sheet”",
-p:["Keep this table — it is a genuinely good mnemonic. <b>Assets:</b> public and shareholder confidence · audit-process efficiency · quality of financial reporting · regulatory compliance · fewer management–auditor conflicts · stronger governance overall.",
-"<b>Liabilities:</b> NEDs may lack deep, current sector skills · committees get <b>overburdened</b> with complex compliance · responsibilities keep expanding with no single prime purpose · <b>cost</b> of highly qualified independent NEDs."],
-say:"In the exam, pick the two assets and two liabilities that fit <b>the scenario company</b> and say why — the table is your menu, not your answer."},
-
-{k:"Notebook", h:"Page: ethical framework + the five principles",
-p:["Principles-based vs rules-based: your two columns are exactly the study text — spirit + judgement + flexible + cross-border vs clearly defined but needs updating, invites narrow interpretation, can never cover everything.",
-"Five principles all present and correctly defined: <b>integrity · objectivity · professional competence and due care · confidentiality · professional behaviour</b>.",
-"Pressure-to-breach page is complete: who applies it, the four example pressures, and the safeguard ladder ending in <b>ACCA advice → legal advice</b>."]},
-
-{k:"Notebook", h:"Page: threats, significance, safeguards",
-p:["The five threats are defined correctly, the <b>management-responsibility activities</b> list is complete (authorising transactions, deciding which recommendations to implement, responsibility for FS and controls…), and your four <b>significance factors</b> — value, seniority, impact on the firm, materiality — are the examiner's own.",
-"Your per-threat safeguard lists for <b>self-interest</b> (transparency, independent oversight, separation of duties), <b>self-review</b> (independent reviews, segregation, rotational assignments) and <b>familiarity</b> (rotation, independent review, clear boundaries, training) are fine."],
-trap:"Two fixes. Your notebook cites the FRC <b>“Revised Ethical Standard 2019”</b> — the current one is the <b>Revised Ethical Standard 2024</b>. And your heading <b>“Safeguards → Intimidation Threat” has nothing under it</b> — the next page fills it.", gap:1},
-
-{k:"Notebook", gap:1, h:"The blank heading: intimidation safeguards",
-p:["Write these under that empty heading: <b>consult those charged with governance / the audit committee</b> · <b>remove the pressured individual</b> from the engagement · <b>independent second-partner or engagement quality review</b> of the affected judgements · <b>document the pressure and the firm's response</b> · take <b>legal advice</b> · ultimately <b>resign</b> if the threat cannot be reduced."],
-say:"“The matter should be reported to <b>those charged with governance</b>, the affected judgements <b>independently reviewed</b>, and the events <b>documented</b>; if the threat remains significant the firm should not continue.”"},
-
-{k:"Notebook", h:"Page: laws & regulations (ISA 250)",
-p:["What you have is right: the objective (reasonable assurance the FS are free from material misstatement), why non-compliance matters (<b>unrecorded liabilities, undisclosed contingent liabilities, going concern</b>), and the management-vs-auditor responsibility split with management's tools (procedures, controls, ethical culture, trained staff, legal advisers)."],
-trap:"The notebook never reaches ISA 250's <b>two categories</b> — the heart of every answer: laws with a <b>direct effect</b> on FS amounts → obtain <b>sufficient appropriate evidence of compliance</b>; other laws fundamental to the business → <b>limited procedures only</b> (enquire of management + inspect regulator correspondence). And underline: the auditor is <b>not responsible for preventing</b> non-compliance.", gap:1},
-
-{k:"Notebook", h:"Page: fraud (ISA 240) + the empty negligence branch",
-p:["Your fraud page is right as far as it goes: <b>intent</b> separates fraud from error, the misstatement definition, the two categories (<b>fraudulent financial reporting / misappropriation of assets</b>), and management's full prevention list.",
-"But it stops at management. Add the auditor's side: <b>reasonable — not absolute — assurance</b> · professional scepticism · <b>engagement-team fraud discussion</b> · enquiries of management, internal audit and TCWG · <b>revenue recognition = presumed fraud risk</b> · <b>management override = significant risk on every audit</b> (journals, estimates, unusual transactions) · written representations.",
-"Your liability tree draws three branches — laws & regulations, fraud & error, <b>professional liability & negligence</b> — but the negligence branch was never written: <b>duty of care + breach + loss</b>, <b>Caparo</b> (shareholders as a body), <b>Bannerman</b> (knew + no disclaimer), and the protections — engagement letter, disclaimer, <b>PII, LLP, liability caps</b>."],
-trap:"Also missing from the notebook entirely: <b>money laundering</b> — stages, offences (including tipping off), the MLRO. It is the core of the Clean Co case; the Unit 2 lessons and the ★ deck cover it.", gap:1},
-
-{k:"Notebook", h:"Verdict on the notebook",
-p:["Overall: your Unit 1 governance pages and Unit 2 ethics framework are <b>accurate and well structured</b> — the balance-sheet table and the Code 1–5 numbering are good personal systems. Keep using them.",
-"Five things to physically write back in: <b>1.</b> “excluding the chair” on the NED provision. <b>2.</b> malus vs clawback. <b>3.</b> the intimidation safeguards under the blank heading. <b>4.</b> ISA 250's two categories + the auditor side of ISA 240. <b>5.</b> a money laundering page. The Ethical Standard reference is now <b>2024</b>, not 2019."],
-say:"Fixing the paper notebook matters: she revises from it in the exam hall queue — it must not contradict what the site taught her."}
-]}
-];
-</script>
-<script>
-"use strict";
-/* =====================================================================
-   DRILL CONTENT
-===================================================================== */
 const DECKS=[
 
-/* ---------------- UNIT 1 ---------------- */
-{u:"Unit 1",un:"Regulation, governance & audit committees",n:"Regulation & the global bodies",cards:[
-{t:"Why",q:"Why do assurance services exist?",a:["They give an <b>independent opinion</b> on someone else's numbers.","People risk money on those numbers. Banks lend, investors buy shares, suppliers give credit. They cannot check the books themselves."]},
-{t:"Why",q:"Why did the profession stop regulating itself?",a:["Big companies collapsed: Enron, Wirecard, Carillion.","Rules written by the profession, for the profession, stopped being credible. Independent regulators took over."]},
-{t:"Define",q:"What is IFAC? When was it formed?",a:["The <b>International Federation of Accountants</b>. The world body for the profession.","Formed <b>1977</b>. Based in New York. Over 180 member bodies, including the <b>ACCA</b>.","Its mission is to serve the <b>public interest</b> and promote high quality standards."]},
-{t:"Bodies",q:"Which two IFAC boards must you know, and what does each write?",a:["<b>IAASB</b> writes the <b>ISAs</b>, the auditing standards.","<b>IESBA</b> writes the <b>International Code of Ethics</b>."]},
-{t:"Bodies",q:"What did Sarbanes-Oxley create, and what does it do?",a:["The <b>PCAOB</b>.","It sets audit standards for listed companies in the US and <b>inspects audit firms</b>."]},
-{t:"Critique ★",q:"Give three criticisms of IFAC as a regulator.",a:["It is <b>funded by the profession</b> it regulates. So it is still self-regulation.","<b>National interests</b> slow down adoption of the standards.","The <b>biggest firms</b> have more power than the member bodies."]},
-{t:"Apply",q:"Over 100 countries use ISAs. Why does audit quality still differ?",a:["Countries <b>change the standards to fit local law and custom</b>.","Same standard name, different requirements. So quality still varies."],hint:"Harmonisation needs adoption <b>without local changes</b>. That has not happened."},
-{t:"Cases",q:"Which audit procedure was missed at Wirecard?",a:["<b>Bank confirmation</b> of the cash.","EY never confirmed €1.9bn directly with the bank. It is a basic procedure and would have found the fraud years earlier."]}
+/* ================= UNIT 1 ================= */
+{u:"Unit 1",un:"HRM concepts",n:"HRM: meaning & significance",cards:[
+{t:"Define ★",q:"How does Megginson define human resources?",a:["<b>Nationally:</b> the knowledge, skills, creative abilities, talents and attitudes in the population.","<b>In a firm:</b> the inherent abilities, acquired knowledge and skills of its employees."]},
+{t:"Define ★",q:"How does Flippo define HRM?",a:["The <b>planning, organizing, directing and controlling</b> of the <b>procurement, development, compensation, integration, maintenance and separation</b> of human resources.","To achieve <b>individual, organizational and social</b> objectives."],hint:"4 management functions, 6 HR functions, 3 objectives."},
+{t:"Define",q:"How does the NIPM define personnel management?",a:["The part of management <b>concerned with people at work and their relationships</b> within an enterprise.","It aims to build an effective organisation with regard for <b>well-being</b>."]},
+{t:"List ★",q:"What are the three kinds of significance of HRM?",a:["<b>Organizational</b>, <b>social</b> and <b>professional</b>."],hint:"Use these as three headings in any significance answer."},
+{t:"List",q:"Give the organizational significance of HRM.",a:["<b>Use people effectively</b> and change their attitude to work.","<b>Develop</b> them to meet job demands.","<b>Recruit and retain</b> so the right people are available."]},
+{t:"List",q:"Give the social significance of HRM.",a:["Balance <b>jobs and job seekers</b>.","Provide productive work giving <b>socio-psychological satisfaction</b>.","<b>Use capabilities</b> and match them with rewards.","<b>Eliminate wasteful practices.</b>"]},
+{t:"List",q:"Give the professional significance of HRM.",a:["<b>Develop people continuously.</b>","Maintain their <b>dignity</b> at work.","Provide a good <b>physical and social environment</b>."]},
+{t:"List",q:"What four ideas make up the concept of HRM?",a:["People can <b>take up any challenge</b>.","They can be <b>trained</b> to work efficiently.","The right <b>climate</b> raises efficiency.","<b>Environment and liberties</b> create a congenial atmosphere."]},
+{t:"List ★",q:"Name the seven eras in the development of HRM.",a:["<b>Trade Union Movement</b> → <b>Social Responsibility</b> → <b>Scientific Management</b> → <b>Human Relations</b>.","<b>Behavioural Science</b> → <b>Systems Approach</b> → <b>Contingency Approach</b>."]}
 ]},
 
-{u:"Unit 1",un:"Regulation, governance & audit committees",n:"UK Code — board & NEDs",cards:[
-{t:"Define ★",q:"Define corporate governance, word for word.",a:["<b>The system of rules, practices and processes by which a company is directed and controlled.</b>"]},
-{t:"Rule",q:"Is the UK Code law? Who does it apply to?",a:["It is not law. It applies to <b>listed</b> companies.","Principles must be applied. Provisions work on <b>comply or explain</b>: depart from one and explain why in the annual report."]},
-{t:"List",q:"Name the five sections of the UK Code.",a:["<b>Board leadership and company purpose.</b>","<b>Division of responsibilities.</b>","<b>Composition, succession and evaluation.</b>","<b>Audit, risk and internal control.</b>","<b>Remuneration.</b>"]},
-{t:"Rule ★",q:"How much of the board must be independent NEDs?",a:["<b>At least half the board, excluding the chair.</b>"],hint:"<b>Excluding the chair.</b> Those three words are the mark."},
-{t:"Rule",q:"What does the Code say about the chair and chief executive?",a:["One person <b>cannot hold both roles</b>.","A chief executive <b>cannot later become chair</b> of the same company.","The chair must be <b>independent on appointment</b>."]},
-{t:"List ★",q:"When is a NED not independent? Give five triggers.",a:["Was an <b>employee</b> in the last 5 years.","Had a <b>material business relationship</b> in the last 3 years.","Gets <b>extra pay</b>: options, performance pay or a pension.","Has <b>close family ties</b> to advisers, directors or senior staff.","Holds <b>cross-directorships</b>.","<b>Represents a big shareholder.</b>","Has served <b>more than 9 years</b>."]},
-{t:"Rule",q:"Who is the senior independent director?",a:["An independent NED who acts as a <b>sounding board for the chair</b> and a route for shareholders.","They lead the yearly review of the chair's performance, held <b>without the chair present</b>."]},
-{t:"Rule",q:"What if 20% or more of votes go against a board recommendation?",a:["The company must explain <b>what it will do to find out why</b> shareholders voted that way."]},
-{t:"List",q:"Name the three ways a board can engage with the workforce.",a:["A <b>director appointed from the workforce</b>.","A <b>workforce advisory panel</b>.","A <b>designated NED</b>.","Staff must also be able to raise concerns <b>in confidence and anonymously</b>."]},
-{t:"Rule ★",q:"How often are directors re-elected? How long can the chair serve?",a:["<b>All directors are re-elected every year.</b>","The chair serves a maximum of <b>9 years from first joining the board</b>. It can be extended slightly to help plan a handover."],hint:"The clock starts when they <b>joined the board</b>, not when they became chair."}
+{u:"Unit 1",un:"HRM concepts",n:"Systems approach",cards:[
+{t:"Define ★",q:"What is a system, and what are its four features?",a:["A <b>group of inter-related elements</b> which are separate units.","<b>Inter-related in an orderly manner</b> · need <b>proper and timely communication</b> · interact · reach a <b>common goal</b>."]},
+{t:"Rule ★",q:"Why is a system more than the sum of its parts?",a:["Because of the <b>arrangement</b> of the parts.","So <b>the whole becomes greater than the sum total of the parts</b>."]},
+{t:"Define",q:"What is a subsystem, and what is a boundary?",a:["A <b>subsystem</b> is a part of a system, and on its own it has all the features of a system.","A <b>boundary</b> separates one system from another."]},
+{t:"Rule",q:"Are relationships in a social system fixed?",a:["<b>No.</b> They are <b>not natural, given or unalterable</b>.","A change in one part may affect others, depending on the relationship."]},
+{t:"List ★",q:"Name the features of HRM as a system.",a:["A <b>social system</b> and an <b>open system</b>.","<b>Adaptive · dynamic · probabilistic.</b>","<b>Multilevel, multidimensional, multivariable</b>, and an <b>integrated approach</b>."],hint:"Probabilistic means likely, not guaranteed. People are not machines."}
 ]},
 
-{u:"Unit 1",un:"Regulation, governance & audit committees",n:"UK Code — committees, controls & pay",cards:[
-{t:"Rule",q:"Who sits on the nomination committee, and what must the chair do?",a:["<b>Most members must be independent NEDs.</b>","The chair <b>leaves the room</b> when the committee discusses who will replace them.","Appointments must be <b>formal, rigorous and transparent</b>, using open advertising or a search consultancy."]},
-{t:"Rule",q:"What does the Code require on board evaluation?",a:["A <b>formal annual review</b> of the board, its committees, the chair and each director.","<b>FTSE 350</b> companies must use an <b>external evaluator at least every 3 years</b>, named in the annual report."]},
-{t:"Rule ★",q:"What is Provision 29 of the 2024 Code, and when does it start?",a:["The board must review how well the risk and internal control framework works, <b>at least once a year</b>.","It covers <b>all material controls</b>: financial, operational, reporting and compliance.","It starts for periods beginning on or after <b>1 January 2026</b>. The rest of the 2024 Code started 1 January 2025."]},
-{t:"Rule",q:"What must the board say about going concern and prospects?",a:["Whether the <b>going concern basis</b> is appropriate, and any material uncertainties, looking ahead <b>at least 12 months</b> from approving the accounts.","How it assessed the company's longer term <b>prospects</b>, over what period, and why that period."]},
-{t:"Rule",q:"Who sits on the remuneration committee?",a:["At least <b>three independent NEDs</b>.","The board chair <b>cannot chair it</b>, and can only be a member if they were independent on appointment.","<b>No director sets their own pay.</b>"]},
-{t:"Rule",q:"What is the rule on NED pay?",a:["It reflects <b>time and responsibility</b>.","It must <b>not include share options or performance related pay</b>. That would compromise independence."]},
-{t:"Define ★",q:"What is the difference between malus and clawback?",a:["<b>Malus</b> cuts or cancels a bonus <b>before it is paid</b>.","<b>Clawback</b> takes back money or shares <b>already paid</b>.","Contracts must include both. Carillion had neither."]},
-{t:"Rule",q:"How long must executive share awards be held? What about pensions?",a:["Share awards: a total vesting and holding period of <b>5 years or more</b>.","Pension contributions must be <b>in line with the workforce</b>.","Notice periods: <b>one year or less</b>."]},
-{t:"Apply",q:"How does good governance reduce audit risk?",a:["Better controls and more focus on reporting.","That lowers <b>control risk and inherent risk</b>. So the risk of material misstatement falls.","In the UK, the auditor of a listed company also reports on <b>compliance with the Code</b>."]}
+{u:"Unit 1",un:"HRM concepts",n:"Staffing & recruitment",cards:[
+{t:"Define",q:"What does the staffing subsystem cover?",a:["<b>Recruitment, selection and placement.</b>"]},
+{t:"List ★",q:"Give the principles of a recruitment policy.",a:["<b>Centralised</b> · fits the <b>personnel policy</b> · based on <b>merit</b> · matches the <b>job analysis</b>.","<b>Transparent and published</b> · a <b>mix of internal and external</b> · follows <b>statutory policy</b> · stays <b>flexible</b>."]},
+{t:"List",q:"Why does an organisation recruit externally?",a:["<b>Not enough qualified or experienced people</b> inside.","To bring in <b>specialised knowledge</b>.","To bring in people <b>exposed to successful units</b>."]},
+{t:"List ★",q:"Name the sources of external recruitment.",a:["<b>Campus</b> · <b>consultants</b> · <b>professional bodies</b> · <b>private agencies</b> · <b>employment exchange</b> · <b>trade unions</b>.","<b>Employee recommendations</b> · <b>solicited</b> and <b>unsolicited</b> applications."],hint:"Solicited = you asked. Unsolicited = they wrote in unprompted."}
 ]},
 
-{u:"Unit 1",un:"Regulation, governance & audit committees",n:"Audit committees",cards:[
-{t:"List ★",q:"What are the three objectives of an audit committee?",a:["Increase <b>public confidence</b> in published financial information.","Help directors meet their <b>financial reporting responsibilities</b>.","Strengthen the <b>independence of the external auditor</b>."]},
-{t:"Rule ★",q:"Who can sit on the audit committee?",a:["<b>Independent NEDs only.</b> At least <b>three</b>, or two for smaller companies.","The <b>board chair cannot be a member</b>.","At least one member needs <b>recent and relevant financial experience</b>.","As a group they need <b>knowledge of the company's sector</b>."]},
-{t:"List",q:"Give five things the audit committee does.",a:["Monitors the <b>integrity of the financial statements</b>.","Advises whether the annual report is <b>fair, balanced and understandable</b>.","Reviews <b>internal financial controls and risk systems</b>.","Monitors <b>internal audit</b>, or decides each year whether one is needed.","Recommends the external auditor's <b>appointment, removal and pay</b>.","Reviews auditor <b>independence</b> and sets the <b>non-audit services policy</b>."]},
-{t:"Rule",q:"How often does the committee meet? Which meeting excludes management?",a:["<b>At least three times a year.</b>","It meets the external and internal auditors <b>without management present at least once a year</b>."]},
-{t:"Rule",q:"What can the committee do if it cannot resolve a disagreement with the board?",a:["It can <b>report the issue to shareholders</b>.","Its chair also attends the <b>AGM</b> to answer questions."]},
-{t:"Rule ★",q:"How often must the audit be tendered, and the firm changed?",a:["<b>FTSE 350: tender at least every 10 years.</b>","<b>PIEs: change audit firm after 20 years.</b>"]},
-{t:"Rule",q:"Under the FRC Minimum Standard, how should the committee choose an auditor?",a:["On <b>quality</b>: independence, willingness to challenge, and technical skill.","<b>Not on price</b>, and not on how well they fit in culturally."]},
-{t:"Apply",q:"A listed company has no internal audit function. What must the committee do?",a:["<b>Consider every year whether one is needed</b> and recommend to the board.","The annual report must <b>explain why there is none</b> and how assurance is obtained instead."]},
-{t:"Eval",q:"Give two benefits and two drawbacks of an audit committee.",a:["Benefits: financial statements are more <b>credible</b>; the control environment is stronger because <b>internal audit reports to the committee</b>; fewer conflicts with auditors; finance is easier to raise.","Drawbacks: hard to <b>find suitable NEDs</b>; seen as policing management; NEDs buried in detail; <b>cost</b>."]},
-{t:"Apply",q:"Who reviews the written representation letter before signing?",a:["The <b>audit committee</b>.","It also investigates if the auditor resigns, and monitors how management responds to audit findings."]}
+{u:"Unit 1",un:"HRM concepts",n:"Training & development",cards:[
+{t:"List ★",q:"Give the objectives of training for workers.",a:["Know the <b>organisation</b>: its objectives, policies and procedures.","Increase <b>technical skill</b>.","Improve <b>aptitude and ability</b> on the job.","<b>Perform better and earn more.</b>"]},
+{t:"List",q:"Give the training objectives for supervisors and managers.",a:["<b>Supervisors:</b> better <b>management skill</b>, especially human relations and planning.","<b>Managers:</b> sharper intelligence, <b>conceptual skill</b>, ready for <b>higher responsibility</b>."]},
+{t:"List ★",q:"Name the on-the-job training methods.",a:["<b>Job instruction technology</b> · <b>coaching</b> · <b>mentoring</b>.","<b>Job rotation</b> · <b>apprenticeship</b> · <b>committee assignments</b>."]},
+{t:"List ★",q:"Name the off-the-job training methods.",a:["<b>Lectures and conferences</b> · <b>vestibule training</b>.","<b>Simulation exercises</b>: management games, case study, role playing, in-basket.","<b>Sensitivity training</b> · <b>transactional training</b>."]},
+{t:"Define",q:"What is vestibule training?",a:["Training on a <b>replica of the real workplace and equipment</b>.","So nobody has to learn on the real job."]}
 ]},
 
-{u:"Unit 1",un:"Regulation, governance & audit committees",n:"UK reform & the FRC",cards:[
-{t:"Reform ★",q:"What did Kingman say about the FRC, and what did he propose?",a:["The FRC is <b>not fit for purpose</b> and needs rebuilding.","Replace it with <b>ARGA</b>, a regulator with <b>statutory powers and statutory funding</b>.","The old levy funding made the FRC <b>too close to the firms it regulated</b>."]},
-{t:"Reform",q:"Give three Kingman recommendations besides creating ARGA.",a:["Auditors should have a duty to <b>report serious viability concerns</b>.","ARGA should be able to <b>recommend shareholder action</b>, such as removing senior staff.","ARGA should <b>enforce more actively</b>, and improve how it recruits."]},
-{t:"Reform ★",q:"Name four Brydon proposals.",a:["Add <b>professional suspicion</b> to scepticism.","The auditor reports on the directors' <b>section 172 statement</b>.","A <b>Resilience Statement</b> and an Audit and Assurance Policy.","<b>CEO and CFO sign off internal controls</b>, like Sarbanes-Oxley."]},
-{t:"Bodies",q:"What does the FRC do today? Name four things.",a:["Issues <b>ISAs (UK)</b> and the <b>Ethical Standard</b>.","Owns the <b>UK Corporate Governance Code</b> and the Stewardship Code.","Runs the <b>Audit Quality Review</b>: big firms yearly, smaller firms every three years.","Runs <b>enforcement</b> for public interest cases."]},
-{t:"Rule ★",q:"What are the UK small company audit exemption limits?",a:["Turnover <b>£10.2m or less</b>.","Gross assets <b>£5.1m or less</b>.","<b>50 employees</b> or fewer.","Meet <b>two of the three</b> and no audit is required. A voluntary audit is still allowed."]},
-{t:"Cases",q:"Why is Carillion the standard governance failure example?",a:["Second biggest UK contractor. Collapsed in 2018 with <b>£1.5bn of debt</b>.","Directors kept their bonuses because clawback only applied to <b>gross misconduct</b>.","It links weak governance, bad pay design and audit criticism in one story."]},
-{t:"Exam",q:"Where do you check what is examinable for current issues?",a:["The ACCA <b>examinable documents list</b>.","Recent <b>technical articles</b> from the examining team."]}
+{u:"Unit 1",un:"HRM concepts",n:"Wages, incentives & motivation",cards:[
+{t:"List ★",q:"Give the principles of a wage plan.",a:["Linked to <b>productivity</b> · matches <b>skill and job requirement</b> · has an <b>incentive element</b>.","Set by <b>job evaluation</b> · includes a <b>guaranteed minimum wage</b>.","<b>Comparable</b> with similar industries · <b>attracts talent</b> · stays <b>flexible</b>."]},
+{t:"Define ★",q:"Distinguish wages, salaries, time wage rate and real wages.",a:["<b>Wages:</b> hourly or piece rate, paid to workers.","<b>Salaries:</b> monthly, paid to staff and executives.","<b>Time wage rate:</b> payment by time.","<b>Real wages:</b> what the money can actually buy."]},
+{t:"Rule",q:"What are the two classifications of wage payment plans?",a:["<b>Non-incentive</b>, such as the time wage rate.","<b>Incentive</b>, such as the piece rate."]},
+{t:"List",q:"Name the types of incentive.",a:["<b>Direct</b> · <b>indirect</b>.","<b>Financial</b> · <b>semi-financial</b> · <b>non-financial</b>."]},
+{t:"Define ★",q:"Define motivation.",a:["An <b>inducement which inspires a person to apply all their energy and capability to the job willingly</b>, to achieve organizational objectives."],hint:"<b>Willingly</b> is the word that matters."},
+{t:"List",q:"Give examples of positive and negative motivation.",a:["<b>Positive:</b> reward, good pay, recognition, suggestion systems, promotion.","<b>Negative:</b> reprimand, fines, demotion, lay off, discharge.","These are <b>detractors</b>, not strictly motivation."]},
+{t:"Define ★",q:"What are industrial relations, and their advantages?",a:["Relations between <b>employer and employee through their trade union</b>.","<b>Fewer disputes</b> · better <b>morale</b> · <b>positive attitudes</b> · better <b>wages and welfare</b> · higher <b>productivity</b>."]}
 ]},
 
-/* ---------------- UNIT 2 : ETHICS ---------------- */
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Fundamental principles & framework",cards:[
-{t:"List ★",q:"Name the five fundamental principles.",a:["<b>Integrity. Objectivity. Professional competence and due care. Confidentiality. Professional behaviour.</b>"]},
-{t:"Define",q:"Define integrity and objectivity.",a:["<b>Integrity:</b> be honest and straightforward, and stand your ground under pressure.","<b>Objectivity:</b> do not let bias, conflicts of interest or pressure affect your judgement."]},
-{t:"Define",q:"What are the two halves of professional competence and due care?",a:["<b>Keep your knowledge and skill up to date</b>, at the level the client is entitled to expect.","<b>Work carefully</b> and follow the technical and professional standards."]},
-{t:"Rule",q:"Why is the Code principles based rather than rules based?",a:["Principles need you to follow the <b>spirit</b> and use <b>judgement</b>. They work for new situations and across countries.","Rules are clearer, but people interpret them narrowly to get around them, and they cannot cover every case."]},
-{t:"Define",q:"What is the reasonable and informed third party test?",a:["Ask whether an <b>objective, reasonable and informed outsider</b> would think the outcome is acceptable.","They know how auditors, management and governance work, but are not another practitioner."]},
-{t:"List ★",q:"Name four professional biases.",a:["<b>Anchoring:</b> the first number heard sets your expectation.","<b>Confirmation:</b> favouring evidence that agrees with what you already believe.","<b>Automation:</b> trusting system output over contradicting evidence.","<b>Groupthink:</b> the team stops challenging itself.","Reduce bias by consulting others, inviting <b>challenge</b>, and getting <b>training</b>."]},
-{t:"Apply",q:"A manager tells you to sign off work you have not done. What do you do?",a:["Raise it with the <b>person applying the pressure</b>. Then their <b>manager</b>. Then HR, the dispute process or <b>whistleblowing</b>. Then <b>ACCA</b>. Then <b>legal advice</b>.","<b>Document every step.</b> Never breach the principles, and never pressure anyone else to."]},
-{t:"Rule",q:"When can you depart from the Code?",a:["Only when <b>the law prevents you from complying</b>.","Otherwise follow the principles, respect their intent, and act in the <b>public interest</b>."]}
+{u:"Unit 1",un:"HRM concepts",n:"HR department & careers",cards:[
+{t:"Rule",q:"Why does organisation structure matter to HRM?",a:["HRM policies need <b>coordinated effort</b> and <b>free flow of information</b>.","A <b>sound structure is a pre-requisite</b> for HRM."]},
+{t:"List",q:"What does a good organisation structure provide?",a:["<b>Facilitates management</b> and <b>growth</b>.","<b>Full use of technology.</b>","<b>Encouragement to personnel</b> and <b>creativity stimulation</b>."]},
+{t:"List ★",q:"Give the functions of the HR department.",a:["Recruit competent staff to help <b>attain the organisation's goals</b>.","<b>Use people effectively</b> · raise <b>job satisfaction</b> · maintain <b>quality of work life</b>.","Maintain <b>ethical behaviour</b> and <b>cordial relations</b>.","<b>Reconcile individual and group goals with organisational goals.</b>"]},
+{t:"Define ★",q:"What is a career, and what is career planning?",a:["A <b>career</b> is the lifelong course of action a person chooses, or the sequence of positions they hold.","<b>Career planning</b> is setting career goals and identifying the means to achieve them."]},
+{t:"List",q:"What are the steps in career development?",a:["<b>Orient</b> employees on the options and paths available.","<b>Assess</b> their fitness for each option.","Provide <b>guidance, counselling, workshops and challenging roles</b>."]},
+{t:"Define ★",q:"What are career anchors?",a:["Patterns of <b>self-perceived talents, attitudes, motives and values</b> that <b>guide and stabilise</b> a career.","They form <b>only after real work experience</b>."]}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Threats & the exam shape",cards:[
-{t:"List ★",q:"Name the five ethical threats.",a:["<b>Self-interest. Self-review. Advocacy. Familiarity. Intimidation.</b>"]},
-{t:"Shape ★",q:"What are the four stages of every ethics answer?",a:["<b>1. Name the threat.</b>","<b>2. Explain why it arises on these facts.</b>","<b>3. Say how significant it is.</b>","<b>4. Give a specific safeguard.</b>"],hint:"Roughly one mark per stage. Listing threats alone scores almost nothing."},
-{t:"Define",q:"What is a self-review threat? Give the classic example.",a:["The auditor ends up <b>checking work the firm did itself</b>, so it will not spot or admit its own mistakes.","Classic example: the firm prepares figures such as a tax computation or a valuation, and those figures go into the accounts it audits."]},
-{t:"Define",q:"What is an advocacy threat? Give two examples.",a:["The firm <b>argues for the client's position</b> and is seen to take their side.","Examples: representing the client in a <b>tax dispute or court case</b>, or <b>negotiating finance</b> for them."]},
-{t:"List ★",q:"What counts as taking management responsibility? Give five.",a:["Setting <b>policy or strategy</b>.","<b>Hiring or firing</b> staff.","<b>Authorising transactions.</b>","Deciding <b>which recommendations to act on</b>.","Taking responsibility for the <b>accounts</b> or <b>internal controls</b>.","Reporting to those charged with governance <b>on management's behalf</b>."]},
-{t:"Rule",q:"What makes a threat significant?",a:["The <b>value</b> involved.","The <b>seniority</b> of the person involved.","The <b>impact on the firm</b>, such as fee dependence.","The <b>materiality</b> to the financial statements.","Whether the client is a <b>public interest entity</b>."]},
-{t:"Define",q:"What makes a company a public interest entity?",a:["It is <b>listed</b>, or it is a <b>bank</b>, or an <b>insurer</b>.","Or the law designates it as one because the public relies on it."]}
+{u:"Unit 1",un:"HRM concepts",n:"Promotion, transfer & separation",cards:[
+{t:"Define ★",q:"What is promotion?",a:["<b>Advancement to a better job:</b> greater responsibility, prestige and skill, and especially <b>increased pay</b>."]},
+{t:"List ★",q:"Name the three types of promotion.",a:["<b>Vertical promotion</b> · <b>upgradation</b>.","<b>Dry promotion</b>: a better title and more responsibility, with <b>no pay rise</b>."]},
+{t:"List",q:"Give the purposes of promotion.",a:["Use <b>skill at the right level</b> · build a <b>competitive spirit</b>.","Develop an <b>internal source</b> of talent · encourage <b>self development</b>.","Build <b>loyalty and morale</b> · <b>reward committed employees</b>."]},
+{t:"List ★",q:"What are the three bases of promotion?",a:["<b>Merit</b> · <b>seniority</b> · <b>seniority-cum-merit</b>."]},
+{t:"Define ★",q:"What is a transfer?",a:["A <b>lateral shift</b> from one position to another.","<b>No marked change</b> in duties, responsibility, skill or pay."],hint:"<b>Lateral</b> is what separates transfer from promotion."},
+{t:"List",q:"Give reasons for transfer.",a:["Meet <b>organisational needs</b> · satisfy the <b>employee</b> · use their <b>skill</b>.","<b>Broaden</b> experience · fix <b>conflict</b> · adjust after layoff or closure.","<b>Relieve</b> heavy work · <b>punish</b> indiscipline · cut <b>fraud</b>."]},
+{t:"List ★",q:"Name the six types of transfer.",a:["<b>Production</b> · <b>replacement</b> · <b>rotation</b>.","<b>Shift</b> · <b>remedial</b> · <b>penal</b>."]},
+{t:"Define",q:"What is demotion?",a:["A move to a job with a <b>substantial reduction in status, responsibility and pay</b>.","It may or may not involve a change of place."]},
+{t:"Define",q:"What are the two reasons for discharge or dismissal?",a:["<b>Unsatisfactory performance.</b>","<b>Grave misconduct.</b>"]},
+{t:"Define ★",q:"How does the Industrial Disputes Act 1947 define lay off?",a:["The employer's <b>failure, refusal or inability</b> to give work to a workman <b>whose name is borne on the muster roll</b>.","Causes: shortage of coal, power or raw materials, stock build-up, or machinery breakdown."],hint:"Section 2 of the Act."}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Self-interest — fees & money",cards:[
-{t:"Rule ★",q:"Fee dependency, international rules, non-PIE. What is the limit and the response?",a:["Fees above <b>30% of firm income for 5 years in a row</b>.","Then an <b>engagement quality review</b> is required, before or after the fifth year opinion."]},
-{t:"Rule ★",q:"Fee dependency, international rules, PIE. What are the limits?",a:["Above <b>15% for 2 years in a row</b>: tell those charged with governance and get an engagement quality review.","Still above 15% after <b>5 years: the firm must resign</b>."]},
-{t:"Rule ★",q:"What are the UK fee limits for one client?",a:["<b>Listed: 10%</b> of firm income and the firm cannot act. At <b>5%</b>, tell the Ethics Partner and those charged with governance.","<b>Non-listed: 15%</b> and the firm cannot act. At <b>10%</b>, disclose and consider safeguards."]},
-{t:"Rule",q:"What is the UK cap on non-audit fees for a listed client?",a:["<b>70% of the average audit fee over the last three years.</b>"]},
-{t:"Rule",q:"Why are overdue fees a threat, and what should the firm do?",a:["They act like a <b>loan to the client</b>, and the firm may go easy to get paid.","<b>Get paid before the auditor's report is issued.</b> Consider part payment, an independent review, and whether to continue."]},
-{t:"Rule ★",q:"What is the rule on contingent fees?",a:["<b>Banned for audit work.</b>","For non-assurance work: banned if the fee is <b>material to the firm</b>, or if the outcome depends on a future judgement about a material figure in the accounts."]},
-{t:"Rule",q:"When can you accept a gift from a client?",a:["Only when the value is <b>trivial and inconsequential</b>.","Never if it is meant to <b>influence you</b>. In the UK, repeated gifts are judged on their <b>total effect</b>."]},
-{t:"Rule",q:"Who cannot hold shares in an audit client?",a:["The <b>firm</b> and network firms.","<b>Audit team members and their immediate family.</b>","<b>Partners in the engagement partner's office.</b>","Any partner providing <b>non-audit services</b> to that client.","Shares received by inheritance or gift must be <b>sold immediately</b>."]},
-{t:"Rule",q:"When is a loan between firm and client acceptable?",a:["Only from a client that is a <b>bank</b>, on <b>normal commercial terms</b>. If material, get an independent review of the audit work.","From a client that is not a bank: only if <b>immaterial</b> to both sides."]},
-{t:"Apply",q:"A team member is paid for selling non-audit services to their audit client. Allowed?",a:["No. It is a self-interest threat.","<b>Change their pay arrangement</b>, remove them from the team, or review their work.","A <b>key audit partner must never</b> be rewarded for selling services to their own audit client."]}
+{u:"Unit 1",un:"HRM concepts",n:"Empowerment & delegation",cards:[
+{t:"Define ★",q:"What is employee empowerment?",a:["<b>Letting front line employees make decisions once reserved for managers.</b>","It is the <b>opposite of micromanagement</b>."]},
+{t:"List",q:"How does an organisation empower employees?",a:["Give them a <b>voice</b>, and act on their feedback.","Give <b>room to grow</b>: autonomy, responsibility, new roles.","<b>Recognise them often.</b>","Give the <b>tools, training and authority</b> they need."]},
+{t:"List ★",q:"Name the five stages of empowerment.",a:["<b>1. Diagnosis</b> of what causes powerlessness.","<b>2. Introduce strategies:</b> participative management, merit pay, job enrichment.","<b>3. Remove powerlessness</b> and give <b>self-efficacy information</b>.","<b>4. The feeling</b> of empowerment is generated.","<b>5. Performance</b> results."]},
+{t:"List",q:"Give the benefits of empowerment.",a:["Higher <b>engagement, performance and quality</b>.","Greater <b>satisfaction</b> and <b>motivation</b>.","<b>More trust in leadership</b> and better <b>creativity</b>."]},
+{t:"Define ★",q:"What is delegation?",a:["A <b>senior giving specific tasks to a subordinate, with power to take decisions</b>.","It is a <b>division of labour</b>, and shows the employee is <b>valued and trusted</b>."]},
+{t:"Rule ★",q:"What are the three limbs of effective delegation?",a:["<b>Authority, responsibility and accountability.</b>","They must <b>match in magnitude</b>."],hint:"A task without authority is not delegation. The manager still stays responsible."},
+{t:"List",q:"Give the benefits of delegation.",a:["<b>Manager:</b> less stress, better time management, more trust.","<b>Employee:</b> skills, self esteem, confidence, achievement.","<b>Organisation:</b> teamwork, productivity and efficiency."]},
+{t:"Rule",q:"What happens if delegation is done badly?",a:["<b>De-motivation</b> and <b>lower retention</b>.","It is <b>not just passing off a job</b>. The manager stays responsible."]}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Familiarity, rotation & moving jobs",cards:[
-{t:"Define",q:"What is a familiarity threat?",a:["The auditor becomes <b>too trusting and too comfortable</b> with the client and stops being sceptical.","It brings self-interest with it: nobody wants to lose a long standing client."]},
-{t:"Rule ★",q:"International rotation at a PIE: how long on, and how long off?",a:["Key audit partners: <b>7 years maximum</b>.","Then off: <b>5 years for the engagement partner, 3 for the engagement quality reviewer, 2 for other key partners</b>.","During that time they cannot join the team, advise it, or work for the client."]},
-{t:"Rule ★",q:"UK rotation for a listed client: what are the numbers?",a:["Engagement partner: <b>5 years</b>, extendable by 2 if the audit committee agrees.","Engagement quality reviewer: <b>7 years on, 5 years off</b>.","Non-listed: at <b>10 years</b> the partner rotates, or safeguards apply and those charged with governance are told."]},
-{t:"Rule",q:"A client becomes listed part way through. What happens to the partner's clock?",a:["Time already served <b>still counts</b>.","In the UK, if they have already served <b>4 or more years</b>, they can stay for a <b>maximum of 2 more</b>."]},
-{t:"Rule",q:"A team member's spouse is finance director at the client. What do you do?",a:["<b>Remove the team member from the engagement.</b>","An immediate family member in a role that can influence the accounts cannot be worked around."]},
-{t:"Rule ★",q:"A partner leaves to become FD of a PIE audit client. When is independence safe?",a:["Only after the client has published <b>12 months of audited accounts</b> since the partner left the team.","<b>UK is stricter:</b> if they were engagement partner in the last <b>2 years</b>, the firm <b>must resign</b> and stay away for two years."]},
-{t:"Rule",q:"A senior team member says they are interviewing at the client. What happens?",a:["They must <b>notify the firm</b>.","<b>Remove them from the engagement immediately.</b>","Have someone independent <b>review their significant judgements</b>."]},
-{t:"Rule",q:"What recruitment work can a firm do for an audit client?",a:["Allowed: checking qualifications and <b>advising on financial competence</b>. The client makes every decision.","Never: recruiting <b>directors or senior management</b> who could influence the accounts.","In the UK, recruitment and remuneration services are <b>banned</b>."]},
-{t:"Rule",q:"What are the conditions for lending staff to an audit client?",a:["<b>Short period.</b> UK: under <b>three months</b>.","They take <b>no management decisions</b>.","The <b>client supervises</b> them.","Back at the firm, they cannot audit work they did there."]}
+{u:"Unit 1",un:"HRM concepts",n:"Job evaluation & merit rating",cards:[
+{t:"Define ★",q:"What is job evaluation?",a:["Analysing jobs systematically to find their <b>relative worth</b>.","<b>Kimball:</b> it determines the <b>relative value of every job</b> and its <b>fair basic wage</b>."],hint:"It evaluates <b>the job</b>, not the person."},
+{t:"List ★",q:"What are the four steps of job evaluation?",a:["<b>Job analysis → job description → job grading → job pricing.</b>"]},
+{t:"List",q:"Give the objectives of job evaluation.",a:["<b>Accurate, impersonal descriptions</b> of every job.","A <b>standard procedure</b> for relative worth, and <b>fair, equitable pay</b>.","<b>Like wages for like work</b>, and fair <b>advancement and transfer</b>.","A <b>factual basis</b> for comparing rates, and data for <b>selection, placement and training</b>."]},
+{t:"List ★",q:"Name the job evaluation techniques.",a:["<b>Qualitative:</b> ranking (job comparison), and job classification (grading).","<b>Quantitative:</b> factor comparison, and point comparison."]},
+{t:"Define ★",q:"What is merit rating?",a:["A <b>systematic, periodic and objective performance evaluation</b> of labour.","It <b>rewards contribution</b> and <b>identifies potential</b> for higher jobs."]},
+{t:"List",q:"What are the administrative objectives of merit rating?",a:["<b>Wage increase</b> · <b>promotion</b> · <b>selection and special assignment</b>.","<b>Training</b> · <b>transfer</b> · <b>discharge</b>."]},
+{t:"List",q:"What are the personnel development objectives of merit rating?",a:["<b>Reveals deficiencies</b> so they can be fixed.","<b>Motivates</b> by showing people their own performance.","Encourages better work through <b>recognition</b>, builds <b>competitiveness</b>, and enables <b>self development</b>."]},
+{t:"Apply ★",q:"Job evaluation vs merit rating?",a:["<b>Job evaluation rates the job</b>, to set its worth and pay.","<b>Merit rating rates the person</b>, on how well they perform."]}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Non-audit services — the rules",cards:[
-{t:"Rule ★",q:"What is the golden rule for non-audit services at a PIE?",a:["Any service that <b>might create a self-review threat is banned</b>.","<b>Materiality does not matter.</b>"],hint:"If a threat cannot be safeguarded anywhere: <b>change the scope, refuse the service, or resign the audit</b>."},
-{t:"Rule ★",q:"Bookkeeping services: what is the rule for a PIE and a non-PIE?",a:["<b>PIE: banned.</b>","<b>Non-PIE:</b> only <b>routine or mechanical</b> work. The client sets the policies and codes the entries. Use a separate team plus an independent review."]},
-{t:"Rule ★",q:"Internal audit services: the international rule and the UK rule?",a:["<b>International, PIE:</b> banned where it relates to internal controls over financial reporting, accounting systems, or material amounts.","<b>UK: banned for every audited entity.</b>"]},
-{t:"Rule",q:"Tax work: returns, calculations and planning. Three different rules?",a:["<b>Returns:</b> usually fine. Based on past information and reviewed by the tax authority.","<b>Calculations that go into the accounts:</b> PIE banned; non-PIE needs a separate team and review.","<b>Planning:</b> banned if the advice only works with an accounting treatment the team doubts."]},
-{t:"Rule",q:"When does helping with a tax dispute become banned advocacy?",a:["When the firm <b>argues the case before a tribunal or court</b> and the amounts are <b>material</b>. For a PIE, banned at all.","Still allowed: giving information, factual accounts of work done, and helping analyse the issues."]},
-{t:"Rule",q:"IT systems work: which two threats, and what are the rules?",a:["<b>Self-review</b>, because the system's output feeds the accounts. And the risk of <b>taking management responsibility</b>.","<b>PIE:</b> banned if self-review could arise. <b>Non-PIE:</b> separate team, and the client makes and owns every decision."]},
-{t:"Rule ★",q:"When are valuation services banned?",a:["When the valuation is <b>very subjective</b> AND has a <b>material effect</b> on the accounts.","For a PIE: banned wherever self-review could arise.","Where allowed: separate team plus independent review."]},
-{t:"Rule",q:"What corporate finance work is always banned?",a:["<b>Promoting, trading in or underwriting the client's shares.</b>","Advice that only works if the accounts are prepared a particular way the team doubts."]},
-{t:"Rule",q:"What are the two hard rules on legal services?",a:["Never act as the client's <b>general counsel</b>.","Never <b>argue their case</b> where the amounts are material to the accounts."]},
-{t:"Rule",q:"Name five non-audit services banned in the UK.",a:["<b>Internal audit</b> for any audited entity.","<b>IT services</b> touching financial information.","<b>Recruitment and remuneration</b> services.","<b>Tax</b> work that promotes schemes or involves advocacy. For listed clients, tax calculations used in the accounts.","<b>Bookkeeping and payroll</b> for listed clients.","Corporate finance promotion or underwriting."]},
-{t:"Define",q:"What is informed management, and why does it matter?",a:["A named person at the client who <b>understands the issue and makes the decision</b>, using clear information and a real choice of options.","<b>Without informed management, no safeguard works.</b> The firm must refuse the service."]}
+/* ================= UNIT 2 ================= */
+{u:"Unit 2",un:"Organisational development",n:"HRD: concept & functions",cards:[
+{t:"Define ★",q:"What is Human Resource Development?",a:["A <b>strategic approach to enhancing the capabilities of the workforce</b>.","It means <b>identifying training needs, developing programmes, and evaluating their impact</b>."]},
+{t:"List ★",q:"What three things does HRD help workers do?",a:["<b>(a)</b> Sharpen capability for their <b>present and future roles</b>.","<b>(b)</b> Develop as <b>individuals</b>, exploiting their own potential.","<b>(c)</b> Build a <b>culture of teamwork and collaboration</b>."]},
+{t:"Define ★",q:"How does Nadler define HRD?",a:["<b>A series of organised activities, conducted within a specialised time, designed to produce behavioural changes.</b>"]},
+{t:"Define",q:"How does M.M. Khan define HRD?",a:["Increasing <b>knowledge, capabilities and positive work attitudes</b> of all people at <b>all levels</b>."]},
+{t:"List ★",q:"Name the HRD functions.",a:["<b>Performance appraisal</b> · <b>training</b> · <b>executive development</b>.","<b>Career planning</b> · <b>succession planning</b> · <b>organisation change and development</b>.","Involvement in <b>social organisations</b> and <b>quality circles</b> · <b>workers' participation in management</b>."]},
+{t:"Apply",q:"What is the difference between HRM and HRD?",a:["<b>HRM</b> is the whole job of managing people.","<b>HRD</b> is the part that <b>develops</b> their skills, knowledge and competencies."]}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Confidentiality & conflicts",cards:[
-{t:"Rule ★",q:"When can you disclose confidential client information?",a:["<b>1. The law requires it.</b> A court order, or reporting crimes such as money laundering.","<b>2. The client agrees</b> and the law allows it.","<b>3. There is a professional duty or right.</b> An ACCA review or investigation, defending yourself, or complying with standards."]},
-{t:"Rule",q:"What do you weigh before a public interest disclosure?",a:["How much <b>financial damage</b> is likely and how big the amounts are.","Whether <b>the public is affected</b>.","Whether it will <b>happen again</b>, and how serious it is.","Why the client will not disclose it. Then take <b>legal advice</b>.","You are protected if you report to a <b>proper authority, in good faith, without malice</b>."]},
-{t:"Apply",q:"A former director asks you for the CEO's pay package. What do you say?",a:["<b>Refuse.</b> The duty of confidentiality is owed to the company, and there is no legal or professional duty to disclose.","Point them to <b>public sources</b>: the audited accounts and documents at the registered office.","Working papers are the <b>firm's property</b>."]},
-{t:"Define",q:"When does a conflict of interest arise? Give three situations.",a:["Auditing two <b>competitors</b>.","Acting for two clients that <b>trade with each other</b> or are <b>suing each other</b>.","Advising <b>both the buyer and the seller</b> in the same deal.","It threatens <b>objectivity and confidentiality</b>."]},
-{t:"Rule ★",q:"How do you manage a conflict of interest?",a:["<b>Tell both clients and get their consent to act.</b>","Use <b>separate teams and separate partners</b>.","Put up information barriers: restricted files, separate offices, signed confidentiality agreements.","Have a senior independent person review key judgements.","If consent is refused, <b>refuse or end one engagement</b>."]},
-{t:"Rule",q:"How long does confidentiality last?",a:["<b>It never ends.</b> It continues after the engagement finishes.","If you change jobs you may use your <b>experience</b>, but never <b>confidential information</b>."]},
-{t:"Apply",q:"A director leaves your client and starts a rival company. Can you audit both?",a:["Possible <b>with safeguards</b>: tell both, get consent, use different partners and teams, and keep files apart.","But the first client may see it as harmful and refuse consent. Then decline.","Engagement letters should reserve the <b>right to act for competitors</b>."]}
+{u:"Unit 2",un:"Organisational development",n:"Employee behaviour",cards:[
+{t:"List ★",q:"What four internal things shape employee behaviour?",a:["<b>Motivation:</b> the forces driving you to goals.","<b>Perception:</b> how you interpret information.","<b>Values:</b> core beliefs guiding behaviour.","<b>Attitudes:</b> how you tend to respond."]},
+{t:"List ★",q:"Name the four levels of human behaviour.",a:["<b>Individual</b> · <b>interpersonal</b> · <b>group</b> · <b>inter-group</b>."]},
+{t:"List ★",q:"Name the four groups of factors affecting behaviour.",a:["<b>Biographical:</b> age, gender, religion, marital status, experience, intelligence, ability.","<b>Learned:</b> personality, perception, attitudes, values, learning.","<b>Environmental:</b> economic, social, cultural, political, legal.","<b>Organisational:</b> facilities, structure, design, leadership, rewards."]},
+{t:"List",q:"Give the internal influences on employee behaviour.",a:["<b>Personality</b> · <b>values and beliefs</b> · <b>emotions and moods</b>.","<b>Needs and goals</b> · <b>knowledge, skills and abilities (KSAs)</b>."]},
+{t:"List ★",q:"Give the external influences on employee behaviour.",a:["<b>Economic conditions</b> · <b>technological advances</b> · <b>social and cultural norms</b>.","<b>Labour market</b> · <b>laws and regulations</b> · <b>labour unions</b>."]},
+{t:"List",q:"Name the four internal organisational factors.",a:["<b>Outcomes</b> and their effect on motivation.","<b>Supervision:</b> leadership and performance expectations.","<b>Organization:</b> rewards, culture, job design.","<b>Coworkers:</b> norms, group dynamics, teamwork."],hint:"Employees' <b>perception of the outcomes</b> decides whether they repeat a behaviour."},
+{t:"Apply ★",q:"How do external and internal factors interact?",a:["A <b>downturn</b> creates insecurity → stress → lower motivation.","But a <b>supportive, open culture</b> reduces that damage."]},
+{t:"List",q:"Name three strategies for shaping positive behaviour.",a:["<b>Performance management:</b> clear expectations, feedback, recognition.","<b>Training and development.</b>","<b>Employee recognition.</b>"]}
 ]},
 
-/* ---------------- UNIT 2 : RESPONSIBILITIES ---------------- */
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"ISA 250 & NOCLAR ★",cards:[
-{t:"Rule ★",q:"ISA 250: what are the two categories of law, and what does the auditor do for each?",a:["<b>Laws that directly affect the numbers</b> (tax, company law): get <b>sufficient appropriate evidence of compliance</b>.","<b>Laws that do not touch the numbers but are fundamental to the business</b> (licences, environment): <b>limited procedures only</b>. Ask management and read regulator correspondence."],hint:"The auditor is <b>not responsible for preventing</b> non-compliance. Management is."},
-{t:"List",q:"How can management prevent non-compliance? Give five.",a:["<b>Monitor legal requirements.</b>","Operate <b>internal controls</b>.","Have a <b>code of conduct</b>, with training and discipline.","Use <b>legal advisers</b>.","Keep a <b>register of relevant laws</b>.","Use internal audit or an audit committee."]},
-{t:"List ★",q:"You suspect non-compliance. What procedures do you perform?",a:["<b>Understand what happened</b> and work out the effect on the accounts.","<b>Ask management about penalties.</b>","<b>Read correspondence with the regulator.</b>","<b>Read board minutes.</b>","<b>Ask the company's legal advisers.</b>","<b>Get written representations.</b>"]},
-{t:"Rule",q:"Who do you report non-compliance to?",a:["<b>Management and those charged with governance.</b> If management is involved, the <b>audit committee</b>.","If the effect on the accounts is material, <b>modify the opinion</b>.","Consider any legal duty to report outside. In the UK, regulated entities report matters of material significance <b>to the regulator</b>."]},
-{t:"Trap ★",q:"The client will not fix the problem. Can the auditor just resign?",a:["Resigning is an option, but <b>it is not a substitute for reporting</b>.","If there is a duty to report, the auditor <b>must still report</b>."]},
-{t:"Define",q:"What is NOCLAR and why was it introduced?",a:["Code guidance on what to do when you find or suspect <b>non-compliance with laws and regulations</b>.","It exists because accountants used to <b>stay silent and blame confidentiality</b> while scandals grew."]},
-{t:"Rule",q:"What are the NOCLAR steps?",a:["<b>Understand</b> the matter.","<b>Discuss it</b> with management and those charged with governance, and push them to act.","<b>Assess their response</b>: was it quick, investigated, disclosed?","Decide on <b>further action</b> using the third party test. That can include reporting to an authority <b>with no legal duty</b>, or resigning."]},
-{t:"Rule",q:"What must a previous auditor give a proposed new auditor?",a:["On request, <b>all the relevant facts about the non-compliance</b>.","It may change whether the new firm accepts the job."]},
-{t:"Apply",q:"A news report says guests fell ill at your restaurant client. What do you do?",a:["Understand the <b>health and hygiene rules</b> that apply.","<b>Ask the directors</b> about any non-compliance.","<b>Read correspondence</b> with the local authority and inspectors.","Work out the <b>financial effect</b>: fines, claims, cost of fixing it.","Get <b>written representations</b>."]}
+{u:"Unit 2",un:"Organisational development",n:"Personality & perception",cards:[
+{t:"Define ★",q:"Define personality.",a:["A <b>dynamic and organized set of characteristics</b> that <b>uniquely influences a person's cognitions, motivations and behaviours</b>."]},
+{t:"Define ★",q:"Where does the word personality come from?",a:["The Latin <b>persona</b>, meaning <b>mask</b>.","In ancient theatre the mask was <b>not a disguise</b>. It <b>typified the character</b>."]},
+{t:"Define ★",q:"What did Allport (1937) say about studying personality?",a:["<b>Nomothetic:</b> seeks <b>general laws that apply to many people</b>.","<b>Idiographic:</b> understands the <b>unique aspects of one individual</b>."]},
+{t:"List ★",q:"Name the personality traits.",a:["<b>Authoritarianism</b> · <b>bureaucratic personality</b> · <b>Machiavellianism</b>.","<b>Introversion and extroversion</b> · <b>problem-solving style</b> · <b>locus of control</b>.","<b>Self esteem</b> · <b>self monitoring</b> · <b>risk taking</b>."]},
+{t:"List ★",q:"Name the Big Five and one feature of each.",a:["<b>Extroversion:</b> sociable, talkative, assertive.","<b>Agreeableness:</b> trust, altruism, kindness.","<b>Conscientiousness:</b> thoughtful, good impulse control.","<b>Emotional stability:</b> high scorers feel anxiety and moodiness.","<b>Openness:</b> imagination, insight, broad interests."]},
+{t:"List ★",q:"Describe Type A personality.",a:["<b>Always moving and eating rapidly</b> · <b>impatient</b> with the pace of events.","Does <b>two things at once</b> · <b>cannot cope with leisure</b>.","<b>Obsessed with numbers</b>, measuring success by how much they acquire."]},
+{t:"List ★",q:"Describe Type B personality.",a:["<b>No sense of time urgency</b> or impatience.","<b>No need to display achievements.</b>","Plays <b>for fun, not superiority</b> · <b>can relax without guilt</b>."]},
+{t:"Define ★",q:"Define perception.",a:["The process by which individuals <b>detect and interpret environmental stimuli</b>.","We <b>do not solely respond</b> to stimuli. We interpret them."]},
+{t:"Define ★",q:"Define learning.",a:["<b>A relatively permanent change in behaviour that occurs as a result of prior experience.</b>"],hint:"<b>Relatively permanent</b> is the key phrase."},
+{t:"Bodies",q:"How many primary types does Myers-Briggs give?",a:["<b>Sixteen.</b>"]}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"ISA 240 — fraud ★",cards:[
-{t:"Define",q:"What separates fraud from error? What are the two kinds of fraud?",a:["<b>Intent.</b> Fraud is deliberate deception. Error is a mistake.","<b>Fraudulent financial reporting</b> and <b>misappropriation of assets</b>, which means theft."]},
-{t:"Rule ★",q:"Who is responsible for preventing fraud, and what is the auditor's responsibility?",a:["<b>Management and those charged with governance</b> are primarily responsible.","The auditor obtains <b>reasonable assurance, not absolute assurance</b>, that the accounts are free from material misstatement from fraud or error."],hint:"Write two blocks: management first, auditor second."},
-{t:"Why",q:"Why is fraud harder to detect than error?",a:["It is <b>deliberately hidden</b>, documents may be forged, and people may <b>collude</b>.","The auditor has <b>no legal powers to investigate</b>, limited time, and tests only samples.","Kingston Cotton Mill: the auditor is <b>a watchdog, not a bloodhound</b>."]},
-{t:"List ★",q:"What fraud procedures are required at planning?",a:["A <b>team discussion</b> about how fraud could happen at this client.","Ask <b>management</b> about their fraud risk assessment and any known fraud.","Ask <b>internal audit</b> and <b>those charged with governance</b>.","Consider relationships found in <b>analytical procedures</b>.","Apply <b>professional scepticism</b> throughout."]},
-{t:"Rule ★",q:"Which two fraud risks does ISA 240 assume on every audit?",a:["<b>Revenue recognition</b> is a presumed fraud risk. You can rebut it with reasons.","<b>Management override of controls</b> is a significant risk on every audit."]},
-{t:"List ★",q:"What are the three required responses to management override?",a:["Test <b>journal entries</b>, especially at the period end.","Review <b>estimates for bias</b>, including looking back at last year's judgements.","Examine <b>significant unusual transactions</b> outside the normal course of business.","Add some <b>unpredictable</b> procedures."]},
-{t:"Rule",q:"What four things do management confirm in the fraud written representations?",a:["They are <b>responsible for controls</b> to prevent and detect fraud.","They have disclosed their <b>fraud risk assessment</b>.","They have disclosed all <b>known or suspected fraud</b>.","They have disclosed all <b>allegations</b> of fraud affecting the accounts."]},
-{t:"Rule",q:"Who do you report fraud to?",a:["The <b>appropriate level of management</b>.","If management is involved, <b>those charged with governance</b>.","If you doubt their integrity, get <b>legal advice</b>.","If material and uncorrected, <b>modify the opinion</b>. In the UK, if the client will not investigate, tell the relevant authority."]},
-{t:"Define",q:"What is the expectation gap? Name its three parts.",a:["The difference between what the public <b>thinks</b> auditors do and what they <b>actually</b> do.","<b>Knowledge gap:</b> the public misunderstands the role.","<b>Performance gap:</b> standards are unclear so work falls short.","<b>Evolution gap:</b> what audit could become."]},
-{t:"Apply",q:"Give two proposals for expanding the auditor's role in fraud.",a:["<b>Forensic training</b> for auditors, or using forensic specialists on the audit.","Stronger wording in the standards, such as <b>challenge and question</b>.","The UK already requires the report to explain <b>how far the audit could detect irregularities including fraud</b>, tailored to that client."]}
+{u:"Unit 2",un:"Organisational development",n:"Culture, productivity & morale",cards:[
+{t:"Define ★",q:"What is organisational culture?",a:["The <b>shared values, beliefs and norms that shape employee behaviour</b>.","It influences how employees <b>think, feel and act</b>."]},
+{t:"List",q:"What four things shape organisational culture?",a:["<b>Communication</b> · <b>leadership</b> (setting examples).","<b>Teamwork</b> · <b>feedback</b>."]},
+{t:"Define",q:"What is employee productivity?",a:["An <b>assessment of the efficiency of a worker or group</b>.","Measured by <b>output in a period</b>, against an average for similar work."]},
+{t:"Define ★",q:"Define employee morale.",a:["The <b>total satisfaction a person derives from the job, the atmosphere, and what appeals to them</b>.","It includes <b>self confidence, optimism and a positive mental attitude</b>."]},
+{t:"Rule ★",q:"How are morale and productivity related?",a:["<b>Positively correlated</b>, especially with <b>group cohesiveness</b>.","But the gain is <b>not always proportionate</b>."],hint:"Say both halves. Do not overclaim."},
+{t:"Rule",q:"How is morale linked to retention?",a:["<b>Directly.</b> Employees with high job satisfaction <b>tend to stay</b>."]},
+{t:"List ★",q:"Give the signs of poor morale.",a:["<b>Lateness and sluggishness</b> · high <b>turnover</b>.","<b>Constant trivial complaints</b> · long tea breaks.","<b>Blaming colleagues</b> · ignoring instructions · reluctance to make extra effort."]},
+{t:"List",q:"What are the results of low morale?",a:["<b>Dwelling on past failures</b> · <b>self-defeating attitudes</b>.","<b>Ignoring communications</b> · grudging acceptance.","<b>Complaining without acting</b> · refusing responsibility for poor performance."]},
+{t:"Define",q:"What is a morale booster?",a:["An <b>event, occurrence or saying</b> that can <b>change employees' attitudes</b>.","A <b>free, frank and fair</b> approach by employers builds good morale."]}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Liability & negligence ★",cards:[
-{t:"Rule ★",q:"What three things must a third party prove to win a negligence claim?",a:["The auditor <b>owed a duty of care</b>.","The auditor <b>breached</b> the standard of care.","They <b>suffered loss as a direct result</b>."]},
-{t:"Rule",q:"When is a duty of care owed to a third party?",a:["When there is a <b>special relationship</b>.","The auditor <b>knew or should have known</b> that this person or group would rely on the accounts.","They were <b>close enough</b> to be foreseeable, they <b>did rely</b> on them, and they <b>would have acted differently</b> otherwise."]},
-{t:"Case ★",q:"What did Caparo v Dickman (1990) decide?",a:["The auditor owes a duty of care to the <b>shareholders as a body</b>.","<b>Not</b> to individual shareholders, and not to the public buying shares.","Accounts exist so shareholders can oversee the company, not to help people speculate."]},
-{t:"Case ★",q:"What happened in RBS v Bannerman (2002)?",a:["The auditor <b>knew</b> the bank would rely on the accounts for lending, and gave <b>no disclaimer</b>. So a duty of care existed.","This is why UK audit reports now include a <b>disclaimer paragraph</b> saying the report is for the members as a body."]},
-{t:"Case",q:"What is the lesson from ADT v BDO Binder Hamlyn?",a:["A partner <b>verbally confirmed</b> the accounts to a known bidder. That created a duty of care.","The award was <b>£65m</b>. Assurance given outside the report still counts."]},
-{t:"Case",q:"How did the auditor win Lloyd Cheyham v Littlejohn?",a:["They showed the work <b>followed auditing standards</b>.","Their <b>working papers</b> proved the judgements were properly considered.","The claimant had also relied on the accounts unreasonably."]},
-{t:"List ★",q:"Name seven ways a firm limits its liability.",a:["An <b>engagement letter</b> that defines duties.","A <b>Bannerman disclaimer</b>.","<b>Restricting who can use</b> each report.","<b>Screening clients</b> before accepting them.","<b>Good quality work</b> under the quality management standards.","<b>Professional indemnity insurance.</b>","<b>LLP status</b> and a <b>liability cap</b>, allowed with shareholder approval."]},
-{t:"Eval",q:"Give one argument for and one against liability caps.",a:["<b>For:</b> keeps firms in the audit market, makes exposure predictable, and stops auditors being blamed for the directors' failures.","<b>Against:</b> weakens accountability, may make audit look less valuable, and shareholders could be left under-protected."]},
-{t:"Apply ★",q:"An immaterial fraud is missed and the client sues. Is the firm negligent?",a:["Usually <b>no</b>. Audits are designed to find <b>material</b> misstatement.","Three exceptions: the auditor <b>found it and said nothing</b>; they tested that area <b>badly</b>; or they were <b>specifically hired</b> to look and worked negligently."]},
-{t:"Apply",q:"A fraud is 13% of profit before tax and no work was done there. Exposure?",a:["<b>Material</b>, since it is above about 5% of profit before tax. Standards require material areas to be tested.","Skipping it looks like a <b>breach of due care</b>.","In defence: the client's own <b>control failures</b> allowed it, but expect a claim."]}
+{u:"Unit 2",un:"Organisational development",n:"Motivation",cards:[
+{t:"Define ★",q:"Define employee motivation.",a:["The <b>internal drive that causes an individual to decide to take action</b>.","Influenced by <b>biological, intellectual, social and emotional</b> factors."]},
+{t:"Define ★",q:"What is de-motivation?",a:["The <b>disappearance of, or reduction in, motivation</b>.","The notes call it <b>insidious and debilitating</b>, and de-motivated staff a <b>costly liability</b>."]},
+{t:"List ★",q:"Give the causes of de-motivation.",a:["Jobs <b>too specialised or divided into narrow tasks</b>.","Poor <b>quality of work life</b> · <b>delayed grievances</b>.","<b>Hypocrisy, unfairness or discrimination</b> · frequent change · <b>substandard products</b>."]},
+{t:"Define ★",q:"Distinguish intrinsic and extrinsic motivation.",a:["<b>Intrinsic:</b> driven by the <b>nature of the work itself</b>.","<b>Extrinsic:</b> driven by <b>secondary outcomes</b> like pay or reputation.","Monotonous work is done for extrinsic reasons."]},
+{t:"List ★",q:"Name the techniques of motivation.",a:["<b>Financial and non-financial incentives</b> · <b>job enrichment</b>.","<b>Participation in decision making</b> · <b>praise and recognition</b>.","<b>Delegation</b> · <b>job security</b>."]},
+{t:"List ★",q:"Name the six motivation theories and their authors.",a:["<b>Maslow:</b> hierarchy of needs. <b>Alderfer:</b> ERG. <b>Herzberg:</b> two factor.","<b>McGregor:</b> Theory X and Y. <b>Vroom:</b> expectancy. <b>Adams:</b> equity."]},
+{t:"Rule",q:"Why is motivating others the key to a manager's effectiveness?",a:["Because <b>managers get work done through others</b>.","So motivating those others <b>is</b> their effectiveness."]}
 ]},
 
-{u:"Unit 2",un:"Ethics, responsibilities & liability",n:"Money laundering ★ (gap)",cards:[
-{t:"Define ★",q:"What is money laundering, and what are the three stages?",a:["Hiding where criminal money came from so it looks legitimate.","<b>Placement</b>, then <b>layering</b>, then <b>integration</b>."],hint:"Placement: the cash enters the system. Layering: transactions hide the trail. Integration: it comes out looking clean."},
-{t:"List ★",q:"Name the three money laundering offences.",a:["<b>Money laundering</b> itself.","<b>Failure to report</b> a suspicion.","<b>Tipping off</b>, which means warning the suspect."]},
-{t:"Rule ★",q:"What must a firm's anti-money laundering programme include?",a:["An <b>MLRO</b> who is senior and experienced.","<b>Internal reporting lines</b> and a standard report form: the suspect's name, the amounts, the reasons with evidence, and where the money is.","<b>Customer due diligence</b>, <b>record keeping</b> and staff <b>training</b>."]},
-{t:"Rule",q:"You suspect a client is laundering money. What do you do?",a:["Report it to the <b>MLRO as soon as possible</b>. Not reporting is itself an offence.","The MLRO <b>considers the circumstances, documents the decision</b>, and decides whether to report to the authorities."]},
-{t:"Rule ★",q:"How does the duty to report interact with confidentiality?",a:["The legal duty to report <b>overrides confidentiality</b>.","And you must say nothing to the client. That would be <b>tipping off</b>."]},
-{t:"Apply ★",q:"A client has 75% cash sales. Why is that a laundering indicator?",a:["Cash is <b>hard to trace</b>, so criminal money can be mixed in with real takings and recorded as sales.","That is the <b>placement</b> stage."],hint:"Finish every indicator with <b>because</b>, then name the stage. That is the mark."},
-{t:"Apply",q:"A director keeps buying and selling property abroad. How do you read it?",a:["Properties may be bought with criminal money (<b>placement</b>) and sold to make it look legitimate (<b>integration</b>).","A <b>high volume</b> of deals suggests <b>layering</b>, making the source harder to trace."]},
-{t:"Trap ★",q:"After reporting to the MLRO, should the firm resign and tell the client why?",a:["<b>No.</b> Explaining would be <b>tipping off</b>, which is a criminal offence.","Carry on normally and let the MLRO handle the reporting."]}
+{u:"Unit 2",un:"Organisational development",n:"Stress management",cards:[
+{t:"Define ★",q:"Define stress.",a:["A <b>physical, mental or emotional response to events that causes tension</b>.","Plainly: <b>an outer force that has command over inner feelings</b>."]},
+{t:"Rule",q:"How is stress self developed?",a:["It is <b>a self developed pain by thoughts</b>.","It arises when a person <b>expects more than their work deserves</b>, or takes on what is <b>beyond their capability</b>."]},
+{t:"Define ★",q:"Distinguish eustress and distress.",a:["<b>Eustress:</b> challenging but <b>manageable, and leads to growth</b>.","<b>Distress:</b> difficult, with a <b>negative impact</b>.","The difference is whether the person <b>feels able to cope</b>."],hint:"Two students, one exam. Prepared feels eustress. Unprepared feels distress."},
+{t:"Define ★",q:"Distinguish acute and chronic stress.",a:["<b>Acute:</b> short term, goes away quickly. Everyone has it.","<b>Chronic:</b> lasts weeks or months. You can get <b>so used to it you stop noticing</b>."]},
+{t:"List ★",q:"Give the organisational causes of stress.",a:["<b>Unfair pay</b> · <b>strict rules</b> · <b>poor communication</b> · <b>peer pressure</b>.","<b>Role ambiguity</b> · <b>role conflict</b> · <b>no participation</b> · poor <b>interpersonal relations</b>."],hint:"Role ambiguity = not knowing your job. Role conflict = contradictory instructions."},
+{t:"List",q:"Give the individual, job and outside causes of stress.",a:["<b>Individual:</b> impatience, aggression, rigidity, time pressure, relocation.","<b>Job:</b> monotony, unsafe conditions, lack of confidentiality.","<b>Extra-organisational:</b> inflation, technology, rapid social change."]},
+{t:"List ★",q:"Give the organisational strategies for managing stress.",a:["Clear <b>communication</b> to remove role ambiguity · <b>participation in decisions</b>.","<b>Independence, feedback and responsibility</b> · <b>realistic, specific goals</b>.","<b>Decentralise</b> · pay <b>fairly</b> · <b>job rotation and enrichment</b>.","<b>Safe environment</b> · good <b>hiring and orientation</b> · <b>appreciate</b> good work."]}
+]},
+
+{u:"Unit 2",un:"Organisational development",n:"Quality of work life",cards:[
+{t:"Define ★",q:"What is quality of work life?",a:["The <b>favourableness or unfavourableness of a job environment for people</b>.","A <b>process by which an organisation responds to employee needs</b>. It <b>varies by industry</b>."]},
+{t:"Rule ★",q:"What does QWL aim to change?",a:["The <b>entire organisational climate</b>, by <b>humanising work</b> and changing structural and managerial systems.","It addresses the <b>socio-psychological needs</b> of employees."]},
+{t:"List ★",q:"Name the ways to improve QWL.",a:["<b>Pay and job stability</b> · tackling <b>occupational stress</b> · <b>health programmes</b>.","<b>Alternative work schedules</b> · <b>recognition</b> · a <b>grievance procedure</b>.","<b>Seniority and merit in promotions</b> · <b>permanent employment</b>."]},
+{t:"List ★",q:"Give the benefits of QWL.",a:["<b>Fair compensation</b> · <b>safe and healthy conditions</b>.","<b>Chance to use and develop capacities</b> · <b>career growth</b>.","<b>Social integration</b> · <b>job security</b>."]},
+{t:"List",q:"What is the main issue in QWL?",a:["<b>Workplace violence.</b>","<b>Major:</b> physical attacks, anger related accidents, rape, murder.","<b>Minor:</b> violent arguments, verbal abuse, property damage, vandalism."]},
+{t:"Define ★",q:"Define sexual harassment.",a:["<b>Unwelcome sexual advances, requests for sexual favours, and other verbal or physical conduct of a sexual nature.</b>","A form of <b>sex discrimination</b>. Victims may sue under <b>Title VII of the Civil Rights Act 1964</b>."],hint:"<b>Unwelcome</b> is the test. It is judged by effect, not intention."},
+{t:"List",q:"What does sexual harassment affect?",a:["<b>Work life, private life and privacy</b> · <b>working relations</b>.","<b>Morale</b> · <b>productivity</b>.","<b>Corporate reputation</b> · <b>profitability and market value</b>."]},
+{t:"List",q:"Give measures to reduce sexual harassment.",a:["<b>Instruct employees</b> on dealing with the opposite gender, as <b>Wipro</b> does.","A <b>harassment cell headed by both men and women</b>.","<b>Workshops and training</b>."]}
+]},
+
+{u:"Unit 2",un:"Organisational development",n:"Counselling & wellness",cards:[
+{t:"Define ★",q:"Define counselling.",a:["A <b>scientific and systematic interaction between an expert and someone needing guidance</b>.","The expert helps them <b>understand the problem and find their own solutions</b>."]},
+{t:"Rule ★",q:"Does counselling mean giving advice?",a:["<b>No. Counselling does not involve giving advice.</b>","It creates a <b>conducive environment</b> so the person can deal with the problem themselves."],hint:"Advice tells you what to do. Counselling helps you work it out."},
+{t:"Define",q:"How is counselling described as talk therapy?",a:["A <b>non-judgmental, supportive counsellor</b> helps shift <b>perception, thinking and decision making</b>.","It lets the person <b>choose between alternatives without fear of rejection</b>."]},
+{t:"Rule",q:"What does employee counselling contribute to?",a:["<b>Behavioural change</b> · <b>quick decision making</b> · <b>harmonious relations</b>.","Which leads to <b>increased productivity</b>."]},
+{t:"List ★",q:"Name the types of counselling.",a:["<b>Educational</b> · <b>career</b> · <b>conflict</b> · <b>mental health</b> · <b>rehabilitation</b>.","<b>Relationship</b> · <b>grief</b> · <b>substance abuse</b> · <b>spiritual</b>."]},
+{t:"List ★",q:"Give the benefits of counselling to the organisation.",a:["Problems get <b>sorted</b> and <b>decisions improve</b>.","<b>Less absenteeism</b> · <b>fewer resignations</b>, cutting <b>hiring and training costs</b>.","<b>Smoother coordination</b> between employer and employee."]},
+{t:"List",q:"Give the benefits of counselling to the individual.",a:["They <b>understand and help themselves</b>, and get <b>alternative solutions</b>.","They <b>cope with stress</b> and frustration is removed.","They overcome <b>personal weakness</b> and gain <b>refined behaviour</b>."]},
+{t:"Define ★",q:"What are employee wellness programmes?",a:["<b>EWPs</b> or <b>health promotion programmes (HPPs)</b>: activities ensuring <b>health and fitness</b>.","<b>Wellness is more than the mere absence of disease.</b>"]},
+{t:"List ★",q:"What are O'Donnell's three levels of wellness programmes?",a:["<b>Level 1:</b> educational only, no intervention.","<b>Level 2:</b> direct change, through supervised exercise and fitness centres.","<b>Level 3:</b> <b>institutionalised wellness</b>."]},
+{t:"List ★",q:"Name the six key areas of wellbeing.",a:["<b>Physical</b> · <b>emotional</b> · <b>financial</b>.","<b>Social</b> · <b>occupational</b> · <b>intellectual</b>."]},
+{t:"List",q:"Name the five low cost wellness routines.",a:["<b>Meditation</b> space · <b>exercise</b> memberships.","<b>Cushion breaks</b>: library, cafeteria, pet care.","<b>Social connection</b>: lunches, parties, <b>pot luck</b> meals, picnics.","<b>Futuristic goals</b>: sports, planting drives, charity work."]},
+{t:"List",q:"Name other wellness programmes an organisation can offer.",a:["<b>Operational training</b> · <b>financial risk management</b> advice.","<b>Employee assistance</b> · <b>paramedic services</b>.","<b>Smoking cessation</b> · <b>stress reduction</b>."]},
+{t:"List ★",q:"Give the six benefits of wellness programmes.",a:["More <b>productivity</b> · high <b>morale</b> · better <b>recruitment and retention</b>.","Less <b>absenteeism</b> · lower <b>health risks</b> · <b>camaraderie</b>."]}
 ]}
-];
-</script>
-<script>
-"use strict";
-/* =====================================================================
-   CASE LAB CONTENT
-===================================================================== */
-const CASES=[
-
-/* ---------- 1. CLEAN CO (Thomasson & Co) ---------- */
-{name:"Clean Co (Thomasson & Co)", tag:"Money laundering + ethics", marks:20, mins:39, recon:1,
-scen:[
-"You are a manager in Thomasson &amp; Co, a firm of Chartered Certified Accountants. Clean Co, an <b>unlisted</b> audit client, manufactures and sells cleaning products. Around <b>75% of its sales are made in cash</b>, with a high volume of individual sales transactions.",
-"During the year the firm has provided several services in addition to the audit. It prepared the <b>company’s tax computation</b>, which forms the basis of the tax payable and the tax charge in the financial statements. It also prepared the <b>personal tax computation of Simon Blackers</b>, the managing director, the fee for which was <b>billed to the company</b>.",
-"While performing Simon’s personal tax work, the team noted a <b>sale of goods for $33,000 to one of Simon’s business associates, settled in cash</b>, and a <b>significant number of purchases and sales of properties in international locations</b>.",
-"Management has now asked Thomasson &amp; Co to assist with the <b>design and implementation of a new website and online sales system</b>, which will generate sales data feeding directly into the financial statements."],
-reqs:[
-"<b>(a)(i)</b> Discuss the policies and procedures an audit firm should have in place as part of its anti-money laundering programme. <b>(4 marks)</b>",
-"<b>(a)(ii)</b> Evaluate whether there are any indicators of money laundering by Clean Co or its staff. <b>(6 marks)</b>",
-"<b>(b)</b> Evaluate the ethical and professional issues raised by the services provided to Clean Co, and recommend the actions the firm should take. <b>(10 marks)</b>"],
-skel:[
-{h:"(a)(i) The firm’s AML programme", pts:["Appoint an <b>MLRO</b> (seniority + experience)","<b>Internal reporting lines</b> + a standard suspicion report — name, amounts, grounds, whereabouts","Everyone reports suspicions to the MLRO <b>as soon as possible</b> (failure = offence)","MLRO <b>evaluates, documents, decides</b> on external report","Legal duty to report <b>overrides confidentiality</b>"]},
-{h:"(a)(ii) Indicators — each one: fact → because → stage", pts:["Define money laundering in one line","<b>Cash-intensive business</b> (75%) → untraceable → placement","<b>$33,000 round-sum cash sale</b> to an associate → out of pattern for cleaning products → placement","<b>International property deals</b> → placement + integration; volume → layering"]},
-{h:"(b) Each service: threat → these facts → significance → safeguards", pts:["<b>Company tax computation</b> → self-review (+advocacy) → feeds the tax charge → unlisted, so allowed WITH safeguards","<b>Simon’s personal tax</b> → no prohibition, but criminal-association risk + fee billed to company = benefit/remuneration issue","<b>Website + online sales system</b> → self-review (+management threat, UK) → revenue is FS-critical → may be too significant even for an unlisted client; safeguards or decline"]}],
-model:[
-{h:"(a)(i) Anti-money laundering programme",
-ps:["Thomasson &amp; Co should have established an anti-money laundering programme with a <b>money laundering reporting officer (MLRO)</b> of appropriate <b>seniority and experience</b>, and <b>internal reporting lines</b> for raising suspicions.",
-"The firm should use a <b>standard internal report</b>: the <b>name of the suspect</b>, the <b>amounts potentially involved</b>, the <b>reasons for the suspicions with supporting evidence</b>, and the <b>whereabouts of the laundered cash</b>.",
-"Any individual with suspicions must disclose them to the MLRO <b>as soon as possible</b> — <b>failure to report is itself an offence</b> under the regulations.",
-"On receipt, the MLRO must <b>consider all the circumstances, document the process</b>, and decide whether to report to the <b>appropriate external authorities</b>. The firm has a <b>legal duty to report which overrides the duty of confidentiality</b>."]},
-{h:"(a)(ii) Indicators of money laundering",
-ps:["Money laundering is the process by which criminals <b>conceal the true origin and ownership of the proceeds of crime</b>, ultimately providing a <b>legitimate cover</b> for their income.",
-"<b>Cash-intensive business:</b> 75% of sales are cash-based with high transaction volumes. This creates a significant risk that <b>illicit funds are passed off as legitimate sales</b>, because additional cash can be introduced alongside genuine takings — the <b>placement</b> stage.",
-"<b>The $33,000 sale:</b> a sale to a business associate settled in cash may be <b>placement of illegal funds</b> disguised as genuine revenue. The <b>size of the transaction</b> for a cleaning-products business and the <b>round-sum amount</b> are additional grounds for suspicion.",
-"<b>International property transactions:</b> properties may have been <b>purchased with illegal funds (placement)</b> and sold to make the money appear legitimate (<b>integration</b>). The <b>high volume</b> of such transactions may indicate <b>layering</b> — making the original source harder to trace."]},
-{h:"(b) Company tax computation",
-ps:["Preparing the company’s tax computation creates a <b>self-review threat</b>: the calculation <b>forms the basis of the tax payable and the tax charge</b> in the financial statements, so the audit team may accept the figures <b>without adequate testing</b> — the firm is unlikely to identify shortcomings in its own work.",
-"There is also a potential <b>advocacy threat</b> — the firm could be seen to <b>promote Clean Co’s position with the tax authorities</b>, compromising objectivity.",
-"Because Clean Co is <b>unlisted</b>, the service may be acceptable <b>with safeguards</b>: use <b>professionals who are not members of the audit team</b> to prepare the computations, and have them reviewed by an <b>independent tax partner or senior tax employee</b>. The firm should confirm <b>who performed the work</b> and whether the threat was properly assessed before the service was accepted."]},
-{h:"(b) Simon’s personal tax computation",
-ps:["There is <b>no prohibition</b> on preparing a director’s personal tax return. The issues are different: if the money laundering suspicions are well founded, the firm risks <b>association with criminal activity</b>.",
-"The fee was <b>billed to the company</b>: the work may be a <b>taxable benefit</b> for Simon which should be reflected in his <b>directors’ remuneration / loan account</b> — not buried in the company’s professional fees. The firm should consider the appropriateness of the billing arrangement."]},
-{h:"(b) Website and online sales system",
-ps:["Designing and implementing IT systems that <b>generate data significant to the accounting records</b> creates a clear <b>self-review threat</b>: the firm would audit <b>sales figures produced by a system it built</b>, and may place too much reliance on it — heightened here because the auditor may rely on <b>controls testing and analytical review</b> of the system’s outputs.",
-"There is also a risk of <b>assuming management responsibility</b> if the firm makes decisions about the system (the UK Ethical Standard calls this the <b>management threat</b> — systems design is management’s job).",
-"For revenue — critical to the financial statements — the threat <b>may be too significant even for an unlisted client</b> unless robust safeguards apply: the client <b>acknowledges responsibility for the system and its controls</b> and makes <b>all management decisions</b>; responsibilities are set out in a <b>separate engagement letter</b>; a <b>separate team of non-audit staff</b> performs the work, subject to <b>independent professional review</b>.",
-"If the self-review threat cannot be reduced to an acceptable level, or the firm would end up taking management decisions, <b>the service should not be provided</b>."]}],
-check:[
-"Named each threat AND explained it on these facts — every indicator sentence carried a <b>because</b>",
-"Tied each laundering indicator to a stage: placement, layering or integration (the “so what”)",
-"Stayed on the FIRM’S programme in (a)(i) — not the client’s cash controls",
-"Did not drift into employee theft/fraud — the question is laundering",
-"Assessed significance before safeguards, using Clean Co’s unlisted status",
-"Safeguards were specific: separate non-audit team, independent review, client makes all decisions, separate engagement letter",
-"Spotted that billing Simon’s personal tax to the company = benefit/remuneration issue (not “disallowed”)",
-"Reported suspicions to the MLRO — and did NOT suggest resigning and explaining to the client/TCWG (tipping off)"]},
-
-/* ---------- 2. AVENTURA ---------- */
-{name:"Aventura (Voest & Co)", tag:"Gifts, hospitality & ex-team staff", marks:15, mins:29,
-scen:[
-"Aventura is a <b>listed</b> company manufacturing and wholesaling fashion clothes and audio-video equipment, audited by Voest &amp; Co. The audit manager is Darius Harken. The group audit for the year to 31 March 20X5 is nearing completion. Three matters have arisen:",
-"<b>(i)</b> During the annual physical count of fashion clothes at the principal warehouse, the audit staff attending were invited to <b>buy any items at 30% of retail price</b>.",
-"<b>(ii)</b> The chief executive, Armando Thyolo, owns a private jet and invoices the company monthly for business use. One invoice shows that <b>Darius Harken was flown to Florida</b> in September 20X4 and flown back two weeks later. Neither Aventura nor Voest &amp; Co has any office or associate in Florida.",
-"<b>(iii)</b> Last week Armando announced his <b>engagement to marry Kirsten Fennimore</b> — who was Voest &amp; Co’s <b>accountant in charge of the Aventura audit</b> until she left to join the client in January 20X5."],
-reqs:["Comment on the ethical and other professional issues raised, and recommend any actions to be taken by the auditor. <b>(15 marks)</b>"],
-skel:[
-{h:"(i) Discounted goods at the count", pts:["Self-interest threat (gift) → why → significance test: 70% off = more than trivial? → actions: refuse, discuss with manager, integrity of the count itself"]},
-{h:"(ii) The jet flight", pts:["Self-interest + familiarity → substantial personal benefit from the CEO → significant → remove Darius, re-review ALL his work, communicate gift policy, check for other occasions"]},
-{h:"(iii) Kirsten — ex-AIC now at the client (and engaged to the CEO)", pts:["Familiarity both ways + was the relationship live pre-departure? → review her past work independently → rotate/refresh the team"]}],
-model:[
-{h:"(i) Goods offered at the inventory count",
-ps:["Accepting goods, particularly during the count, creates a <b>self-interest threat</b> — staff may relax their procedures to keep the <b>perk</b>, and externally it may be perceived as a <b>bribe</b> for a soft count.",
-"A 70% discount is unlikely to be material to the client but may well be <b>more than trivial and inconsequential</b> to the audit team, and the auditor should consider whether it was <b>intended to influence</b> judgement. Purchases during the count also create <b>inventory movement</b>, increasing the risk of miscounting.",
-"The offer should <b>not have been accepted during the count</b>; all such offers should be referred to the audit manager. If problems later emerged with inventory, accepting goods would strengthen any <b>negligence claim</b> against the firm."]},
-{h:"(ii) The private jet flight",
-ps:["Darius has received a <b>substantial benefit</b> from the audit client — a <b>self-interest threat</b>: he may feel indebted and overlook issues. A two-week trip also suggests he is <b>over-familiar</b> with the chief executive, undermining scepticism.",
-"The value is significant and <b>outside the boundaries of a normal professional relationship</b> — and it only surfaced through the invoice audit, suggesting it was <b>not disclosed</b>. A manager should understand the ethical position; concerns arise about his conduct.",
-"Actions: <b>remove Darius from the audit immediately</b> (and consider discipline) · <b>re-review all his work</b>, focusing on judgement areas, before the report is signed · <b>ask whether the jet was used on other occasions</b> and corroborate with Armando · re-communicate the firm’s <b>gift approval policy</b>."]},
-{h:"(iii) Kirsten Fennimore",
-ps:["As accountant in charge (not manager or partner), Kirsten’s objectivity issues are <b>unlikely to have impaired the prior-year opinion</b> — but if the <b>relationship with Armando pre-dated her departure</b>, her work may have been influenced: she should have been <b>removed from the engagement immediately</b> when it began.",
-"Either the firm failed in <b>due care when assigning staff</b>, or Kirsten failed in <b>professional behaviour</b> by not disclosing the relationship.",
-"Now she is at the client there is a strong <b>familiarity threat</b> to the current team — recent colleagues may audit her less sceptically. The 20X4 and 20X5 files — <b>especially her work</b> — should be re-reviewed by an <b>independent partner</b>, and the team should be <b>rotated or refreshed</b>, possibly from another office."]}],
-check:[
-"Treated each matter separately with the four-stage shape",
-"Tested the gift against trivial AND inconsequential — and considered intent to influence",
-"Spotted the count-integrity angle (movements during counting), not just the ethics",
-"For the jet: removal + re-review of ALL his judgement work + checked for other occasions",
-"For Kirsten: asked WHEN the relationship began — the timeline is the point",
-"Recommended independent partner re-review of her files and team rotation",
-"Kept actions specific to the firm (who does what), not vague “apply safeguards”"]},
-
-/* ---------- 3. FOX & STEEPLE ---------- */
-{name:"Fox & Steeple (staffing three audits)", tag:"Threat-spotting across clients", marks:15, mins:29,
-scen:[
-"You are an audit manager in Fox &amp; Steeple, responsible for allocating staff to three audits for the year ending 31 December 20X5:",
-"<b>Blythe Co</b> — a new private-company client (sportswear manufacturer). The finance director, Peter, sees little value in the audit and put it out to <b>tender as a cost-cutting exercise</b>. In line with the tender terms, the firm indicated there would be <b>no interim audit</b>.",
-"<b>Huggins Co</b> — a long-standing client operating a national supermarket chain, which <b>listed in 20X4 with corporate finance advice from your firm</b>. Senior management expects a thorough examination of the <b>computerised systems</b>, and wants assurance the annual report will <b>not attract adverse criticism</b>.",
-"<b>Gray Co</b> — an audit client of <b>seven years</b> (communications and software), originally advised by the firm on a buyout. The firm provides <b>technical financial-reporting advice and tax services</b>, and has now been asked to conduct <b>due diligence reviews on potential acquisitions</b>."],
-reqs:["Comment on the ethical and other professional issues raised, and recommend any actions that should be taken in respect of: <b>(a)</b> Blythe Co, <b>(b)</b> Huggins Co, <b>(c)</b> Gray Co. <b>(15 marks)</b>"],
-skel:[
-{h:"Blythe Co", pts:["Intimidation/self-interest via fee pressure + competence & due care → low significance (small new client) → sceptical, experienced senior + EQ reviewer for detection risk"]},
-{h:"Huggins Co", pts:["Self-interest (prestige listed client, fee caps INT 15% / UK 10%) → familiarity (long association → rotate INT 7 / UK 5) → self-review (systems work; listed = don’t touch FR systems) → intimidation (pressure over the annual report)"]},
-{h:"Gray Co", pts:["Familiarity (7 years) → self-review (FR advice + tax + due diligence) → management-responsibility risk → separate teams, unlisted so allowed with safeguards"]}],
-model:[
-{h:"(a) Blythe Co",
-ps:["The cost-cutting tender creates <b>intimidation and self-interest threats</b> and a threat to <b>professional competence and due care</b>: Peter’s stipulation of <b>no interim audit</b> may squeeze the evidence obtained, risking an inappropriate opinion.",
-"The threats are <b>unlikely to be significant</b> — Blythe is a small, new client with little leverage — but as a new client <b>detection risk is higher</b> (no cumulative knowledge and experience).",
-"Actions: assign senior staff <b>alert to the need for professional scepticism</b> and an audit senior <b>experienced in standing up to management</b>; appoint an <b>engagement quality reviewer</b> to address the increased risk."]},
-{h:"(b) Huggins Co",
-ps:["<b>Self-interest:</b> a listed client brings prestige and significant fees — the firm may fear losing it. <b>Monitor the fee level</b> against the ethical limits [INT: <b>15%</b> of firm income for two consecutive years; UK: <b>10%</b> on a regular basis].",
-"<b>Familiarity:</b> a long-standing client that is now listed — <b>rotate the engagement partner</b> after the prescribed period [INT: <b>7 years</b>; UK: <b>5 years</b>].",
-"<b>Self-review:</b> examining the computerised systems relevant to financial reporting creates self-review. As Huggins is <b>listed</b>, systems work relating to <b>financial reporting or internal controls should not be undertaken</b> — the threat is too significant; anything else needs <b>separate teams</b> with the right skills.",
-"<b>Intimidation:</b> seeking assurance the annual report “will not attract adverse criticism” signals pressure to <b>accept omissions</b> — the team must hold its scepticism."]},
-{h:"(c) Gray Co",
-ps:["<b>Familiarity:</b> seven years as client — if the same partner has served throughout, complacency is possible. Not yet significant, but consider an <b>EQ reviewer</b> going forward.",
-"<b>Self-review:</b> financial-reporting advice, tax services and now due diligence all feed the numbers the firm audits — it may hesitate to criticise its own advice. Gray is <b>unlisted</b>, so the services are permissible <b>with safeguards</b>: <b>separate teams</b> for each service, each with the skills the work needs (revenue recognition, internally generated intangibles).",
-"<b>Management responsibility:</b> advice must not slide into decisions — the firm must not <b>authorise transactions, prepare the FS, design controls or determine journal entries</b>; Gray’s management must evaluate and decide."]}],
-check:[
-"One block per client — no blending",
-"Quoted the right fee threshold for the listing status (and flagged INT vs UK)",
-"Rotation numbers attached to the right regime (INT 7 / UK 5)",
-"Listed client: refused FR-systems work outright rather than “safeguarding” it",
-"Unlisted client: allowed the services WITH named safeguards (separate skilled teams)",
-"Mentioned detection risk / EQ reviewer for the new client",
-"Actions were staffing decisions — the thing the question actually asked about"]},
-
-/* ---------- 4. LAMBLEY ---------- */
-{name:"Lambley Trading (petty cash fraud)", tag:"Liability, materiality & fraud", marks:10, mins:20,
-scen:[
-"The audited financial statements of Lambley Trading were approved at the AGM on 3 June 20X5. On 7 June the managing director discovered a <b>petty cash fraud</b> by the cashier, carried out <b>over a year</b>: the cashier made out, signed and claimed petty cash expenses charged to motor expenses, with <b>no receipts attached</b>. The managing director signs all cheques reimbursing the float.",
-"Lambley has revenue of <b>$2 million</b> and profit before tax of <b>$150,000</b>. The <b>cashier prepared the draft financial statements</b> for audit. Your firm audited Lambley; <b>no audit work was performed on petty cash</b> because the risk of material misstatement was assessed as low."],
-reqs:["<b>(a)</b> State the auditor’s responsibilities for detecting fraud and error. <b>(b)</b> Is the firm negligent if the fraud amounted to $5,000? <b>(c)</b> And if it amounted to $20,000? <b>(10 marks)</b>"],
-skel:[
-{h:"(a) Responsibilities", pts:["Reasonable expectation of detecting MATERIAL fraud/error → not absolute → when immaterial fraud still bites (found-but-silent, negligent work on tested areas, specific engagement)"]},
-{h:"(b) $5,000", pts:["Materiality math (3.3% PBT = immaterial) → no work required → weak counter-arguments (analytics) → claim unlikely"]},
-{h:"(c) $20,000", pts:["13.3% PBT = material → material areas must be tested → analytics should have flagged → client’s own control failures share blame"]}],
-model:[
-{h:"(a) The auditor’s responsibilities",
-ps:["The auditor designs procedures to have a <b>reasonable expectation of detecting material fraud and error</b>. Failing to detect <b>material</b> fraud generally puts the auditor at fault — unless it was well <b>concealed</b>.",
-"A claim over <b>immaterial</b> fraud fails except where the auditor: <b>found it and did not report it</b> to management; tested the immaterial area <b>negligently</b>; or was <b>specifically engaged</b> to examine it and worked negligently."]},
-{h:"(b) If the fraud is $5,000",
-ps:["$5,000 is <b>3.3% of profit before tax — immaterial</b>. The auditor is not responsible for detecting immaterial fraud and did no work there, so <b>negligence is unlikely</b>.",
-"The counter-argument — that <b>analytical procedures</b> on motor expenses or the petty cash trend should have flagged it — is <b>relatively weak</b>, though the client’s confidence in the firm may still suffer."]},
-{h:"(c) If the fraud is $20,000",
-ps:["$20,000 is <b>13.3% of profit before tax — material</b>. Standards require <b>all material balances to be tested</b>: with no petty cash work at all, there was <b>no chance of detecting it</b>, and the auditor appears <b>negligent</b>.",
-"At minimum, comparing petty cash spend with <b>prior year and budget</b> should have triggered investigation — and vouchers <b>signed by the cashier with no receipts</b> should have raised suspicion.",
-"Mitigation: the company bears part of the blame — a <b>significant control deficiency</b> let one person record, pay and authorise petty cash, and the managing director signing reimbursement cheques should have noticed the growth."]}],
-check:[
-"Did the percentage math BOTH times and said the materiality conclusion out loud",
-"Stated “reasonable, not absolute” before arguing either way",
-"Knew the three exceptions where immaterial fraud still creates liability",
-"Used analytical procedures as the should-have-caught-it argument",
-"Balanced the answer with the client’s own control failures",
-"Kept (b) and (c) conclusions different — that is the whole point of the question"]}
 ];
 
 /* boot */
